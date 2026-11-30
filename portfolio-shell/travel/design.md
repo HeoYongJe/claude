@@ -1229,3 +1229,7 @@
   에러 없음.
   cache-bust: `assets/icons/icon-192.png?v=20261121a→20261201a`,
   `assets/icons/logo.png?v=20261130a→20261201a`.
+
+## 로고 크기 재조정(2026-12-01, 추가 피드백)
+- "로고 사이즈 너무 작다" — `.nav__brand-logo { height:24px }` → `height:30px`로 확대.
+  cache-bust: `css/style.css?v=20261121a→20261201b`.
