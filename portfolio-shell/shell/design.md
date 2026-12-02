@@ -675,3 +675,13 @@ HTML/CSS가 사라지고 Design/Web/App이 그 자리를 차지하도록 재배�
 - **검증**: 인트로 재생 중 스크린샷으로 남은 5개 커서(블루/연블루/퍼플/오렌지/핑크)가 정상 동작하는
   것, teal이 더 이상 등장하지 않는 것 확인. 콘솔 에러 없음. cache-bust:
   `agentIntro.js?v=20261111q→20261112a`.
+
+## 메인 포트폴리오 favicon 신규 적용(2026-12-03)
+그동안 `shell/`에는 favicon 자체가 없었음(`<head>`에 관련 `<link>` 태그 전무). 사용자가 제작한
+원형 네이비 배경 + "YJ" 마크 이미지(218×216, 거의 정사각형)를 받아 적용.
+- 정사각 크롭(짧은 변 기준 center-crop) 후 `assets/icons/`에 `favicon-32.png`(32px, 브라우저 탭),
+  `apple-touch-icon.png`(180px, iOS 홈 화면), `icon-512.png`(512px, 보관용 원본 크기) 3종 생성
+  — `Image.LANCZOS` 리샘플링. 별도 manifest.webmanifest는 없으므로 PNG favicon + apple-touch-icon
+  링크만 `<head>`에 추가.
+- **검증**: `preview_start`로 로컬 서빙 확인, `assets/icons/favicon-32.png` 직접 접근 200 OK,
+  콘솔 에러 없음.
