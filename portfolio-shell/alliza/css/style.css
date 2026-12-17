@@ -1,6 +1,9 @@
-/* ALLIZA case study — 메인 포트폴리오(shell)의 다크 톤(--bg:#070a11 등)을 그대로 가져오고,
-   ALLIZA 자체 브랜드 컬러(비즈 퍼플 / 프로 블루 — 스크린샷에서 실측: rgb(89,61,195), rgb(41,97,218))를
-   프로젝트 전용 악센트로 얹는다. */
+/* ALLIZA case study — 2026-12-18 전면 재설계. 사용자가 보낸 3개 레퍼런스(PITAPAT/TOMATO SYSTEM/
+   PABLO AIR)의 "자신감 있는 에이전시 쇼케이스" 톤을 참고: 초대형 타이포, 풀블리드 스포트라이트 이미지,
+   단일 악센트 컬러의 색 반전 CTA, 초대형 워드마크 클로징. 다크 베이스는 유지(레퍼런스 3개 중 2개가
+   다크 네이비 + 단일 악센트였고, 메인 포트폴리오와도 톤이 맞음). ALLIZA 자체 브랜드 컬러
+   (비즈 퍼플 / 프로 블루 — 스크린샷에서 실측: rgb(89,61,195), rgb(41,97,218))는 역할 구분 용도로만
+   쓰고, 퍼플을 페이지 전체의 1차 악센트(히어로 글로우·CTA)로 승격. */
 :root{
   --font-wanted-sans:"Wanted Sans Variable","Pretendard JP",system-ui,sans-serif;
   --font-pretendard:"Pretendard JP",system-ui,sans-serif;
@@ -39,12 +42,20 @@ img{max-width:100%;display:block}
 .az-back__arrow{display:inline-block}
 
 /* ---- hero ---- */
-.az-hero{padding:clamp(100px,16vw,160px) 0 clamp(48px,7vw,72px);border-bottom:1px solid var(--line)}
+.az-hero{position:relative;padding:clamp(100px,16vw,160px) 0 clamp(56px,8vw,88px);
+  border-bottom:1px solid var(--line);overflow:hidden}
+.az-hero__glow{position:absolute;top:-30%;left:50%;width:min(1100px,140vw);height:900px;
+  transform:translateX(-50%);background:radial-gradient(closest-side,rgba(89,61,195,.38),rgba(89,61,195,.08) 55%,transparent 75%);
+  filter:blur(10px);pointer-events:none;z-index:0}
+.az-hero>.az-shell{position:relative;z-index:1}
 .az-hero__eyebrow{font-family:var(--font-wanted-sans);font-size:13px;font-weight:700;letter-spacing:.14em;
   color:var(--muted);margin-bottom:18px}
 .az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(44px,9vw,96px);
-  letter-spacing:-.02em;margin:0 0 22px;line-height:1}
+  letter-spacing:-.02em;margin:0 0 28px;line-height:1}
 .az-hero__slant{display:inline-block;color:var(--purple);transform:skewX(-12deg) scaleY(1.04)}
+.az-hero__statement{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(26px,4.6vw,52px);
+  line-height:1.2;letter-spacing:-.01em;margin:0 0 26px;max-width:720px}
+.az-hl--purple{color:var(--purple)}
 .az-hero__lead{font-size:clamp(16px,2vw,20px);line-height:1.7;color:rgba(255,255,255,.82);
   max-width:640px;margin:0 0 18px}
 .az-hero__note{font-size:14px;line-height:1.7;color:var(--muted);max-width:600px}
@@ -55,13 +66,29 @@ img{max-width:100%;display:block}
 .az-tag--biz{background:var(--purple-soft);border-color:var(--purple-line);color:#c9bdf5}
 .az-tag--pro{background:var(--blue-soft);border-color:var(--blue-line);color:#aecbfb}
 
+/* ---- spotlight (풀블리드 시그니처 이미지) ---- */
+.az-spotlight{position:relative;padding:clamp(48px,7vw,80px) 0 clamp(64px,8vw,96px);
+  background:var(--bg);border-bottom:1px solid var(--line);overflow:hidden;
+  display:flex;justify-content:center}
+.az-spotlight__glow{position:absolute;top:10%;left:50%;width:720px;height:720px;
+  transform:translateX(-50%);background:radial-gradient(closest-side,rgba(41,97,218,.22),transparent 70%);
+  filter:blur(20px);pointer-events:none}
+.az-spotlight__figure{position:relative;margin:0;width:min(320px,70vw)}
+.az-spotlight__figure img{border-radius:28px;border:1px solid var(--line-strong);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
+.az-spotlight__caption{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;
+  gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:14px;background:rgba(7,10,17,.6);
+  backdrop-filter:blur(10px);font-family:var(--font-wanted-sans);font-weight:700;font-size:13px;
+  border:1px solid rgba(255,255,255,.12)}
+.az-spotlight__slash{color:var(--purple);font-weight:800}
+
 /* ---- sections ---- */
 .az-section{padding:var(--section-y) 0;border-bottom:1px solid var(--line)}
 .az-section--pro{background:var(--bg-card)}
 .az-section__head{max-width:640px;margin-bottom:clamp(32px,4vw,48px)}
 .az-section__head .az-tag{margin-bottom:16px}
-.az-section__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(24px,3vw,34px);
-  letter-spacing:-.01em;margin:0 0 12px}
+.az-section__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(26px,3.4vw,38px);
+  letter-spacing:-.01em;margin:0 0 14px;line-height:1.2}
 .az-section__desc{font-size:15px;line-height:1.7;color:var(--muted);margin:0}
 
 /* ---- showcase ---- */
@@ -69,11 +96,25 @@ img{max-width:100%;display:block}
 .az-showcase--pair{grid-template-columns:repeat(2,1fr);max-width:640px}
 
 .az-phone{margin:0;border-radius:22px;overflow:hidden;background:var(--bg-thumb);
-  border:1px solid var(--line-strong);transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s ease}
+  border:1px solid var(--line-strong);border-top:3px solid var(--line-strong);
+  transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s ease}
+.az-phone--biz{border-top-color:var(--purple-line)}
+.az-phone--pro{border-top-color:var(--blue-line)}
 .az-phone--biz:hover{transform:translateY(-6px);border-color:var(--purple-line)}
 .az-phone--pro:hover{transform:translateY(-6px);border-color:var(--blue-line)}
 .az-phone img{width:100%;height:auto}
 .az-phone figcaption{padding:12px 14px 14px;font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ---- structure stats (레퍼런스의 임팩트 수치 밴드 — 가상 지표가 아니라
+       이 케이스 스터디 구성 자체를 설명하는 실제 수치만 사용) ---- */
+.az-stats{padding:var(--section-y) 0;background:var(--bg-card);border-bottom:1px solid var(--line)}
+.az-stats__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,40px)}
+.az-stat__num{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(44px,6vw,72px);
+  line-height:1;letter-spacing:-.02em;color:#fff;margin-bottom:14px}
+.az-stat__label{font-size:13px;line-height:1.6;color:var(--muted);font-weight:700;
+  font-family:var(--font-wanted-sans)}
+.az-stat__label span{display:block;margin-top:6px;font-weight:400;font-family:var(--font-pretendard);
+  color:rgba(255,255,255,.4)}
 
 /* ---- ambient flow (나머지 26장, 은은하게 흐르는 배경 스트립) ---- */
 .az-flow{position:relative;padding:clamp(28px,4vw,44px) 0;background:var(--bg);
@@ -92,20 +133,31 @@ img{max-width:100%;display:block}
   .az-flow__track{animation:none !important}
 }
 
-/* ---- footer ---- */
-.az-footer{padding:clamp(40px,6vw,64px) 0}
-.az-footer__inner{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-.az-footer__back{color:#fff;text-decoration:none;font-weight:700;font-size:14px;
-  padding:10px 20px;border-radius:999px;border:1px solid var(--line-strong);transition:border-color .25s ease}
-.az-footer__back:hover{border-color:var(--purple-line)}
-.az-footer__note{font-size:12px;color:var(--muted)}
+/* ---- footer (CTA 밴드 + 초대형 워드마크 클로징) ---- */
+.az-footer{position:relative;padding:clamp(64px,9vw,104px) 0 clamp(28px,4vw,40px);
+  background:linear-gradient(160deg,var(--purple) 0%,#3a2a8f 55%,var(--blue) 140%);
+  overflow:hidden;text-align:center}
+.az-footer__cta{display:flex;flex-direction:column;align-items:center;gap:28px;
+  padding-bottom:clamp(40px,6vw,64px)}
+.az-footer__heading{font-family:var(--font-wanted-sans);font-weight:800;
+  font-size:clamp(32px,6vw,64px);line-height:1.15;letter-spacing:-.02em;margin:0;color:#fff}
+.az-footer__btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;
+  background:#fff;color:var(--purple);text-decoration:none;font-weight:700;font-size:14px;
+  font-family:var(--font-wanted-sans);transition:transform .25s ease}
+.az-footer__btn:hover{transform:translateY(-2px)}
+.az-footer__wordmark{font-family:var(--font-wanted-sans);font-weight:800;
+  font-size:clamp(64px,16vw,220px);line-height:.9;letter-spacing:-.03em;color:rgba(255,255,255,.14);
+  white-space:nowrap;text-align:center;user-select:none;margin:0 0 clamp(20px,4vw,36px)}
+.az-footer__meta{font-size:12px;color:rgba(255,255,255,.65)}
 
 /* ---- responsive ---- */
 @media (max-width:960px){
   .az-showcase{grid-template-columns:repeat(2,1fr)}
+  .az-stats__grid{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:640px){
   .az-back{top:14px;left:14px;padding:8px 14px;font-size:12px}
   .az-showcase, .az-showcase--pair{grid-template-columns:1fr}
   .az-flow__track img{width:76px}
+  .az-spotlight__figure{width:min(260px,78vw)}
 }

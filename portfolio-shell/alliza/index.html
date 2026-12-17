@@ -7,7 +7,7 @@
 <meta name="description" content="뷰티 예약 · 포인트 커머스 플랫폼 ALLIZA 케이스 스터디. 비즈(고객)·프로(샵 운영자) 두 역할의 화면을 정리했습니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-jp.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261217a">
+<link rel="stylesheet" href="css/style.css?v=20261218a">
 </head>
 <body>
 
@@ -16,11 +16,16 @@
 </a>
 
 <header class="az-hero">
+  <div class="az-hero__glow" aria-hidden="true"></div>
   <div class="az-shell">
     <div class="az-hero__eyebrow">CASE STUDY · 03</div>
     <h1 class="az-hero__title">ALLI<span class="az-hero__slant">Z</span>A</h1>
+    <p class="az-hero__statement">
+      예약하는 사람과 운영하는 사람,<br>
+      <span class="az-hl az-hl--purple">하나</span>의 토큰으로 만난다.
+    </p>
     <p class="az-hero__lead">
-      포인트(토큰) 기반 뷰티 예약 &amp; 커머스 플랫폼.<br>
+      포인트(토큰) 기반 뷰티 예약 &amp; 커머스 플랫폼.
       고객용 <b class="az-tag az-tag--biz">BIZ</b>와 샵 운영자용 <b class="az-tag az-tag--pro">PRO</b>,
       두 역할로 나뉘어 하나의 서비스를 이룹니다.
     </p>
@@ -33,12 +38,24 @@
 
 <main>
 
+  <!-- ============ SPOTLIGHT ============ -->
+  <section class="az-spotlight">
+    <div class="az-spotlight__glow" aria-hidden="true"></div>
+    <figure class="az-spotlight__figure">
+      <img src="assets/img/hero/biz-home.webp" alt="ALLIZA BIZ 홈 화면 — 토큰 잔액과 ALLIZA MALL 퍼플 배너" loading="lazy">
+      <figcaption class="az-spotlight__caption">
+        <span class="az-spotlight__slash">/</span> ALLIZA — BIZ 홈
+        <span class="az-tag az-tag--biz">TOKEN</span>
+      </figcaption>
+    </figure>
+  </section>
+
   <!-- ============ BIZ ============ -->
   <section class="az-section">
     <div class="az-shell">
       <div class="az-section__head">
         <span class="az-tag az-tag--biz">BIZ</span>
-        <h2 class="az-section__title">예약하고, 결제하고, 몰에서 쇼핑까지</h2>
+        <h2 class="az-section__title">예약하고, 결제하고,<br>몰에서 쇼핑까지</h2>
         <p class="az-section__desc">고객은 토큰 잔액을 확인하고, 프로를 선택해 예약을 진행하고,
           ALLIZA MALL에서 제품을 구매합니다.</p>
       </div>
@@ -68,7 +85,7 @@
     <div class="az-shell">
       <div class="az-section__head">
         <span class="az-tag az-tag--pro">PRO</span>
-        <h2 class="az-section__title">같은 화면, 다른 역할 — 색으로 구분</h2>
+        <h2 class="az-section__title">같은 화면, 다른 역할<br>— 색으로 구분</h2>
         <p class="az-section__desc">샵을 운영하는 프로는 동일한 레이아웃을 쓰되 블루 톤으로 구분되고,
           매출·정산·주문을 한 곳에서 관리합니다.</p>
       </div>
@@ -85,6 +102,24 @@
     </div>
   </section>
 
+  <!-- ============ STRUCTURE STATS ============ -->
+  <section class="az-stats">
+    <div class="az-shell az-stats__grid">
+      <div class="az-stat">
+        <div class="az-stat__num">02</div>
+        <div class="az-stat__label">ROLES<br><span>BIZ · PRO — 같은 레이아웃, 다른 역할 색</span></div>
+      </div>
+      <div class="az-stat">
+        <div class="az-stat__num">03</div>
+        <div class="az-stat__label">FLOWS<br><span>비즈 · 프로 · 샵몰</span></div>
+      </div>
+      <div class="az-stat">
+        <div class="az-stat__num">32</div>
+        <div class="az-stat__label">SCREENS<br><span>직접 캡처해 정리한 화면 수</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ AMBIENT FLOW ============ -->
   <section class="az-flow" aria-hidden="true">
     <div class="az-flow__row az-flow__row--a"></div>
@@ -94,12 +129,16 @@
 </main>
 
 <footer class="az-footer">
-  <div class="az-shell az-footer__inner">
-    <a href="/" class="az-footer__back">← 포트폴리오로 돌아가기</a>
-    <span class="az-footer__note">ALLIZA — 비공개 서비스 캡처 기반 케이스 스터디</span>
+  <div class="az-shell az-footer__cta">
+    <h2 class="az-footer__heading">다른 작업물도<br>궁금하다면.</h2>
+    <a href="/" class="az-footer__btn">← Portfolio로 돌아가기</a>
+  </div>
+  <div class="az-footer__wordmark" aria-hidden="true">ALLIZA</div>
+  <div class="az-shell az-footer__meta">
+    <span>ALLIZA — 비공개 서비스 캡처 기반 케이스 스터디</span>
   </div>
 </footer>
 
-<script src="js/main.js?v=20261217a"></script>
+<script src="js/main.js?v=20261218a"></script>
 </body>
 </html>
