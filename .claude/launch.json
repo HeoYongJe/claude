@@ -25,6 +25,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "5190", "--directory", "portfolio-shell/nike"],
       "port": 5190
+    },
+    {
+      "name": "alliza",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5191", "--directory", "portfolio-shell/alliza"],
+      "port": 5191
     }
   ]
 }

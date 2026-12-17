@@ -700,3 +700,8 @@ HTML/CSS가 사라지고 Design/Web/App이 그 자리를 차지하도록 재배�
   - 링크 대상은 Contact 섹션과 동일한 `https://velog.io/@yj_heo/posts`.
 - **검증**: 1440×900에서 3카드 아래 전체 폭 카드로 정상 렌더링, 375×812에서 줄바꿈만 되고 레이아웃
   깨짐 없음, 콘솔 에러 없음. cache-bust: `styles.css?v=20261112b→20261204a`.
+
+## ALLIZA 카드 — 플레이스홀더 → 실제 케이스 스터디 페이지 연결(2026-12-17)
+work 03(ALLIZA) 카드가 그동안 `href="#works"`(제자리 플레이스홀더)였음. 사용자가 비공개 앱
+캡처 32장을 제공해 `alliza/`에 별도 케이스 스터디 페이지를 신규 제작(자세한 내용은
+`alliza/design.md` 참고) — 카드 링크를 travel/nike와 동일하게 `/alliza/`(새 탭)로 변경.

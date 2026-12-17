@@ -1,0 +1,111 @@
+/* ALLIZA case study — 메인 포트폴리오(shell)의 다크 톤(--bg:#070a11 등)을 그대로 가져오고,
+   ALLIZA 자체 브랜드 컬러(비즈 퍼플 / 프로 블루 — 스크린샷에서 실측: rgb(89,61,195), rgb(41,97,218))를
+   프로젝트 전용 악센트로 얹는다. */
+:root{
+  --font-wanted-sans:"Wanted Sans Variable","Pretendard JP",system-ui,sans-serif;
+  --font-pretendard:"Pretendard JP",system-ui,sans-serif;
+
+  --bg:#070a11;
+  --bg-card:#10151f;
+  --bg-thumb:#0c111b;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.14);
+  --muted:rgba(255,255,255,.55);
+
+  --purple:#593DC3;
+  --purple-soft:rgba(89,61,195,.16);
+  --purple-line:rgba(89,61,195,.45);
+
+  --blue:#2961DA;
+  --blue-soft:rgba(41,97,218,.16);
+  --blue-line:rgba(41,97,218,.45);
+
+  --gutter:clamp(20px,5vw,64px);
+  --section-y:clamp(56px,9vw,96px);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:var(--font-pretendard);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+.az-shell{max-width:1120px;margin:0 auto;padding:0 var(--gutter)}
+
+/* ---- back link ---- */
+.az-back{position:fixed;top:20px;left:20px;z-index:20;display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:999px;background:rgba(7,10,17,.7);backdrop-filter:blur(8px);
+  border:1px solid var(--line-strong);color:#fff;text-decoration:none;font-size:13px;font-weight:600;
+  transition:border-color .25s ease,transform .25s ease}
+.az-back:hover{border-color:var(--purple-line);transform:translateX(-2px);color:#fff}
+.az-back__arrow{display:inline-block}
+
+/* ---- hero ---- */
+.az-hero{padding:clamp(100px,16vw,160px) 0 clamp(48px,7vw,72px);border-bottom:1px solid var(--line)}
+.az-hero__eyebrow{font-family:var(--font-wanted-sans);font-size:13px;font-weight:700;letter-spacing:.14em;
+  color:var(--muted);margin-bottom:18px}
+.az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(44px,9vw,96px);
+  letter-spacing:-.02em;margin:0 0 22px;line-height:1}
+.az-hero__slant{display:inline-block;color:var(--purple);transform:skewX(-12deg) scaleY(1.04)}
+.az-hero__lead{font-size:clamp(16px,2vw,20px);line-height:1.7;color:rgba(255,255,255,.82);
+  max-width:640px;margin:0 0 18px}
+.az-hero__note{font-size:14px;line-height:1.7;color:var(--muted);max-width:600px}
+
+.az-tag{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;
+  font-family:var(--font-wanted-sans);font-weight:700;font-size:12px;letter-spacing:.04em;
+  border:1px solid transparent}
+.az-tag--biz{background:var(--purple-soft);border-color:var(--purple-line);color:#c9bdf5}
+.az-tag--pro{background:var(--blue-soft);border-color:var(--blue-line);color:#aecbfb}
+
+/* ---- sections ---- */
+.az-section{padding:var(--section-y) 0;border-bottom:1px solid var(--line)}
+.az-section--pro{background:var(--bg-card)}
+.az-section__head{max-width:640px;margin-bottom:clamp(32px,4vw,48px)}
+.az-section__head .az-tag{margin-bottom:16px}
+.az-section__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(24px,3vw,34px);
+  letter-spacing:-.01em;margin:0 0 12px}
+.az-section__desc{font-size:15px;line-height:1.7;color:var(--muted);margin:0}
+
+/* ---- showcase ---- */
+.az-showcase{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,24px)}
+.az-showcase--pair{grid-template-columns:repeat(2,1fr);max-width:640px}
+
+.az-phone{margin:0;border-radius:22px;overflow:hidden;background:var(--bg-thumb);
+  border:1px solid var(--line-strong);transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s ease}
+.az-phone--biz:hover{transform:translateY(-6px);border-color:var(--purple-line)}
+.az-phone--pro:hover{transform:translateY(-6px);border-color:var(--blue-line)}
+.az-phone img{width:100%;height:auto}
+.az-phone figcaption{padding:12px 14px 14px;font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ---- ambient flow (나머지 26장, 은은하게 흐르는 배경 스트립) ---- */
+.az-flow{position:relative;padding:clamp(28px,4vw,44px) 0;background:var(--bg);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  display:flex;flex-direction:column;gap:14px}
+.az-flow__row{overflow:hidden}
+.az-flow__track{display:flex;gap:14px;width:max-content;
+  filter:grayscale(.8) brightness(.38) blur(.3px);opacity:.5}
+.az-flow__track img{width:92px;height:auto;border-radius:12px;flex:none}
+.az-flow__row--a .az-flow__track{animation:az-flow-left 68s linear infinite}
+.az-flow__row--b .az-flow__track{animation:az-flow-right 74s linear infinite}
+@keyframes az-flow-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes az-flow-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){
+  .az-flow__track{animation:none !important}
+}
+
+/* ---- footer ---- */
+.az-footer{padding:clamp(40px,6vw,64px) 0}
+.az-footer__inner{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.az-footer__back{color:#fff;text-decoration:none;font-weight:700;font-size:14px;
+  padding:10px 20px;border-radius:999px;border:1px solid var(--line-strong);transition:border-color .25s ease}
+.az-footer__back:hover{border-color:var(--purple-line)}
+.az-footer__note{font-size:12px;color:var(--muted)}
+
+/* ---- responsive ---- */
+@media (max-width:960px){
+  .az-showcase{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .az-back{top:14px;left:14px;padding:8px 14px;font-size:12px}
+  .az-showcase, .az-showcase--pair{grid-template-columns:1fr}
+  .az-flow__track img{width:76px}
+}
