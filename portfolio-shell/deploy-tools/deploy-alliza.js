@@ -9,13 +9,16 @@ const REMOTE_DIR = cfg.remoteRoot.replace(/\/$/, "") + "/alliza";
 
 const FILES = [
   "index.html", "css/style.css", "js/main.js",
-  "assets/img/hero/biz-login.webp",
+  "assets/img/hero/hero-visual.webp",
   "assets/img/hero/biz-home.webp",
+  "assets/img/hero/biz-pro-select.webp",
   "assets/img/hero/biz-booking.webp",
-  "assets/img/hero/biz-mall.webp",
+  "assets/img/hero/biz-purchase.webp",
+  "assets/img/hero/pro-login.webp",
+  "assets/img/hero/pro-recommend.webp",
   "assets/img/hero/pro-home.webp",
-  "assets/img/hero/pro-shopmall.webp",
-  ...Array.from({ length: 26 }, (_, i) => `assets/img/flow/${String(i + 1).padStart(2, "0")}.webp`),
+  "assets/img/hero/pro-points.webp",
+  ...Array.from({ length: 36 }, (_, i) => `assets/img/flow/${String(i + 1).padStart(2, "0")}.webp`),
 ];
 
 (async () => {

@@ -1,8 +1,9 @@
-// 2026-12-17: 떠다니는 배경 플로우(.az-flow) — 32장의 스크린샷 중 핵심 6장만 위 쇼케이스에 쓰고,
-// 나머지 26장은 여기서 두 줄로 나눠 반대 방향으로 흐르게 한다. 시퀀스를 그대로 한 번 더 이어붙여
-// (A+A, B+B) translateX(-50%) 루프가 이음매 없이 반복되게 함 — CSS는 style.css의 .az-flow__row 참고.
+// 2026-12-18: 떠다니는 배경 플로우(.az-flow) — 실제 캡처 44장 중 핵심 8장(BIZ/PRO 플로우 4+4)만
+// 위 쇼케이스에 쓰고, 나머지 36장은 여기서 두 줄로 나눠 반대 방향으로 흐르게 한다. 시퀀스를 그대로
+// 한 번 더 이어붙여(A+A, B+B) translateX(-50%) 루프가 이음매 없이 반복되게 함 — CSS는 style.css의
+// .az-flow__row 참고.
 (function () {
-  const FLOW_COUNT = 26;
+  const FLOW_COUNT = 36;
   const FLOW_DIR = "assets/img/flow/";
 
   function buildTrack(nums) {
