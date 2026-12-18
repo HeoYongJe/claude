@@ -1,11 +1,10 @@
-/* ALLIZA case study — 2026-12-18 5차 수정. 핵심 피드백: 히어로가 다른 섹션과 같은 위계로 보이고,
-   BIZ/PRO가 작은 덩어리 안에 이미지를 가둬 답답하다. 대응:
-   1) 히어로를 다른 섹션과 완전히 다른 템플릿으로 — 풀 비포트 높이, 텍스트는 하단 고정, 비주얼은
-      화면 가장자리로 블리드, 타이틀 스케일을 본문 섹션 제목의 3배 이상으로 키워 위계를 명확히 분리.
-   2) BIZ/PRO는 4장을 동일 크기로 쌓지 않고 "대표 화면 1장 크게 + 보조 화면 3장 작게"의 쇼케이스
-      레이아웃(.az-showcase)으로 — 레퍼런스(PnC Chips)처럼 큰 비주얼 하나가 시선을 끌고 나머지는
-      작은 보조 요소로 물러나게.
-   3) "원형 블롭" 악센트 모티프(.az-blob)는 유지, 섹션 구분은 배경색 전환만으로. */
+/* ALLIZA case study — 2026-12-18 7차 수정. 사용자가 명시한 스위스 그리드 4원칙을 전체 페이지에
+   적용: 12칸 그리드에서 콘텐츠는 1~10열에만(.az-col-main), 11~12열은 항상 여백으로 비움. 제목·
+   본문·버튼은 모두 같은 1열 세로선에서 시작 — text-align:center/margin:0 auto 가운데 정렬은 쓰지
+   않는다(예외: 화면 전체를 덮는 순수 장식 배경 — 히어로 비주얼, footer 초대형 워드마크). 이전까지
+   있던 BIZ/PRO 좌우 반전 리듬은 "모든 제목이 같은 세로선" 규칙과 충돌해 사용자 확인 후 제거 — 텍스트는
+   항상 1열에서 시작, 비주얼은 항상 오른쪽. 모바일(480px 이하)에서는 여백을 1칸으로 줄여 1~11열 사용,
+   좌우 패딩 18px. 그 외 "원형 블롭" 모티프(.az-blob)·배경색 전환 섹션 구분은 기존 유지. */
 :root{
   --font-wanted-sans:"Wanted Sans Variable","Pretendard JP",system-ui,sans-serif;
   --font-pretendard:"Pretendard JP",system-ui,sans-serif;
@@ -33,7 +32,18 @@
 body{margin:0;background:var(--bg);color:#fff;font-family:var(--font-pretendard);
   -webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
-.az-shell{max-width:1120px;margin:0 auto;padding:0 var(--gutter);position:relative;z-index:1}
+
+/* ---- 스위스 그리드: 12칸, 콘텐츠는 1~10열에만 배치하고 11~12열은 항상 비워 오른쪽 여백을 만든다.
+   제목·본문·버튼·이미지 묶음이 전부 같은 1열 세로선에서 시작하도록, 섹션별 콘텐츠 래퍼에는
+   .az-col-main을 붙인다. 가운데 정렬(text-align:center, margin:0 auto)은 쓰지 않는다 — 예외는
+   화면 전체를 덮는 순수 장식 배경 요소(히어로 비주얼, footer의 초대형 워드마크)뿐. */
+.az-shell{max-width:1120px;margin:0 auto;padding:0 var(--gutter);position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(12px,2vw,24px)}
+.az-col-main{grid-column:1 / 11}
+@media (max-width:480px){
+  :root{--gutter:18px}
+  .az-col-main{grid-column:1 / 12}
+}
 
 /* ---- back link ---- */
 .az-back{position:fixed;top:20px;left:20px;z-index:20;display:inline-flex;align-items:center;gap:8px;
@@ -63,7 +73,8 @@ img{max-width:100%;display:block}
 .az-hero__beam{position:absolute;top:10%;left:-20%;width:150%;height:260px;z-index:0;
   background:linear-gradient(100deg,transparent 0%,rgba(89,61,195,.4) 42%,rgba(41,97,218,.34) 58%,transparent 100%);
   transform:rotate(-13deg);filter:blur(54px);pointer-events:none}
-.az-hero__text{position:relative;z-index:2;max-width:680px;padding:0 var(--gutter)}
+.az-hero__text-wrap{position:relative;z-index:2;width:100%}
+.az-hero__text{max-width:none}
 .az-hero__eyebrow{font-family:var(--font-wanted-sans);font-size:13px;font-weight:700;letter-spacing:.14em;
   color:var(--muted);margin-bottom:20px}
 .az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(64px,11vw,140px);
@@ -94,14 +105,14 @@ img{max-width:100%;display:block}
 .az-flowsec__desc{font-size:15px;line-height:1.7;color:var(--muted);margin:0 0 clamp(28px,4vw,40px);
   max-width:460px}
 
-.az-showcase{position:relative;z-index:1;display:grid;grid-template-columns:.85fr 1fr;
+.az-showcase{position:relative;z-index:1;display:grid;grid-template-columns:1fr .85fr;
   gap:clamp(40px,6vw,72px);align-items:center}
-.az-showcase__visual{order:1;margin:0;position:relative}
-.az-showcase__visual img{width:100%;max-width:340px;display:block;margin:0 auto;border-radius:26px;
+.az-showcase__visual{order:2;margin:0;position:relative}
+.az-showcase__visual img{width:100%;max-width:340px;display:block;margin:0 0 0 auto;border-radius:26px;
   border:1px solid var(--line-strong);box-shadow:0 32px 64px -18px rgba(0,0,0,.65)}
-.az-showcase__visual figcaption{text-align:center;margin-top:18px;font-family:var(--font-wanted-sans);
+.az-showcase__visual figcaption{text-align:right;margin-top:18px;font-family:var(--font-wanted-sans);
   font-size:13px;font-weight:700;color:var(--muted)}
-.az-showcase__content{order:2;position:relative}
+.az-showcase__content{order:1;position:relative}
 
 .az-showcase__support{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .az-showcase__support figure{margin:0;border-radius:14px;overflow:hidden;background:var(--bg-thumb);
@@ -111,10 +122,9 @@ img{max-width:100%;display:block}
 .az-showcase__support figcaption{padding:9px 8px;font-family:var(--font-wanted-sans);font-size:11px;
   font-weight:700;color:var(--muted);text-align:center}
 
-/* PRO: 비주얼을 반대쪽으로 — 좌우 반전 리듬. 실제 화면 캡처는 임의로 기울이지 않고 항상 똑바로
-   둔다(기울임은 장식용 히어로 목업 그래픽에만 적용) */
-.az-flowsec--pro .az-showcase__visual{order:2}
-.az-flowsec--pro .az-showcase__content{order:1}
+/* 실제 화면 캡처는 임의로 기울이지 않고 항상 똑바로 둔다(기울임은 장식용 히어로 목업 그래픽에만
+   적용). BIZ/PRO 모두 텍스트가 1열에서 시작하도록 통일 — 좌우 반전 리듬 대신 스위스 그리드의
+   "항상 같은 세로선" 규칙을 우선한다(사용자 확인 완료). */
 
 /* ---- features (기능소개 — 벤토 그리드) ---- */
 .az-features{padding:var(--section-y) 0}
@@ -172,11 +182,13 @@ img{max-width:100%;display:block}
   .az-flow__track{animation:none !important}
 }
 
-/* ---- footer (CTA 밴드 + 초대형 워드마크 클로징) ---- */
+/* ---- footer (CTA 밴드 + 초대형 워드마크 클로징). 워드마크만 예외적으로 중앙 정렬 유지 — 텍스트가
+   아니라 화면 전체를 덮는 장식용 초대형 배경 타이포이기 때문(뒤에 이어지는 .az-footer__wordmark
+   참고) ---- */
 .az-footer{position:relative;padding:clamp(64px,9vw,104px) 0 clamp(28px,4vw,40px);
   background:linear-gradient(160deg,var(--purple) 0%,#3a2a8f 55%,var(--blue) 140%);
-  overflow:hidden;text-align:center}
-.az-footer__cta{display:flex;flex-direction:column;align-items:center;gap:28px;
+  overflow:hidden;text-align:left}
+.az-footer__cta{display:flex;flex-direction:column;align-items:flex-start;gap:28px;
   padding-bottom:clamp(40px,6vw,64px)}
 .az-footer__heading{font-family:var(--font-wanted-sans);font-weight:800;
   font-size:clamp(32px,6vw,64px);line-height:1.15;letter-spacing:-.02em;margin:0;color:#fff}
@@ -195,10 +207,10 @@ img{max-width:100%;display:block}
     padding:clamp(100px,16vw,132px) 0 clamp(48px,8vw,72px)}
   .az-hero__visual{position:static;width:min(320px,80vw);margin:32px auto 0;right:auto;bottom:auto}
   .az-showcase{grid-template-columns:1fr}
-  .az-showcase__visual,.az-flowsec--pro .az-showcase__visual{order:1}
-  .az-showcase__content,.az-flowsec--pro .az-showcase__content{order:2}
-  .az-showcase__visual img,.az-flowsec--pro .az-showcase__visual img{max-width:260px;transform:none;
-    margin-bottom:clamp(24px,4vw,32px)}
+  .az-showcase__visual{order:1}
+  .az-showcase__content{order:2}
+  .az-showcase__visual img{max-width:260px;margin:0 0 clamp(24px,4vw,32px);transform:none}
+  .az-showcase__visual figcaption{text-align:left}
   .az-features__grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:760px){
