@@ -1,9 +1,12 @@
-/* ALLIZA case study — 2026-12-18 2차 재설계. 사용자 피드백 반영:
-   1) 로고 워드마크는 임의로 변형(스큐/스케일)하지 않고 있는 그대로 렌더링한다.
-   2) BIZ/PRO 각각 실제 사용 흐름(4단계)을 화살표로 이은 "플로우"로 보여준다 — 그리드 나열 금지.
-   3) 사용자가 제공한 실제 SOLUTION 카피/기능 8종을 그대로 신설 섹션에 반영한다.
-   4) 섹션마다 레이아웃을 다르게(스플릿 히어로, 센터 스테이트먼트, 지그재그 플로우 좌/우 반전,
-      벤토 그리드) 구성해 단조로움을 피한다. */
+/* ALLIZA case study — 2026-12-18 3차 수정. 디자인 시스템을 명시적으로 정리:
+   1) 로고/워드마크는 변형하지 않고 플레인 텍스트로.
+   2) "원형 블롭" 악센트 모티프(.az-blob)를 히어로/BIZ/PRO/SOLUTION에 공통으로 사용 — 흐릿한 글로우가
+      아니라 또렷한 그라디언트 원으로, 섹션마다 반복되는 하나의 그래픽 언어로 통일.
+   3) BIZ/PRO 핵심 화면은 "순서대로 읽는 플로우"가 아니라 겹쳐진 카드 더미(.az-cluster)로 큐레이션 —
+      화살표·스텝번호 같은 PPT식 플로우차트 표현을 제거.
+   4) 섹션 구분은 가로줄(border-bottom) 대신 배경색 전환 + 넉넉한 여백만으로 — 신문 느낌 제거.
+   5) 기능소개 숫자는 뮤트 텍스트가 아니라 역할색 원형 칩(.az-feature__num--purple/--blue)으로,
+      블롭 모티프와 같은 "원" 언어를 공유. */
 :root{
   --font-wanted-sans:"Wanted Sans Variable","Pretendard JP",system-ui,sans-serif;
   --font-pretendard:"Pretendard JP",system-ui,sans-serif;
@@ -24,14 +27,14 @@
   --blue-line:rgba(41,97,218,.45);
 
   --gutter:clamp(20px,5vw,64px);
-  --section-y:clamp(56px,9vw,96px);
+  --section-y:clamp(64px,10vw,112px);
 }
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#fff;font-family:var(--font-pretendard);
   -webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
-.az-shell{max-width:1120px;margin:0 auto;padding:0 var(--gutter)}
+.az-shell{max-width:1120px;margin:0 auto;padding:0 var(--gutter);position:relative;z-index:1}
 
 /* ---- back link ---- */
 .az-back{position:fixed;top:20px;left:20px;z-index:20;display:inline-flex;align-items:center;gap:8px;
@@ -41,12 +44,20 @@ img{max-width:100%;display:block}
 .az-back:hover{border-color:var(--purple-line);transform:translateX(-2px);color:#fff}
 .az-back__arrow{display:inline-block}
 
+/* ---- 블롭(원형 악센트) 공통 모티프 ---- */
+.az-blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.az-blob--hero{top:-180px;right:-180px;width:640px;height:640px;
+  background:radial-gradient(circle at 32% 32%,var(--blue) 0%,var(--purple) 62%,transparent 100%);
+  opacity:.4;filter:blur(6px)}
+.az-blob--solution{top:50%;left:50%;width:900px;height:900px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,var(--purple) 0%,transparent 68%);opacity:.14;filter:blur(4px)}
+.az-blob--biz{top:10%;left:6%;width:380px;height:380px;
+  background:radial-gradient(circle at 40% 40%,var(--purple) 0%,transparent 72%);opacity:.5;filter:blur(8px)}
+.az-blob--pro{top:10%;right:6%;width:380px;height:380px;
+  background:radial-gradient(circle at 60% 40%,var(--blue) 0%,transparent 72%);opacity:.5;filter:blur(8px)}
+
 /* ---- hero (split: 텍스트 / 실제 앱 목업 비주얼) ---- */
-.az-hero{position:relative;padding:clamp(100px,14vw,152px) 0 clamp(56px,8vw,88px);
-  border-bottom:1px solid var(--line);overflow:hidden}
-.az-hero__glow{position:absolute;top:-30%;left:50%;width:min(1100px,140vw);height:900px;
-  transform:translateX(-50%);background:radial-gradient(closest-side,rgba(89,61,195,.38),rgba(89,61,195,.08) 55%,transparent 75%);
-  filter:blur(10px);pointer-events:none;z-index:0}
+.az-hero{position:relative;padding:clamp(110px,15vw,168px) 0 clamp(72px,9vw,112px);overflow:hidden}
 .az-hero__grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;
   gap:clamp(24px,4vw,48px);align-items:center}
 .az-hero__eyebrow{font-family:var(--font-wanted-sans);font-size:13px;font-weight:700;letter-spacing:.14em;
@@ -54,13 +65,16 @@ img{max-width:100%;display:block}
 .az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(40px,7vw,80px);
   letter-spacing:-.02em;margin:0 0 26px;line-height:1}
 .az-hero__statement{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(24px,3.4vw,40px);
-  line-height:1.25;letter-spacing:-.01em;margin:0 0 24px;max-width:560px}
+  line-height:1.3;letter-spacing:-.01em;margin:0 0 22px;max-width:520px}
 .az-hl--purple{color:var(--purple)}
 .az-hero__lead{font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:rgba(255,255,255,.82);
-  max-width:560px;margin:0 0 18px}
-.az-hero__note{font-size:14px;line-height:1.7;color:var(--muted);max-width:520px}
-.az-hero__visual{display:flex;justify-content:center}
-.az-hero__visual img{width:min(420px,100%);filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+  max-width:520px;margin:0 0 14px}
+.az-hero__note{font-size:13px;line-height:1.6;color:var(--muted);max-width:480px}
+.az-hero__visual{display:flex;justify-content:center;position:relative}
+.az-hero__visual img{width:min(420px,100%);filter:drop-shadow(0 30px 60px rgba(0,0,0,.5));
+  animation:az-float 6s ease-in-out infinite}
+@keyframes az-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@media (prefers-reduced-motion:reduce){.az-hero__visual img{animation:none}}
 
 .az-tag{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;
   font-family:var(--font-wanted-sans);font-weight:700;font-size:12px;letter-spacing:.04em;
@@ -69,8 +83,8 @@ img{max-width:100%;display:block}
 .az-tag--pro{background:var(--blue-soft);border-color:var(--blue-line);color:#aecbfb}
 
 /* ---- solution (센터 스테이트먼트) ---- */
-.az-solution{padding:var(--section-y) 0;background:var(--bg-card);border-bottom:1px solid var(--line);
-  text-align:center}
+.az-solution{position:relative;padding:var(--section-y) 0;background:var(--bg-card);
+  text-align:center;overflow:hidden}
 .az-solution .az-shell{max-width:860px}
 .az-solution__eyebrow{display:inline-block;font-family:var(--font-wanted-sans);font-size:13px;
   font-weight:700;letter-spacing:.14em;color:var(--purple);margin-bottom:20px}
@@ -79,39 +93,51 @@ img{max-width:100%;display:block}
 .az-solution__desc{font-size:15px;line-height:1.8;color:var(--muted);margin:0;max-width:620px;
   margin-left:auto;margin-right:auto}
 
-/* ---- flow sections (BIZ/PRO — 지그재그 플로우, 좌/우 반전) ---- */
-.az-flowsec{padding:var(--section-y) 0;border-bottom:1px solid var(--line)}
+/* ---- BIZ/PRO 섹션 (카드 더미 클러스터 — 좌/우 반전) ---- */
+.az-flowsec{position:relative;padding:var(--section-y) 0}
 .az-flowsec--pro{background:var(--bg-card)}
-.az-flowsec__head{max-width:620px;margin-bottom:clamp(40px,5vw,56px)}
+.az-flowsec__head{max-width:560px;margin-bottom:clamp(8px,2vw,16px);position:relative;z-index:1}
 .az-flowsec__head--right{margin-left:auto;text-align:right}
 .az-flowsec__head .az-tag{margin-bottom:16px}
 .az-flowsec__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(24px,3vw,34px);
   letter-spacing:-.01em;margin:0 0 14px;line-height:1.25}
 .az-flowsec__desc{font-size:15px;line-height:1.7;color:var(--muted);margin:0}
 
-.az-flowrow{display:flex;align-items:flex-start;gap:clamp(10px,1.6vw,20px)}
-.az-flowstep{flex:1;min-width:0;margin:0;border-radius:20px;overflow:hidden;position:relative;
-  background:var(--bg-thumb);border:1px solid var(--line-strong);border-top:3px solid var(--purple-line);
-  transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s ease}
-.az-flowstep--pro{border-top-color:var(--blue-line)}
-.az-flowstep:hover{transform:translateY(-6px)}
-.az-flowstep img{width:100%;height:auto}
-.az-flowstep figcaption{padding:12px 14px 14px;font-size:13px;color:#fff;font-weight:600;line-height:1.5}
-.az-flowstep__num{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;
-  justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(7,10,17,.75);
-  backdrop-filter:blur(6px);font-family:var(--font-wanted-sans);font-size:11px;font-weight:700;color:#fff;
-  border:1px solid var(--line-strong)}
-.az-flowstep__arrow{flex:none;align-self:center;font-size:22px;color:var(--muted);margin-top:-20px}
+.az-cluster{position:relative;display:flex;justify-content:center;align-items:center;
+  padding:clamp(56px,8vw,88px) 0 clamp(24px,4vw,40px);z-index:1}
+.az-cluster__item{position:relative;z-index:1;width:min(190px,34vw);margin:0 -22px;flex:none;
+  border-radius:20px;overflow:hidden;background:var(--bg-thumb);border:1px solid var(--line-strong);
+  box-shadow:0 24px 48px -16px rgba(0,0,0,.65);
+  transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease,z-index 0s}
+.az-cluster__item img{width:100%;height:auto;display:block}
+.az-cluster__item figcaption{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+  padding:5px 12px;border-radius:999px;background:rgba(7,10,17,.78);backdrop-filter:blur(6px);
+  font-family:var(--font-wanted-sans);font-size:11px;font-weight:700;color:#fff;white-space:nowrap;
+  border:1px solid rgba(255,255,255,.14)}
+.az-cluster__item:hover{z-index:5;box-shadow:0 30px 60px -14px rgba(0,0,0,.75)}
 
-/* 지그재그: figure/화살표가 번갈아 형제로 있어 2번째·4번째 step(figure)은 각각 DOM상
-   3번째·7번째 자식 — nth-child(4n-1)로 잡는다. BIZ는 짝수 스텝이 아래로, PRO는 반대로
-   홀수 스텝(1,5번째 자식=1·3번째 step)이 아래로 — 좌우 반전 리듬 */
-.az-flowrow .az-flowstep:nth-child(4n-1){margin-top:40px}
-.az-flowrow--reverse .az-flowstep:nth-child(4n-1){margin-top:0}
-.az-flowrow--reverse .az-flowstep:nth-child(4n+1){margin-top:40px}
+/* BIZ: 부채꼴로 번갈아 기울이고 높낮이를 준다 */
+.az-cluster__item--1{transform:rotate(-7deg) translateY(14px);z-index:1}
+.az-cluster__item--2{transform:rotate(4deg) translateY(-16px);z-index:2}
+.az-cluster__item--3{transform:rotate(-3deg) translateY(10px);z-index:3}
+.az-cluster__item--4{transform:rotate(7deg) translateY(-12px);z-index:4}
+.az-cluster__item--1:hover{transform:rotate(-7deg) translateY(4px) scale(1.07)}
+.az-cluster__item--2:hover{transform:rotate(4deg) translateY(-26px) scale(1.07)}
+.az-cluster__item--3:hover{transform:rotate(-3deg) translateY(0) scale(1.07)}
+.az-cluster__item--4:hover{transform:rotate(7deg) translateY(-22px) scale(1.07)}
+
+/* PRO: 회전 방향을 반대로 — 좌우 반전 리듬 */
+.az-cluster--pro .az-cluster__item--1{transform:rotate(7deg) translateY(-14px);z-index:4}
+.az-cluster--pro .az-cluster__item--2{transform:rotate(-4deg) translateY(16px);z-index:3}
+.az-cluster--pro .az-cluster__item--3{transform:rotate(3deg) translateY(-10px);z-index:2}
+.az-cluster--pro .az-cluster__item--4{transform:rotate(-7deg) translateY(12px);z-index:1}
+.az-cluster--pro .az-cluster__item--1:hover{transform:rotate(7deg) translateY(-24px) scale(1.07)}
+.az-cluster--pro .az-cluster__item--2:hover{transform:rotate(-4deg) translateY(26px) scale(1.07)}
+.az-cluster--pro .az-cluster__item--3:hover{transform:rotate(3deg) translateY(-20px) scale(1.07)}
+.az-cluster--pro .az-cluster__item--4:hover{transform:rotate(-7deg) translateY(22px) scale(1.07)}
 
 /* ---- features (기능소개 — 벤토 그리드) ---- */
-.az-features{padding:var(--section-y) 0;border-bottom:1px solid var(--line)}
+.az-features{padding:var(--section-y) 0}
 .az-features__head{max-width:640px;margin-bottom:clamp(36px,5vw,52px)}
 .az-features__eyebrow{display:block;font-family:var(--font-wanted-sans);font-size:13px;font-weight:700;
   letter-spacing:.14em;color:var(--muted);margin-bottom:16px}
@@ -123,14 +149,18 @@ img{max-width:100%;display:block}
 .az-features__grid--half{grid-template-columns:repeat(2,1fr);margin-bottom:0}
 
 .az-feature{position:relative;padding:24px 22px;border-radius:18px;background:var(--bg-card);
-  border:1px solid var(--line-strong)}
+  border:1px solid var(--line-strong);transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s ease}
+.az-feature:hover{transform:translateY(-4px)}
 .az-feature--ai{background:linear-gradient(155deg,var(--purple-soft),var(--blue-soft));
   border-color:var(--purple-line)}
 .az-feature__badge{position:absolute;top:20px;right:20px;font-family:var(--font-wanted-sans);
   font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
   background:linear-gradient(90deg,var(--purple),var(--blue));color:#fff}
-.az-feature__num{display:block;font-family:var(--font-wanted-sans);font-weight:800;font-size:22px;
-  color:var(--muted);margin-bottom:10px}
+.az-feature__num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border-radius:50%;font-family:var(--font-wanted-sans);font-weight:800;font-size:13px;color:#fff;
+  margin-bottom:14px}
+.az-feature__num--purple{background:radial-gradient(circle at 35% 35%,var(--purple),#3a2a8f)}
+.az-feature__num--blue{background:radial-gradient(circle at 35% 35%,var(--blue),#1c3f8f)}
 .az-feature__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:17px;margin:0 0 14px}
 .az-feature__list{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:var(--muted)}
 .az-feature__list li+li{margin-top:2px}
@@ -186,10 +216,9 @@ img{max-width:100%;display:block}
   .az-features__grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:760px){
-  .az-flowrow{flex-direction:column}
-  .az-flowrow .az-flowstep{margin-top:0 !important}
-  .az-flowrow--reverse .az-flowstep{margin-top:0 !important}
-  .az-flowstep__arrow{align-self:center;margin:-4px 0;transform:rotate(90deg)}
+  .az-cluster{flex-direction:column;padding:clamp(16px,3vw,24px) 0}
+  .az-cluster__item{width:min(220px,70vw);margin:10px 0 !important;transform:none !important}
+  .az-cluster__item:hover{transform:scale(1.03) !important}
   .az-flowsec__head--right{text-align:left;margin-left:0}
 }
 @media (max-width:640px){
