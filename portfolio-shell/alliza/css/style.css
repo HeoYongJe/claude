@@ -1,12 +1,11 @@
-/* ALLIZA case study — 2026-12-18 3차 수정. 디자인 시스템을 명시적으로 정리:
-   1) 로고/워드마크는 변형하지 않고 플레인 텍스트로.
-   2) "원형 블롭" 악센트 모티프(.az-blob)를 히어로/BIZ/PRO/SOLUTION에 공통으로 사용 — 흐릿한 글로우가
-      아니라 또렷한 그라디언트 원으로, 섹션마다 반복되는 하나의 그래픽 언어로 통일.
-   3) BIZ/PRO 핵심 화면은 "순서대로 읽는 플로우"가 아니라 겹쳐진 카드 더미(.az-cluster)로 큐레이션 —
-      화살표·스텝번호 같은 PPT식 플로우차트 표현을 제거.
-   4) 섹션 구분은 가로줄(border-bottom) 대신 배경색 전환 + 넉넉한 여백만으로 — 신문 느낌 제거.
-   5) 기능소개 숫자는 뮤트 텍스트가 아니라 역할색 원형 칩(.az-feature__num--purple/--blue)으로,
-      블롭 모티프와 같은 "원" 언어를 공유. */
+/* ALLIZA case study — 2026-12-18 5차 수정. 핵심 피드백: 히어로가 다른 섹션과 같은 위계로 보이고,
+   BIZ/PRO가 작은 덩어리 안에 이미지를 가둬 답답하다. 대응:
+   1) 히어로를 다른 섹션과 완전히 다른 템플릿으로 — 풀 비포트 높이, 텍스트는 하단 고정, 비주얼은
+      화면 가장자리로 블리드, 타이틀 스케일을 본문 섹션 제목의 3배 이상으로 키워 위계를 명확히 분리.
+   2) BIZ/PRO는 4장을 동일 크기로 쌓지 않고 "대표 화면 1장 크게 + 보조 화면 3장 작게"의 쇼케이스
+      레이아웃(.az-showcase)으로 — 레퍼런스(PnC Chips)처럼 큰 비주얼 하나가 시선을 끌고 나머지는
+      작은 보조 요소로 물러나게.
+   3) "원형 블롭" 악센트 모티프(.az-blob)는 유지, 섹션 구분은 배경색 전환만으로. */
 :root{
   --font-wanted-sans:"Wanted Sans Variable","Pretendard JP",system-ui,sans-serif;
   --font-pretendard:"Pretendard JP",system-ui,sans-serif;
@@ -56,22 +55,26 @@ img{max-width:100%;display:block}
 .az-blob--pro{top:10%;right:6%;width:380px;height:380px;
   background:radial-gradient(circle at 60% 40%,var(--blue) 0%,transparent 72%);opacity:.5;filter:blur(8px)}
 
-/* ---- hero (split: 텍스트 / 실제 앱 목업 비주얼) ---- */
-.az-hero{position:relative;padding:clamp(110px,15vw,168px) 0 clamp(72px,9vw,112px);overflow:hidden}
-.az-hero__grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;
-  gap:clamp(24px,4vw,48px);align-items:center}
+/* ---- hero (풀 비포트, 텍스트 하단 고정 + 비주얼 가장자리 블리드 — 본문 섹션과 다른 전용 템플릿) ---- */
+.az-hero{position:relative;height:100vh;min-height:660px;max-height:1000px;overflow:hidden;
+  display:flex;align-items:flex-end;padding:0 0 clamp(64px,8vw,104px)}
+.az-hero__beam{position:absolute;top:18%;left:-20%;width:150%;height:260px;z-index:0;
+  background:linear-gradient(100deg,transparent 0%,rgba(89,61,195,.4) 42%,rgba(41,97,218,.34) 58%,transparent 100%);
+  transform:rotate(-13deg);filter:blur(54px);pointer-events:none}
+.az-hero__text{position:relative;z-index:2;max-width:640px;padding:0 var(--gutter)}
 .az-hero__eyebrow{font-family:var(--font-wanted-sans);font-size:13px;font-weight:700;letter-spacing:.14em;
-  color:var(--muted);margin-bottom:18px}
-.az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(40px,7vw,80px);
-  letter-spacing:-.02em;margin:0 0 26px;line-height:1}
-.az-hero__statement{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(24px,3.4vw,40px);
-  line-height:1.3;letter-spacing:-.01em;margin:0 0 22px;max-width:520px}
+  color:var(--muted);margin-bottom:20px}
+.az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(64px,11vw,140px);
+  letter-spacing:-.03em;margin:0 0 28px;line-height:.95}
+.az-hero__statement{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(22px,3vw,34px);
+  line-height:1.3;letter-spacing:-.01em;margin:0 0 20px;max-width:560px}
 .az-hl--purple{color:var(--purple)}
-.az-hero__lead{font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:rgba(255,255,255,.82);
-  max-width:520px;margin:0 0 14px}
-.az-hero__note{font-size:13px;line-height:1.6;color:var(--muted);max-width:480px}
-.az-hero__visual{display:flex;justify-content:center;position:relative}
-.az-hero__visual img{width:min(420px,100%);filter:drop-shadow(0 30px 60px rgba(0,0,0,.5));
+.az-hero__lead{font-size:clamp(15px,1.6vw,17px);line-height:1.7;color:rgba(255,255,255,.82);
+  max-width:520px;margin:0 0 12px}
+.az-hero__note{font-size:12px;line-height:1.6;color:var(--muted);max-width:480px}
+.az-hero__visual{position:absolute;z-index:1;right:clamp(-64px,-4vw,-16px);bottom:clamp(-32px,-3vw,0px);
+  width:min(640px,48vw)}
+.az-hero__visual img{width:100%;filter:drop-shadow(0 40px 72px rgba(0,0,0,.55));
   animation:az-float 6s ease-in-out infinite}
 @keyframes az-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 @media (prefers-reduced-motion:reduce){.az-hero__visual img{animation:none}}
@@ -93,48 +96,36 @@ img{max-width:100%;display:block}
 .az-solution__desc{font-size:15px;line-height:1.8;color:var(--muted);margin:0;max-width:620px;
   margin-left:auto;margin-right:auto}
 
-/* ---- BIZ/PRO 섹션 (카드 더미 클러스터 — 좌/우 반전) ---- */
-.az-flowsec{position:relative;padding:var(--section-y) 0}
+/* ---- BIZ/PRO 섹션 (대표 화면 1장 크게 + 보조 화면 3장 작게 — 좌/우 반전) ---- */
+.az-flowsec{position:relative;padding:var(--section-y) 0;overflow:hidden}
 .az-flowsec--pro{background:var(--bg-card)}
-.az-flowsec__head{max-width:560px;margin-bottom:clamp(8px,2vw,16px);position:relative;z-index:1}
-.az-flowsec__head--right{margin-left:auto;text-align:right}
-.az-flowsec__head .az-tag{margin-bottom:16px}
-.az-flowsec__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(24px,3vw,34px);
-  letter-spacing:-.01em;margin:0 0 14px;line-height:1.25}
-.az-flowsec__desc{font-size:15px;line-height:1.7;color:var(--muted);margin:0}
+.az-flowsec__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(26px,3.2vw,36px);
+  letter-spacing:-.01em;margin:16px 0 16px;line-height:1.25}
+.az-flowsec__desc{font-size:15px;line-height:1.7;color:var(--muted);margin:0 0 clamp(28px,4vw,40px);
+  max-width:460px}
 
-.az-cluster{position:relative;display:flex;justify-content:center;align-items:center;
-  padding:clamp(56px,8vw,88px) 0 clamp(24px,4vw,40px);z-index:1}
-.az-cluster__item{position:relative;z-index:1;width:min(190px,34vw);margin:0 -22px;flex:none;
-  border-radius:20px;overflow:hidden;background:var(--bg-thumb);border:1px solid var(--line-strong);
-  box-shadow:0 24px 48px -16px rgba(0,0,0,.65);
-  transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease,z-index 0s}
-.az-cluster__item img{width:100%;height:auto;display:block}
-.az-cluster__item figcaption{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
-  padding:5px 12px;border-radius:999px;background:rgba(7,10,17,.78);backdrop-filter:blur(6px);
-  font-family:var(--font-wanted-sans);font-size:11px;font-weight:700;color:#fff;white-space:nowrap;
-  border:1px solid rgba(255,255,255,.14)}
-.az-cluster__item:hover{z-index:5;box-shadow:0 30px 60px -14px rgba(0,0,0,.75)}
+.az-showcase{position:relative;z-index:1;display:grid;grid-template-columns:.85fr 1fr;
+  gap:clamp(40px,6vw,72px);align-items:center}
+.az-showcase__visual{order:1;margin:0;position:relative}
+.az-showcase__visual img{width:100%;max-width:340px;display:block;margin:0 auto;border-radius:26px;
+  border:1px solid var(--line-strong);box-shadow:0 32px 64px -18px rgba(0,0,0,.65);
+  transform:rotate(-3deg)}
+.az-showcase__visual figcaption{text-align:center;margin-top:18px;font-family:var(--font-wanted-sans);
+  font-size:13px;font-weight:700;color:var(--muted)}
+.az-showcase__content{order:2;position:relative}
 
-/* BIZ: 부채꼴로 번갈아 기울이고 높낮이를 준다 */
-.az-cluster__item--1{transform:rotate(-7deg) translateY(14px);z-index:1}
-.az-cluster__item--2{transform:rotate(4deg) translateY(-16px);z-index:2}
-.az-cluster__item--3{transform:rotate(-3deg) translateY(10px);z-index:3}
-.az-cluster__item--4{transform:rotate(7deg) translateY(-12px);z-index:4}
-.az-cluster__item--1:hover{transform:rotate(-7deg) translateY(4px) scale(1.07)}
-.az-cluster__item--2:hover{transform:rotate(4deg) translateY(-26px) scale(1.07)}
-.az-cluster__item--3:hover{transform:rotate(-3deg) translateY(0) scale(1.07)}
-.az-cluster__item--4:hover{transform:rotate(7deg) translateY(-22px) scale(1.07)}
+.az-showcase__support{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.az-showcase__support figure{margin:0;border-radius:14px;overflow:hidden;background:var(--bg-thumb);
+  border:1px solid var(--line);transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s ease}
+.az-showcase__support figure:hover{transform:translateY(-5px);border-color:var(--line-strong)}
+.az-showcase__support img{width:100%;display:block}
+.az-showcase__support figcaption{padding:9px 8px;font-family:var(--font-wanted-sans);font-size:11px;
+  font-weight:700;color:var(--muted);text-align:center}
 
-/* PRO: 회전 방향을 반대로 — 좌우 반전 리듬 */
-.az-cluster--pro .az-cluster__item--1{transform:rotate(7deg) translateY(-14px);z-index:4}
-.az-cluster--pro .az-cluster__item--2{transform:rotate(-4deg) translateY(16px);z-index:3}
-.az-cluster--pro .az-cluster__item--3{transform:rotate(3deg) translateY(-10px);z-index:2}
-.az-cluster--pro .az-cluster__item--4{transform:rotate(-7deg) translateY(12px);z-index:1}
-.az-cluster--pro .az-cluster__item--1:hover{transform:rotate(7deg) translateY(-24px) scale(1.07)}
-.az-cluster--pro .az-cluster__item--2:hover{transform:rotate(-4deg) translateY(26px) scale(1.07)}
-.az-cluster--pro .az-cluster__item--3:hover{transform:rotate(3deg) translateY(-20px) scale(1.07)}
-.az-cluster--pro .az-cluster__item--4:hover{transform:rotate(-7deg) translateY(22px) scale(1.07)}
+/* PRO: 비주얼을 반대쪽으로, 기울기도 반전 — 좌우 반전 리듬 */
+.az-flowsec--pro .az-showcase__visual{order:2}
+.az-flowsec--pro .az-showcase__content{order:1}
+.az-flowsec--pro .az-showcase__visual img{transform:rotate(3deg)}
 
 /* ---- features (기능소개 — 벤토 그리드) ---- */
 .az-features{padding:var(--section-y) 0}
@@ -211,15 +202,18 @@ img{max-width:100%;display:block}
 
 /* ---- responsive ---- */
 @media (max-width:960px){
-  .az-hero__grid{grid-template-columns:1fr;text-align:left}
-  .az-hero__visual{order:-1;max-width:320px;margin:0 auto}
+  .az-hero{height:auto;min-height:0;max-height:none;align-items:stretch;flex-direction:column;
+    padding:clamp(100px,16vw,132px) 0 clamp(48px,8vw,72px)}
+  .az-hero__visual{position:static;width:min(320px,80vw);margin:32px auto 0;right:auto;bottom:auto}
+  .az-showcase{grid-template-columns:1fr}
+  .az-showcase__visual,.az-flowsec--pro .az-showcase__visual{order:1}
+  .az-showcase__content,.az-flowsec--pro .az-showcase__content{order:2}
+  .az-showcase__visual img,.az-flowsec--pro .az-showcase__visual img{max-width:260px;transform:none;
+    margin-bottom:clamp(24px,4vw,32px)}
   .az-features__grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:760px){
-  .az-cluster{flex-direction:column;padding:clamp(16px,3vw,24px) 0}
-  .az-cluster__item{width:min(220px,70vw);margin:10px 0 !important;transform:none !important}
-  .az-cluster__item:hover{transform:scale(1.03) !important}
-  .az-flowsec__head--right{text-align:left;margin-left:0}
+  .az-showcase__support{gap:8px}
 }
 @media (max-width:640px){
   .az-back{top:14px;left:14px;padding:8px 14px;font-size:12px}
