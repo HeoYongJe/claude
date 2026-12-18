@@ -48,32 +48,33 @@ img{max-width:100%;display:block}
 .az-blob--hero{top:-180px;right:-180px;width:640px;height:640px;
   background:radial-gradient(circle at 32% 32%,var(--blue) 0%,var(--purple) 62%,transparent 100%);
   opacity:.4;filter:blur(6px)}
-.az-blob--solution{top:50%;left:50%;width:900px;height:900px;transform:translate(-50%,-50%);
-  background:radial-gradient(circle,var(--purple) 0%,transparent 68%);opacity:.14;filter:blur(4px)}
 .az-blob--biz{top:10%;left:6%;width:380px;height:380px;
   background:radial-gradient(circle at 40% 40%,var(--purple) 0%,transparent 72%);opacity:.5;filter:blur(8px)}
 .az-blob--pro{top:10%;right:6%;width:380px;height:380px;
   background:radial-gradient(circle at 60% 40%,var(--blue) 0%,transparent 72%);opacity:.5;filter:blur(8px)}
 
-/* ---- hero (풀 비포트, 텍스트 하단 고정 + 비주얼 가장자리 블리드 — 본문 섹션과 다른 전용 템플릿) ---- */
-.az-hero{position:relative;height:100vh;min-height:660px;max-height:1000px;overflow:hidden;
+/* ---- hero (풀 비포트, 비주얼이 배경처럼 크게 깔리고 텍스트가 그 위에 얹히는 구성 — 본문 섹션과
+   다른 전용 템플릿. 텍스트/비주얼을 좌우로 나눈 2분할이 아니라, 비주얼을 배경층으로 깔고 하단
+   그라디언트로 텍스트 가독성을 확보하는 오버레이 방식) ---- */
+.az-hero{position:relative;height:100vh;min-height:660px;max-height:1040px;overflow:hidden;
   display:flex;align-items:flex-end;padding:0 0 clamp(64px,8vw,104px)}
-.az-hero__beam{position:absolute;top:18%;left:-20%;width:150%;height:260px;z-index:0;
+.az-hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,var(--bg) 0%,rgba(7,10,17,.86) 26%,rgba(7,10,17,.35) 52%,transparent 74%)}
+.az-hero__beam{position:absolute;top:10%;left:-20%;width:150%;height:260px;z-index:0;
   background:linear-gradient(100deg,transparent 0%,rgba(89,61,195,.4) 42%,rgba(41,97,218,.34) 58%,transparent 100%);
   transform:rotate(-13deg);filter:blur(54px);pointer-events:none}
-.az-hero__text{position:relative;z-index:2;max-width:640px;padding:0 var(--gutter)}
+.az-hero__text{position:relative;z-index:2;max-width:680px;padding:0 var(--gutter)}
 .az-hero__eyebrow{font-family:var(--font-wanted-sans);font-size:13px;font-weight:700;letter-spacing:.14em;
   color:var(--muted);margin-bottom:20px}
 .az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(64px,11vw,140px);
   letter-spacing:-.03em;margin:0 0 28px;line-height:.95}
 .az-hero__statement{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(22px,3vw,34px);
-  line-height:1.3;letter-spacing:-.01em;margin:0 0 20px;max-width:560px}
+  line-height:1.3;letter-spacing:-.01em;margin:0 0 20px;max-width:600px}
 .az-hl--purple{color:var(--purple)}
 .az-hero__lead{font-size:clamp(15px,1.6vw,17px);line-height:1.7;color:rgba(255,255,255,.82);
-  max-width:520px;margin:0 0 12px}
+  max-width:560px;margin:0 0 12px}
 .az-hero__note{font-size:12px;line-height:1.6;color:var(--muted);max-width:480px}
-.az-hero__visual{position:absolute;z-index:1;right:clamp(-64px,-4vw,-16px);bottom:clamp(-32px,-3vw,0px);
-  width:min(640px,48vw)}
+.az-hero__visual{position:absolute;z-index:0;top:4%;right:-6%;width:min(780px,64vw)}
 .az-hero__visual img{width:100%;filter:drop-shadow(0 40px 72px rgba(0,0,0,.55));
   animation:az-float 6s ease-in-out infinite}
 @keyframes az-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
@@ -84,17 +85,6 @@ img{max-width:100%;display:block}
   border:1px solid transparent}
 .az-tag--biz{background:var(--purple-soft);border-color:var(--purple-line);color:#c9bdf5}
 .az-tag--pro{background:var(--blue-soft);border-color:var(--blue-line);color:#aecbfb}
-
-/* ---- solution (센터 스테이트먼트) ---- */
-.az-solution{position:relative;padding:var(--section-y) 0;background:var(--bg-card);
-  text-align:center;overflow:hidden}
-.az-solution .az-shell{max-width:860px}
-.az-solution__eyebrow{display:inline-block;font-family:var(--font-wanted-sans);font-size:13px;
-  font-weight:700;letter-spacing:.14em;color:var(--purple);margin-bottom:20px}
-.az-solution__statement{font-family:var(--font-wanted-sans);font-weight:800;
-  font-size:clamp(22px,3.6vw,38px);line-height:1.45;letter-spacing:-.01em;margin:0 0 24px}
-.az-solution__desc{font-size:15px;line-height:1.8;color:var(--muted);margin:0;max-width:620px;
-  margin-left:auto;margin-right:auto}
 
 /* ---- BIZ/PRO 섹션 (대표 화면 1장 크게 + 보조 화면 3장 작게 — 좌/우 반전) ---- */
 .az-flowsec{position:relative;padding:var(--section-y) 0;overflow:hidden}
@@ -108,8 +98,7 @@ img{max-width:100%;display:block}
   gap:clamp(40px,6vw,72px);align-items:center}
 .az-showcase__visual{order:1;margin:0;position:relative}
 .az-showcase__visual img{width:100%;max-width:340px;display:block;margin:0 auto;border-radius:26px;
-  border:1px solid var(--line-strong);box-shadow:0 32px 64px -18px rgba(0,0,0,.65);
-  transform:rotate(-3deg)}
+  border:1px solid var(--line-strong);box-shadow:0 32px 64px -18px rgba(0,0,0,.65)}
 .az-showcase__visual figcaption{text-align:center;margin-top:18px;font-family:var(--font-wanted-sans);
   font-size:13px;font-weight:700;color:var(--muted)}
 .az-showcase__content{order:2;position:relative}
@@ -122,10 +111,10 @@ img{max-width:100%;display:block}
 .az-showcase__support figcaption{padding:9px 8px;font-family:var(--font-wanted-sans);font-size:11px;
   font-weight:700;color:var(--muted);text-align:center}
 
-/* PRO: 비주얼을 반대쪽으로, 기울기도 반전 — 좌우 반전 리듬 */
+/* PRO: 비주얼을 반대쪽으로 — 좌우 반전 리듬. 실제 화면 캡처는 임의로 기울이지 않고 항상 똑바로
+   둔다(기울임은 장식용 히어로 목업 그래픽에만 적용) */
 .az-flowsec--pro .az-showcase__visual{order:2}
 .az-flowsec--pro .az-showcase__content{order:1}
-.az-flowsec--pro .az-showcase__visual img{transform:rotate(3deg)}
 
 /* ---- features (기능소개 — 벤토 그리드) ---- */
 .az-features{padding:var(--section-y) 0}
@@ -175,8 +164,8 @@ img{max-width:100%;display:block}
 .az-flow__track{display:flex;gap:14px;width:max-content;
   filter:grayscale(.8) brightness(.38) blur(.3px);opacity:.5}
 .az-flow__track img{width:92px;height:auto;border-radius:12px;flex:none}
-.az-flow__row--a .az-flow__track{animation:az-flow-left 86s linear infinite}
-.az-flow__row--b .az-flow__track{animation:az-flow-right 94s linear infinite}
+.az-flow__row--a .az-flow__track{animation:az-flow-left 42s linear infinite}
+.az-flow__row--b .az-flow__track{animation:az-flow-right 46s linear infinite}
 @keyframes az-flow-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes az-flow-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){
