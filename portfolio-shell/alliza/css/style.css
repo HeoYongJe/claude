@@ -12,7 +12,21 @@
    흰색/회색 톤으로 대체. 기능소개 숫자칩의 보라/파랑 교차 배색도 제거 — 8개 기능 모두 실제로는
    BIZ/PRO 특정 역할이 아니라 플랫폼 공용 기능이라 역할색을 쓸 근거가 없었음. BIZ/PRO 섹션 배경의
    단색 블롭(.az-blob--biz 보라, .az-blob--pro 파랑)과 역할 태그(.az-tag--biz/--pro)만 역할
-   구분용 포인트 색으로 유지. */
+   구분용 포인트 색으로 유지.
+
+   2026-12-19 9차 수정 — 폭·히어로 구도·강조색·footer 정렬 조정. ① .az-shell max-width를
+   1120px→1360px로 확장(모든 섹션이 답답해 보인다는 피드백 — 1120px은 7차에서 그리드 도입 때
+   임의로 잡은 값이었고 특별한 근거는 없었음). ② 히어로 폰 목업을 텍스트에 더 가깝게 당김
+   (top:4%→18%, right:-6%→4%, width 780px→620px). ③ 히어로 강조색을 BIZ 보라(--purple)에서
+   새 전용 강조색 --accent(#FFC861, 웜 골드)로 교체 — 어두운 배경 위 가독성 문제 + 보라는 BIZ
+   역할색으로 이미 의미가 고정돼 있어 히어로 카피 강조에 쓰기엔 혼동 소지가 있었음. 클래스명도
+   `.az-hl--purple` → `.az-hl--accent`로 변경. ④ 히어로 lead 문단 max-width를 560px→640px로
+   넓혀 줄바꿈을 3줄→2줄로 정리, statement는 살짝 키우고 lead는 살짝 옅게(opacity) 해서 위계 대비
+   강화. ⑤ footer는 사용자가 "클로징 섹션은 가운데가 정서적으로 맞다"고 명시적으로 요청해 스위스
+   그리드의 좌측 정렬 규칙에서 예외로 두고 전체 중앙 정렬로 되돌림 — `.az-footer__cta`/
+   `.az-footer__meta`를 `.az-col-main`(1~10열) 대신 새 유틸리티 `.az-col-full`(1~12열 전체)로
+   바꿔 그리드 폭 전체를 기준으로 대칭 중앙 정렬되게 함(그래야 10열짜리 박스 안에서만 가운데
+   정렬되는 비대칭을 피할 수 있음). */
 :root{
   --font-wanted-sans:"Wanted Sans Variable","Pretendard JP",system-ui,sans-serif;
   --font-pretendard:"Pretendard JP",system-ui,sans-serif;
@@ -32,6 +46,8 @@
   --blue-soft:rgba(41,97,218,.16);
   --blue-line:rgba(41,97,218,.45);
 
+  --accent:#FFC861;
+
   --gutter:clamp(20px,5vw,64px);
   --section-y:clamp(64px,10vw,112px);
 }
@@ -45,9 +61,10 @@ img{max-width:100%;display:block}
    제목·본문·버튼·이미지 묶음이 전부 같은 1열 세로선에서 시작하도록, 섹션별 콘텐츠 래퍼에는
    .az-col-main을 붙인다. 가운데 정렬(text-align:center, margin:0 auto)은 쓰지 않는다 — 예외는
    화면 전체를 덮는 순수 장식 배경 요소(히어로 비주얼, footer의 초대형 워드마크)뿐. */
-.az-shell{max-width:1120px;margin:0 auto;padding:0 var(--gutter);position:relative;z-index:1;
+.az-shell{max-width:1360px;margin:0 auto;padding:0 var(--gutter);position:relative;z-index:1;
   display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(12px,2vw,24px)}
 .az-col-main{grid-column:1 / 11}
+.az-col-full{grid-column:1 / 13}
 @media (max-width:480px){
   :root{--gutter:18px}
   .az-col-main{grid-column:1 / 12}
@@ -89,13 +106,13 @@ img{max-width:100%;display:block}
   color:var(--muted);margin-bottom:20px}
 .az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(64px,11vw,140px);
   letter-spacing:-.03em;margin:0 0 28px;line-height:.95}
-.az-hero__statement{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(22px,3vw,34px);
-  line-height:1.3;letter-spacing:-.01em;margin:0 0 20px;max-width:600px}
-.az-hl--purple{color:var(--purple)}
-.az-hero__lead{font-size:clamp(15px,1.6vw,17px);line-height:1.7;color:rgba(255,255,255,.82);
-  max-width:560px;margin:0 0 12px}
+.az-hero__statement{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(24px,3.4vw,38px);
+  line-height:1.28;letter-spacing:-.01em;margin:0 0 22px;max-width:640px}
+.az-hl--accent{color:var(--accent)}
+.az-hero__lead{font-size:clamp(15px,1.5vw,16px);line-height:1.75;color:rgba(255,255,255,.68);
+  max-width:640px;margin:0 0 14px;font-weight:400}
 .az-hero__note{font-size:12px;line-height:1.6;color:var(--muted);max-width:480px}
-.az-hero__visual{position:absolute;z-index:0;top:4%;right:-6%;width:min(780px,64vw)}
+.az-hero__visual{position:absolute;z-index:0;top:18%;right:4%;width:min(620px,46vw)}
 .az-hero__visual img{width:100%;filter:drop-shadow(0 40px 72px rgba(0,0,0,.55));
   animation:az-float 6s ease-in-out infinite}
 @keyframes az-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
@@ -191,12 +208,12 @@ img{max-width:100%;display:block}
 
 /* ---- footer (CTA 밴드 + 초대형 워드마크 클로징). footer는 BIZ/PRO 둘 중 하나의 역할이 아니라
    페이지 전체를 닫는 공용 프레임이라 완전히 무채색으로 — 보라+파랑을 섞은 그라디언트는 쓰지 않는다.
-   워드마크만 예외적으로 중앙 정렬 유지 — 텍스트가 아니라 화면 전체를 덮는 장식용 초대형 배경
-   타이포이기 때문(뒤에 이어지는 .az-footer__wordmark 참고) ---- */
+   정렬은 사용자 요청에 따라 footer만 스위스 그리드의 좌측 정렬 규칙에서 예외로 두고 텍스트·
+   워드마크 모두 중앙 정렬(마무리 클로징 섹션이라 가운데가 정서적으로 어울린다는 피드백) ---- */
 .az-footer{position:relative;padding:clamp(64px,9vw,104px) 0 clamp(28px,4vw,40px);
   background:linear-gradient(160deg,var(--bg-card) 0%,var(--bg) 100%);
-  overflow:hidden;text-align:left}
-.az-footer__cta{display:flex;flex-direction:column;align-items:flex-start;gap:28px;
+  overflow:hidden;text-align:center}
+.az-footer__cta{display:flex;flex-direction:column;align-items:center;gap:28px;
   padding-bottom:clamp(40px,6vw,64px)}
 .az-footer__heading{font-family:var(--font-wanted-sans);font-weight:800;
   font-size:clamp(32px,6vw,64px);line-height:1.15;letter-spacing:-.02em;margin:0;color:#fff}
