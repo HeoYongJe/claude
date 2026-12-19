@@ -208,9 +208,8 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-footer__btn:hover{transform:translateY(-2px)}
 
 /* ---- responsive ---- */
-/* 큰 모니터(QHD·4K): 1920과 비슷한 비율로 보이게 전체를 확대 */
-@media (min-width:2400px){ body{zoom:1.25} }
-@media (min-width:3200px){ body{zoom:1.6} }
+/* 4K를 배율 100%로 쓰는 경우만 2560과 같은 비율로 확대. 2560(QHD)·울트라와이드는 확대하지 않는다 */
+@media (min-width:3800px) and (min-height:1700px){ body{zoom:1.5} }
 @media (max-width:1100px){
   .az-dash{padding-left:calc(var(--gutter) + 32px)}
   .az-rec__stage{grid-template-columns:minmax(0,290px) 32px minmax(0,290px);justify-content:center}
