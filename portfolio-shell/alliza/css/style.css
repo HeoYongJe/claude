@@ -41,26 +41,6 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
   transition:transform .2s ease}
 .az-back:hover{transform:translateX(-2px)}
 
-/* ---- shared label / tag / dot system ---- */
-.az-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-wanted-sans);
-  font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.az-eyebrow--biz{color:var(--purple)}
-.az-eyebrow--pro{color:var(--blue)}
-.az-eyebrow__dot{width:6px;height:6px;border-radius:50%;background:currentColor}
-.az-dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}
-.az-dot--biz{background:var(--purple)}
-.az-dot--pro{background:var(--blue)}
-.az-tag{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
-  font-family:var(--font-wanted-sans);font-size:13px;font-weight:700;border:1px solid}
-.az-tag--biz{background:var(--purple-tint);border-color:var(--purple-line);color:var(--purple)}
-.az-tag--pro{background:var(--blue-tint);border-color:var(--blue-line);color:var(--blue)}
-
-/* ---- flat screenshot card — 레퍼런스(heare, 기차표 예매 앱) 전부 베젤 없는 납작한 카드였다.
-   둥근 모서리 + 옅은 테두리 + 부드러운 그림자만. ---- */
-.az-shot{border-radius:20px;overflow:hidden;background:var(--card);
-  border:1px solid var(--line);box-shadow:0 20px 48px -28px rgba(21,19,28,.35)}
-.az-shot img{width:100%;display:block}
-
 /* ---- hero (19차): ChronoTek 레퍼런스 구조 — 오른쪽 화면 밖으로 빠지는 기울어진 라운드 패널,
    왼쪽 툴 아이콘→제목→설명→버튼, 오른쪽 폰 2대가 패널 아래로 튀어나옴.
    --u는 1440 기준 14.4px. 패널 왼쪽 변은 아래 섹션 콘텐츠의 왼쪽 선과 맞춘다. ---- */
@@ -96,36 +76,111 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-meta__item dt{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px;
   font-family:var(--font-wanted-sans)}
 .az-meta__item dd{font-family:var(--font-wanted-sans);font-weight:700;font-size:18px}
-.az-meta__value--todo{color:var(--muted);font-weight:500;font-style:italic;font-size:15px}
 .az-meta__sub{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:4px}
 .az-meta__tools{display:flex;flex-wrap:wrap;gap:6px}
 .az-tool{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;
   background:var(--bg);border:1px solid var(--line);color:var(--ink)}
 
-/* ---- BIZ / PRO flow sections — 기차표 예매 앱 레퍼런스 그대로: 큰 메인 화면 1장 + 텍스트
-   바로 아래 작은 카드 3개. 배경은 역할색을 살짝 섞은 옅은 틴트(플랫 컬러, 글로우 없음)로만
-   구분 — PRO는 좌우를 거울처럼 반전. ---- */
-.az-flowsec{padding:var(--section-y) 0}
-.az-flowsec--biz{background:var(--purple-tint)}
-.az-flowsec--pro{background:var(--blue-tint)}
-.az-flowsec__grid{display:flex;align-items:flex-start;gap:clamp(32px,5vw,64px)}
-.az-flowsec__head{flex:1 1 420px}
-.az-flowsec__title{font-family:var(--font-wanted-sans);font-weight:800;
-  font-size:clamp(24px,2.6vw,32px);letter-spacing:-.01em;margin:14px 0 14px;line-height:1.25}
-.az-flowsec__desc{font-size:15px;line-height:1.7;color:var(--muted)}
-.az-flowsec__main{flex:1 1 320px;margin:0;display:flex;flex-direction:column;align-items:center}
-.az-flowsec__main .az-shot{width:min(300px,100%)}
-.az-flowsec__main figcaption{margin-top:16px;font-family:var(--font-wanted-sans);font-size:13px;
-  font-weight:700;color:var(--muted)}
-.az-flowsec--pro .az-flowsec__grid{flex-direction:row-reverse}
+/* ---- 본문 공통 (20차) ---- */
+.az-sec{padding:clamp(72px,9vw,136px) 0}
+.az-sec h3{margin:0;font-family:var(--font-wanted-sans);font-weight:700;font-size:18px;line-height:1.4}
+.az-sec p,.az-sec dd{word-break:keep-all}
+.az-sec ol,.az-sec ul{list-style:none;margin:0;padding:0}
+.az-label{font-family:var(--font-wanted-sans);font-size:15px;font-weight:600;color:var(--muted)}
+.az-h2{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(26px,3vw,42px);
+  letter-spacing:-.02em;line-height:1.3;word-break:keep-all;text-wrap:balance}
+.az-label + .az-h2{margin-top:16px}
+.az-lead{margin-top:20px;max-width:640px;font-size:17px;line-height:1.8;color:#5D6678}
+.az-screen{position:relative}
+.az-screen img,.az-book__screens img{width:100%;height:auto;border-radius:24px;
+  box-shadow:0 24px 48px -20px rgba(20,24,60,.35)}
 
-.az-keyshots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:clamp(24px,3vw,32px)}
-.az-keyshot__thumb{margin:0 0 10px;border-radius:12px;overflow:hidden;background:var(--card);
-  border:1px solid var(--line)}
-.az-keyshot__thumb img{width:100%;display:block}
-.az-keyshot h4{display:flex;align-items:center;margin:0 0 4px;font-family:var(--font-wanted-sans);
-  font-size:13px;font-weight:700}
-.az-keyshot p{font-size:12px;line-height:1.55;color:var(--muted)}
+/* 01 overview — Manrim: 왼쪽 라벨 / 오른쪽 본문, 아래 ChronoTek 테두리 카드 3개 */
+.az-over{background:#fff}
+.az-over__top{display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.az-over__top .az-label{padding-top:14px}
+.az-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(40px,5vw,72px)}
+.az-card{padding:32px;border:1px solid #DDE1EA;border-radius:20px}
+.az-card p{margin-top:12px;font-size:16px;line-height:1.75;color:#5D6678}
+
+/* 02 service flow */
+.az-loop{background:#ECEFF6}
+.az-loop__steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:clamp(36px,4vw,56px) !important}
+.az-step h3{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:20px}
+.az-step h3::after{content:"";flex:1;height:2px;background:#C3CADA;margin-right:-20px}
+.az-step:last-child h3::after{margin-right:0}
+.az-step h3 span,.az-book__screens h3 span,.az-dash__list>li>span,.az-dash__screen i{
+  display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;
+  font:700 15px/1 var(--font-wanted-sans)}
+.az-step h3 span{background:var(--ink);color:#fff}
+.az-step__cell{padding:22px;border-radius:16px;color:#fff;min-height:132px}
+.az-step__cell + .az-step__cell{margin-top:12px}
+.az-step__cell--biz{background:var(--purple)}
+.az-step__cell--pro{background:var(--blue)}
+.az-step__cell b{font-family:var(--font-wanted-sans);font-size:14px}
+.az-step__cell p{margin-top:8px;font-size:16px;line-height:1.6}
+.az-loop__back{position:relative;margin:0 calc(12.5% - 8px);padding:0 0 14px;height:44px;border:2px solid #8A94A8;
+  border-top:0;border-radius:0 0 18px 18px;margin-top:16px;display:grid;place-items:end center;
+  font-family:var(--font-wanted-sans);font-size:15px;font-weight:600;color:#4A5366}
+.az-loop__back::before{content:"";position:absolute;left:-7px;top:-2px;width:10px;height:10px;
+  border:solid #8A94A8;border-width:2px 0 0 2px;transform:rotate(45deg)}
+.az-loop__admin{margin-top:36px;font-size:15px;line-height:1.7;color:#5D6678}
+.az-loop__admin b{margin-right:12px;color:var(--ink)}
+
+/* 03·05 컬러 밴드 — Blossomz: 단색 배경 + 텍스트 옆으로 화면을 나란히 */
+.az-band{color:#fff}
+.az-band--biz{background:var(--purple)}
+.az-band--pro{background:var(--blue)}
+.az-band .az-label{color:rgba(255,255,255,.85)}
+.az-book{display:grid;grid-template-columns:minmax(260px,1fr) 2.3fr;gap:clamp(32px,5vw,72px);align-items:center}
+.az-book .az-h2{font-size:clamp(26px,2.5vw,36px)}
+.az-ba{margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.4);font-size:16px;line-height:1.75}
+.az-ba dt{font-family:var(--font-wanted-sans);font-weight:700}
+.az-ba dd{margin:4px 0 18px;color:rgba(255,255,255,.9)}
+.az-book__screens{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.8vw,24px)}
+.az-book__screens h3{display:flex;align-items:center;gap:10px;margin-top:20px}
+.az-book__screens h3 span{background:#fff;color:var(--purple)}
+
+/* 04 recommend */
+.az-rec{background:#fff}
+.az-rec__head{text-align:center}
+.az-rec__head .az-lead{margin-inline:auto}
+.az-rec__stage{display:grid;grid-template-columns:1fr minmax(0,290px) 72px minmax(0,290px) 1fr;
+  gap:clamp(16px,2.4vw,36px);align-items:center;margin-top:clamp(40px,5vw,72px)}
+.az-rec__note p{margin-top:8px;font-size:16px;line-height:1.75;color:#5D6678}
+.az-rec__note--pro{text-align:right}
+.az-rec__note--pro h3{color:var(--blue)}
+.az-rec__note--biz h3{color:var(--purple)}
+.az-rec__arrow{width:100%;color:var(--purple)}
+.az-screen--md::after{content:"";position:absolute;left:-2.5%;right:-2.5%;top:8.6%;height:35%;
+  border:3px solid var(--purple);border-radius:16px}
+
+/* 05 pro main */
+.az-dash{display:grid;grid-template-columns:minmax(0,330px) minmax(0,600px);justify-content:center;
+  gap:clamp(48px,8vw,120px);align-items:center}
+.az-dash__screen img{border:6px solid #fff;border-radius:30px}
+.az-dash__screen i{position:absolute;left:-16px;transform:translateY(-50%);background:var(--ink);color:#fff;font-style:normal}
+.az-dash__list{margin-top:36px !important}
+.az-dash__list>li{display:flex;gap:18px;padding:22px 0;border-top:1px solid rgba(255,255,255,.35)}
+.az-dash__list>li>span{background:var(--ink)}
+.az-dash__list p{margin-top:4px;font-size:16px;line-height:1.7;color:rgba(255,255,255,.92)}
+
+/* 06 design system */
+.az-sys{background:#fff}
+.az-sys__role{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.az-sys__homes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.az-sys__homes figure{margin:0}
+.az-sys__homes img{width:100%;border-radius:20px;border:1px solid #DDE1EA}
+.az-sys__homes figcaption{margin-top:14px;font-family:var(--font-wanted-sans);font-size:15px;font-weight:700;color:var(--purple)}
+.az-sys__homes figure + figure figcaption{color:var(--blue)}
+.az-swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 16px;margin-top:36px !important}
+.az-swatches li{font-size:13px;color:#5D6678}
+.az-swatches i{display:block;height:64px;border-radius:12px;margin-bottom:10px}
+.az-swatches b{display:block;color:var(--ink);font-size:14px}
+.az-type{margin-top:clamp(48px,6vw,80px)}
+.az-type>div{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:24px;padding:20px 0;border-top:1px solid #DDE1EA}
+.az-type dt{font-family:var(--font-wanted-sans);font-size:15px;font-weight:700}
+.az-type small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--muted)}
 
 /* ---- ambient flow — 핵심 8장을 제외한 나머지 24장, 은은하게 흐르는 배경 스트립 ---- */
 .az-flow{position:relative;padding:clamp(28px,4vw,44px) 0;background:var(--bg);
@@ -136,8 +191,8 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-flow__track{display:flex;gap:14px;width:max-content;filter:grayscale(.6) opacity(.7)}
 .az-flow__track img{width:92px;height:auto;border-radius:12px;flex:none;
   border:1px solid var(--line)}
-.az-flow__row--a .az-flow__track{animation:az-flow-left 36s linear infinite}
-.az-flow__row--b .az-flow__track{animation:az-flow-right 40s linear infinite}
+.az-flow__row--a .az-flow__track{animation:az-flow-left 72s linear infinite}
+.az-flow__row--b .az-flow__track{animation:az-flow-right 80s linear infinite}
 @keyframes az-flow-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes az-flow-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){ .az-flow__track{animation:none !important} }
@@ -152,22 +207,42 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-footer__btn:hover{transform:translateY(-2px)}
 
 /* ---- responsive ---- */
+@media (max-width:1100px){
+  .az-rec__stage{grid-template-columns:minmax(0,290px) 56px minmax(0,290px);justify-content:center}
+  .az-rec__note{order:2;text-align:center !important}
+  .az-rec__note--pro{grid-column:1}
+  .az-rec__note--biz{grid-column:3}
+}
 @media (max-width:900px){
+  .az-over__top,.az-book,.az-sys__role{grid-template-columns:1fr}
+  .az-loop__steps{grid-template-columns:1fr 1fr}
+  .az-step h3::after{display:none}
+  .az-loop__back{height:auto;margin:20px 0 0;border:0;padding:0;justify-content:start}
+  .az-loop__back::before{display:none}
+  .az-dash{grid-template-columns:minmax(0,300px);}
+  .az-dash__text{order:-1}
   .az-hero__inner{height:auto;padding-top:132px;padding-bottom:40px}
   .az-hero__panel{top:104px;left:calc(var(--gutter)*.5);height:calc(100% - 190px);border-radius:40px;
     transform:skewY(-9deg)}
   .az-hero__text{position:relative;left:auto;top:auto;width:auto;max-width:560px;transform:none;
     padding:0 12px}
   .az-hero__phones{position:relative;right:auto;top:auto;width:min(100%,520px);margin:32px auto 0}
-  .az-flowsec__grid{flex-direction:column}
-  .az-flowsec--pro .az-flowsec__grid{flex-direction:column}
-  .az-flowsec__main{width:100%}
-  .az-flowsec__main .az-shot{width:min(280px,100%)}
   .az-meta{grid-template-columns:repeat(2,1fr);row-gap:24px}
 }
 @media (max-width:640px){
   .az-back{top:14px;left:14px;padding:8px 14px;font-size:12px}
-  .az-keyshots{grid-template-columns:1fr;max-width:260px;margin-left:auto;margin-right:auto}
+  .az-cards,.az-loop__steps{grid-template-columns:1fr}
+  .az-step__cell{min-height:0}
+  .az-book__screens{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:68%;gap:16px;overflow-x:auto;
+    scroll-snap-type:x mandatory;margin:0 calc(var(--gutter)*-1);padding:0 var(--gutter) 28px;scroll-padding:var(--gutter)}
+  .az-book__screens li{scroll-snap-align:start}
+  .az-rec__stage{grid-template-columns:minmax(0,280px);justify-content:center}
+  .az-rec__stage>*{grid-column:1 !important}
+  .az-rec__note{order:0}
+  .az-rec__note--biz{order:1}.az-screen--md{order:2}
+  .az-rec__arrow{width:64px;margin:20px auto;transform:rotate(90deg)}
+  .az-type>div{grid-template-columns:1fr;gap:8px}
+  .az-sys__homes{gap:14px}
   .az-meta{grid-template-columns:1fr}
   .az-flow__track img{width:76px}
 }

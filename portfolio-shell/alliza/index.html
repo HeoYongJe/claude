@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ALLIZA — Case Study</title>
-<meta name="description" content="빅데이터·AI 기반 뷰티 CRM 플랫폼 ALLIZA 케이스 스터디. BIZ(고객)·PRO(샵 운영자) 두 역할의 핵심 플로우를 정리했습니다.">
+<meta name="description" content="빅데이터·AI 기반 뷰티 CRM 플랫폼 ALLIZA 케이스 스터디. BIZ(고객)·PRO(샵 사업주) 두 역할의 핵심 플로우를 정리했습니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-jp.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -28,12 +28,12 @@
         흩어진 고객·매출·예약 관리를 하나로 통합하는 지능형 CRM 마케팅 플랫폼입니다.</p>
       <div class="az-hero__links">
         <a class="az-hero__btn az-hero__btn--biz" href="#biz">BIZ · 고객</a>
-        <a class="az-hero__btn az-hero__btn--pro" href="#pro">PRO · 운영자</a>
+        <a class="az-hero__btn az-hero__btn--pro" href="#pro">PRO · 사업주</a>
       </div>
       <p class="az-caption">실제 서비스는 비공개 앱이라, 제작 당시 화면 캡처로 대신합니다.</p>
     </div>
     <img class="az-hero__phones" src="assets/img/hero/hero-phones.webp" width="1420" height="1576" fetchpriority="high"
-      alt="ALLIZA 앱 화면 — 왼쪽은 보라 톤 BIZ 상품 선택, 오른쪽은 블루 톤 PRO 운영자 홈">
+      alt="ALLIZA 앱 화면 — 왼쪽은 보라 톤 BIZ 상품 선택, 오른쪽은 블루 톤 PRO 사업주 홈">
   </div>
 </header>
 
@@ -41,11 +41,11 @@
   <div class="az-shell az-meta">
     <div class="az-meta__item">
       <dt>작업분야</dt>
-      <dd>UI/UX 디자인</dd>
+      <dd>UI/UX 디자인<span class="az-meta__sub">HTML/CSS 퍼블리싱</span></dd>
     </div>
     <div class="az-meta__item">
       <dt>작업기간</dt>
-      <dd class="az-meta__value--todo">추후 확인</dd>
+      <dd>약 3개월<span class="az-meta__sub">디자인 약 1개월 · HTML/CSS 약 2개월 (개발 병행)</span></dd>
     </div>
     <div class="az-meta__item">
       <dt>기여도</dt>
@@ -65,71 +65,160 @@
 
 <main>
 
-<section class="az-flowsec az-flowsec--biz" id="biz">
-  <div class="az-shell az-flowsec__grid">
-    <div class="az-flowsec__head">
-      <span class="az-eyebrow az-eyebrow--biz"><span class="az-eyebrow__dot"></span>BIZ FLOW</span>
-      <h2 class="az-flowsec__title">둘러보고, 고르고,<br>예약하고, 구매까지.</h2>
-      <p class="az-flowsec__desc">고객은 토큰 잔액을 확인한 뒤 원하는 프로를 선택해 예약을 진행하고,
-        필요한 제품을 바로 구매합니다.</p>
-      <div class="az-keyshots">
-        <div class="az-keyshot">
-          <div class="az-keyshot__thumb"><img src="assets/img/biz/04-pro-select.png" alt="프로 선택 화면 — 샵 소속 디자이너 목록" loading="lazy"></div>
-          <h4><span class="az-dot az-dot--biz"></span>프로 선택</h4>
-          <p>원하는 디자이너를 고릅니다.</p>
-        </div>
-        <div class="az-keyshot">
-          <div class="az-keyshot__thumb"><img src="assets/img/biz/07-booking.png" alt="예약 진행 화면 — 일정과 가격 확인" loading="lazy"></div>
-          <h4><span class="az-dot az-dot--biz"></span>예약</h4>
-          <p>일정과 가격을 확인합니다.</p>
-        </div>
-        <div class="az-keyshot">
-          <div class="az-keyshot__thumb"><img src="assets/img/biz/11-purchase.png" alt="상품 구매 화면 — 옵션 선택과 구매하기 버튼" loading="lazy"></div>
-          <h4><span class="az-dot az-dot--biz"></span>상품 구매</h4>
-          <p>필요한 제품을 구매합니다.</p>
-        </div>
+<section class="az-sec az-over" id="overview">
+  <div class="az-shell">
+    <div class="az-over__top">
+      <p class="az-label">01 — OVERVIEW</p>
+      <div>
+        <h2 class="az-h2">고객 관리는 간편하게,<br>고객이 다시 찾아올 이유는 확실하게.</h2>
+        <p class="az-lead">ALLIZA는 미용샵을 운영하는 사업주의 고민에서 출발했습니다. 고객을 간편하게 관리하면서
+          새로운 고객도 유치하려면, 먼저 고객이 앱을 쓸 이유가 있어야 했습니다.
+          그래서 예약과 포인트, 제품 추천이 서로 이어지는 구조로 설계했습니다.</p>
       </div>
     </div>
-    <figure class="az-flowsec__main">
-      <div class="az-shot az-shot--main"><img src="assets/img/biz/03-home.png" alt="고객 홈 화면 — 알리자 토큰 잔액과 ALLIZA MALL 배너" loading="lazy"></div>
-      <figcaption>메인</figcaption>
-    </figure>
+    <div class="az-cards">
+      <article class="az-card">
+        <h3>사업주의 고민</h3>
+        <p>예약과 고객을 간편하게 관리하고, 새로운 고객을 꾸준히 유치하고 싶다.</p>
+      </article>
+      <article class="az-card">
+        <h3>고객이 얻는 것</h3>
+        <p>편하게 예약하고, 쌓인 포인트로 미용 서비스를 받고, 나에게 맞는 제품을 추천받는다.</p>
+      </article>
+      <article class="az-card">
+        <h3>디자인 목표</h3>
+        <p>고객에게는 쉬운 예약을, 사업주에게는 한눈에 보이는 현황과 추천 도구를 제공한다.</p>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="az-flowsec az-flowsec--pro" id="pro">
-  <div class="az-shell az-flowsec__grid">
-    <div class="az-flowsec__head">
-      <span class="az-eyebrow az-eyebrow--pro"><span class="az-eyebrow__dot"></span>PRO FLOW</span>
-      <h2 class="az-flowsec__title">로그인하고, 추천하고,<br>포인트 기준까지 직접 설정.</h2>
-      <p class="az-flowsec__desc">샵을 운영하는 프로는 블루 톤으로 역할이 구분되고, 고객에게 제품을
-        추천하며 구매·추천 포인트 지급 기준을 매장에서 직접 관리합니다.</p>
-      <div class="az-keyshots">
-        <div class="az-keyshot">
-          <div class="az-keyshot__thumb"><img src="assets/img/pro/01-login.png" alt="프로 로그인 화면 — 블루 브랜드 스플래시" loading="lazy"></div>
-          <h4><span class="az-dot az-dot--pro"></span>로그인</h4>
-          <p>블루 톤 스플래시로 시작합니다.</p>
-        </div>
-        <div class="az-keyshot">
-          <div class="az-keyshot__thumb"><img src="assets/img/pro/07-service-recommend.png" alt="제품 추천 화면 — 추천인 선택과 추천 메시지" loading="lazy"></div>
-          <h4><span class="az-dot az-dot--pro"></span>제품 추천</h4>
-          <p>추천 메시지를 전달합니다.</p>
-        </div>
-        <div class="az-keyshot">
-          <div class="az-keyshot__thumb"><img src="assets/img/pro/14-mall-points.png" alt="매장 포인트 관리 화면 — 구매·추천 포인트 지급 기준 설정" loading="lazy"></div>
-          <h4><span class="az-dot az-dot--pro"></span>매장 포인트 관리</h4>
-          <p>지급 기준을 직접 설정합니다.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="az-flowsec__main">
-      <div class="az-shot az-shot--main"><img src="assets/img/pro/02-home.png" alt="프로 홈 화면 — 블루 톤 ALLIZA MALL 배너와 매장 정산 카드" loading="lazy"></div>
-      <figcaption>메인</figcaption>
-    </figure>
+<section class="az-sec az-loop" id="flow">
+  <div class="az-shell">
+    <p class="az-label">02 — SERVICE FLOW</p>
+    <h2 class="az-h2">예약에서 시작해 다시 예약으로 돌아오는 흐름</h2>
+    <ol class="az-loop__steps">
+      <li class="az-step">
+        <h3><span>1</span>예약</h3>
+        <div class="az-step__cell az-step__cell--biz"><b>고객</b><p>프로와 일정을 골라 예약합니다.</p></div>
+        <div class="az-step__cell az-step__cell--pro"><b>사업주</b><p>예약 대기와 오늘 방문 건수를 확인합니다.</p></div>
+      </li>
+      <li class="az-step">
+        <h3><span>2</span>추천</h3>
+        <div class="az-step__cell az-step__cell--biz"><b>고객</b><p>알리자몰 MD추천에서 추천받은 제품을 봅니다.</p></div>
+        <div class="az-step__cell az-step__cell--pro"><b>사업주</b><p>고객에게 맞는 샴푸·린스·에센스를 추천합니다.</p></div>
+      </li>
+      <li class="az-step">
+        <h3><span>3</span>구매</h3>
+        <div class="az-step__cell az-step__cell--biz"><b>고객</b><p>나에게 맞는 제품을 앱에서 바로 구매합니다.</p></div>
+        <div class="az-step__cell az-step__cell--pro"><b>사업주</b><p>주문과 배송, 매출을 확인합니다.</p></div>
+      </li>
+      <li class="az-step">
+        <h3><span>4</span>포인트</h3>
+        <div class="az-step__cell az-step__cell--biz"><b>고객</b><p>쌓인 포인트로 미용 서비스를 예약합니다.</p></div>
+        <div class="az-step__cell az-step__cell--pro"><b>사업주</b><p>포인트 지급 기준을 매장에서 직접 정합니다.</p></div>
+      </li>
+    </ol>
+    <p class="az-loop__back">포인트가 다음 예약으로 이어집니다</p>
+    <p class="az-loop__admin"><b>관리자 웹</b>고객용 BIZ 앱, 사업주용 PRO 앱과 별도로 웹 관리자 페이지가 있습니다.</p>
   </div>
 </section>
 
-<section class="az-flow" aria-label="그 외 화면 흐름">
+<section class="az-sec az-band az-band--biz" id="biz">
+  <div class="az-shell az-book">
+    <div class="az-book__text">
+      <p class="az-label">03 — BIZ · 예약</p>
+      <h2 class="az-h2">한 화면에 몰려 있던 예약을 세 단계로</h2>
+      <dl class="az-ba">
+        <dt>기존</dt>
+        <dd>프로 선택과 일정, 예약 정보가 한 화면에 모여 있어 담긴 정보가 너무 많았습니다.</dd>
+        <dt>개선</dt>
+        <dd>단계마다 한 가지 선택에만 집중하도록 화면을 나눴습니다. 금액과 할인은 예약을 확정하기 전 마지막 단계에서 확인합니다.</dd>
+      </dl>
+    </div>
+    <ol class="az-book__screens">
+      <li><img src="assets/img/biz/04-pro-select.png" width="412" height="915" alt="프로 선택 화면 — 디자이너의 경력과 휴무일 목록" loading="lazy"><h3><span>1</span>프로 선택</h3></li>
+      <li><img src="assets/img/biz/06-schedule.png" width="412" height="915" alt="일정 선택 화면 — 달력에서 예약일 선택" loading="lazy"><h3><span>2</span>일정 선택</h3></li>
+      <li><img src="assets/img/biz/07-booking.png" width="412" height="915" alt="예약하기 화면 — 예약 정보와 최종 결제 금액 확인" loading="lazy"><h3><span>3</span>예약 진행</h3></li>
+    </ol>
+  </div>
+</section>
+
+<section class="az-sec az-rec" id="recommend">
+  <div class="az-shell">
+    <div class="az-rec__head">
+      <p class="az-label">04 — 제품 추천</p>
+      <h2 class="az-h2">미용사의 추천이 고객의 몰 첫 화면으로</h2>
+      <p class="az-lead">미용사가 고객에게 딱 맞는 샴푸·린스·에센스를 골라 추천합니다.
+        추천한 제품은 고객의 알리자몰 맨 위, MD추천에 나타납니다.</p>
+    </div>
+    <div class="az-rec__stage">
+      <div class="az-rec__note az-rec__note--pro">
+        <h3>PRO에서 추천하기</h3>
+        <p>제품 화면에서 고객을 검색해 선택하고, 추천 메시지와 함께 보냅니다.</p>
+      </div>
+      <div class="az-screen"><img src="assets/img/pro/07-service-recommend.png" width="410" height="915" alt="PRO 제품 추천 창 — 고객을 검색해 추천 메시지 전송" loading="lazy"></div>
+      <svg class="az-rec__arrow" viewBox="0 0 72 24" aria-hidden="true"><path d="M2 12h66M58 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="az-screen az-screen--md"><img src="assets/img/biz/09-mall.png" width="412" height="915" alt="BIZ 알리자몰 — 상단 MD추천에 추천 제품 노출" loading="lazy"></div>
+      <div class="az-rec__note az-rec__note--biz">
+        <h3>BIZ에서 받아보기</h3>
+        <p>알리자몰에 들어오면 전체 상품보다 추천받은 제품이 먼저 보입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="az-sec az-band az-band--pro" id="pro">
+  <div class="az-shell az-dash">
+    <div class="az-screen az-dash__screen">
+      <img src="assets/img/pro/03-service-main.png" width="413" height="915" alt="PRO 서비스 메인 — 예약 대기, 총 예약, 오늘 방문 예약 건수와 관리 메뉴" loading="lazy">
+      <i style="top:15.5%">1</i><i style="top:29%">2</i><i style="top:65%">3</i>
+    </div>
+    <div class="az-dash__text">
+      <p class="az-label">05 — PRO · 서비스 메인</p>
+      <h2 class="az-h2">앱을 열면 오늘 샵의 상태가 바로 보이도록</h2>
+      <ol class="az-dash__list">
+        <li><span>1</span><div><h3>예약 대기와 총 예약</h3><p>처리할 예약이 몇 건인지 가장 위에서 확인합니다.</p></div></li>
+        <li><span>2</span><div><h3>오늘 방문 예약</h3><p>오늘 올 고객 수를 따로 크게 보여줍니다.</p></div></li>
+        <li><span>3</span><div><h3>관리 메뉴</h3><p>매출, 작업 내역, 고객 초대, 정산을 카드로 나눠 한 번에 들어갑니다.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="az-sec az-sys" id="system">
+  <div class="az-shell">
+    <div class="az-sys__role">
+      <div>
+        <p class="az-label">06 — DESIGN SYSTEM</p>
+        <h2 class="az-h2">같은 구조, 다른 색으로 역할을 구분</h2>
+        <p class="az-lead">고객과 사업주의 화면은 같은 구조를 공유합니다. 두 역할을 헷갈리지 않도록
+          고객은 보라, 사업주는 파랑을 메인 컬러로 정했습니다.</p>
+        <ul class="az-swatches">
+          <li><i style="background:#593DC3"></i><b>BIZ Main</b>#593DC3</li>
+          <li><i style="background:#BD9AF5"></i><b>BIZ Sub</b>#BD9AF5</li>
+          <li><i style="background:#9747FF"></i><b>BIZ Accent</b>#9747FF</li>
+          <li><i style="background:#2961DA"></i><b>PRO Main</b>#2961DA</li>
+          <li><i style="background:#3CB812"></i><b>Success</b>#3CB812</li>
+          <li><i style="background:#D41B1B"></i><b>Error</b>#D41B1B</li>
+        </ul>
+      </div>
+      <div class="az-sys__homes">
+        <figure><img src="assets/img/biz/03-home.png" alt="BIZ 홈 화면 — 보라 톤" loading="lazy"><figcaption>BIZ · 고객</figcaption></figure>
+        <figure><img src="assets/img/pro/02-home.png" alt="PRO 홈 화면 — 파랑 톤" loading="lazy"><figcaption>PRO · 사업주</figcaption></figure>
+      </div>
+    </div>
+    <dl class="az-type">
+      <div><dt>Title 1<small>36 / 48 Bold</small></dt><dd style="font-size:36px;line-height:48px;font-weight:700">오늘 방문 예약 3건</dd></div>
+      <div><dt>Title 3<small>24 / 32 Bold</small></dt><dd style="font-size:24px;line-height:32px;font-weight:700">원하는 일정을 선택해 주세요</dd></div>
+      <div><dt>Heading<small>18 / 24 Semibold</small></dt><dd style="font-size:18px;line-height:24px;font-weight:600">예약 정보</dd></div>
+      <div><dt>Body<small>16 / 24 Regular</small></dt><dd style="font-size:16px;line-height:24px">예약 정보를 확인한 뒤 예약하기를 누르면 예약이 확정됩니다.</dd></div>
+      <div><dt>Label<small>13 / 18 Regular</small></dt><dd style="font-size:13px;line-height:18px">보유 포인트</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="az-flow" aria-label="그 외 화면">
   <div class="az-flow__row az-flow__row--a"></div>
   <div class="az-flow__row az-flow__row--b"></div>
 </section>
@@ -143,6 +232,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=1"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
