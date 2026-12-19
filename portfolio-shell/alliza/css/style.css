@@ -238,7 +238,11 @@ img{max-width:100%;display:block}
     radial-gradient(900px 560px at 92% -8%,rgba(41,97,218,.5),transparent 62%),
     radial-gradient(760px 620px at 4% 112%,rgba(41,97,218,.26),transparent 65%)}
 
-.az-flowsec__head{position:relative;z-index:1;grid-column:1 / 6;align-self:center}
+/* 17차 버그 수정: align-self:center는 12차(main이 짧은 이미지였을 때) 기준이라 지금처럼 main이
+   풀 사이즈 폰 스크린샷(훨씬 긴 행)이 되면 head가 행 중앙으로 밀려 main과 윗선이 안 맞고,
+   좁은 화면일수록 head 쪽 키샷 카드가 작아져 격차가 커지며 "본문이 아래로 뚝 떨어져 보이는"
+   현상의 실제 원인이었다. start로 고정해 항상 main과 같은 윗선에서 시작하게 함. */
+.az-flowsec__head{position:relative;z-index:1;grid-column:1 / 6;align-self:start}
 .az-flowsec__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(24px,2.6vw,30px);
   letter-spacing:-.01em;margin:14px 0 14px;line-height:1.25}
 .az-flowsec__desc{font-size:15px;line-height:1.7;color:var(--muted);margin:0}
