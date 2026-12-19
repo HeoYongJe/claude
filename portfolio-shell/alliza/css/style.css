@@ -1,51 +1,38 @@
-/* ALLIZA case study — 2026-12-18 7차 수정. 사용자가 명시한 스위스 그리드 4원칙을 전체 페이지에
-   적용: 12칸 그리드에서 콘텐츠는 1~10열에만(.az-col-main), 11~12열은 항상 여백으로 비움. 제목·
-   본문·버튼은 모두 같은 1열 세로선에서 시작 — text-align:center/margin:0 auto 가운데 정렬은 쓰지
-   않는다(예외: 화면 전체를 덮는 순수 장식 배경 — 히어로 비주얼, footer 초대형 워드마크). 이전까지
-   있던 BIZ/PRO 좌우 반전 리듬은 "모든 제목이 같은 세로선" 규칙과 충돌해 사용자 확인 후 제거 — 텍스트는
-   항상 1열에서 시작, 비주얼은 항상 오른쪽. 모바일(480px 이하)에서는 여백을 1칸으로 줄여 1~11열 사용,
-   좌우 패딩 18px. 그 외 "원형 블롭" 모티프(.az-blob)·배경색 전환 섹션 구분은 기존 유지.
+/* ALLIZA case study — 7~10차 수정 이력은 이전 버전 주석 참고(설계 결정은 design.md에 전부 기록).
 
-   2026-12-19 8차 수정 — 컬러 운용 정리. 보라(BIZ)·파랑(PRO)은 역할 구분 전용 색으로만 남기고,
-   페이지 프레임(히어로 배경 글로우·빔, footer, 기능소개 AI 카드·숫자칩)은 완전히 무채색으로
-   비움 — 두 색을 섞은 그라디언트(히어로 블롭/빔, footer 배경, AI 카드·뱃지)를 전부 제거하고
-   흰색/회색 톤으로 대체. 기능소개 숫자칩의 보라/파랑 교차 배색도 제거 — 8개 기능 모두 실제로는
-   BIZ/PRO 특정 역할이 아니라 플랫폼 공용 기능이라 역할색을 쓸 근거가 없었음. BIZ/PRO 섹션 배경의
-   단색 블롭(.az-blob--biz 보라, .az-blob--pro 파랑)과 역할 태그(.az-tag--biz/--pro)만 역할
-   구분용 포인트 색으로 유지.
+   2026-12-19 11차 수정 — 미니멀 케이스 스터디로 전면 재구성. 100vh 플래시한 히어로를 버리고
+   담백한 타이틀 카드로, BIZ/PRO를 라벨+설명+스크린샷 수직 구성으로 바꿈.
 
-   2026-12-19 9차 수정 — 폭·히어로 구도·강조색·footer 정렬 조정. ① .az-shell max-width를
-   1120px→1360px로 확장. ② 히어로 폰 목업을 텍스트에 더 가깝게 당김. ③ 히어로 강조색을 BIZ 보라
-   (--purple)에서 새 전용 강조색 --accent(#FFC861, 웜 골드)로 교체. ④ 히어로 lead 문단 줄바꿈을
-   3줄→2줄로 정리. ⑤ footer는 "클로징 섹션은 가운데가 정서적으로 맞다"는 요청으로 스위스 그리드의
-   좌측 정렬 규칙에서 예외로 두고 전체 중앙 정렬.
-
-   2026-12-19 10차 수정 — 우측 여백 제거 + 히어로 화려함 보강. .az-col-main을 1~10열에서 전체
-   12열로, 히어로에 큰 글로우·기울임·플로팅 UI 칩을 더해 화려하게 만듦.
-
-   2026-12-19 11차 수정 — 미니멀 케이스 스터디로 전면 재구성. 사용자가 과거 에이전시 재직 시절
-   만든 "인천사랑병원" 디자인 제안서 페이지를 레퍼런스로 제시 — 그 페이지의 느낌(화려한 마케팅
-   랜딩이 아니라, 섹션마다 "라벨 + 짧은 설명 + 결과물 스크린샷"을 담백하게 쌓아올리는 보고서/
-   제안서형 케이스 스터디)을 가져오되 비주얼 톤은 기존 다크 테마 유지. 10차까지 쌓아온 "화려함"
-   방향(큰 글로우, 히어로 이미지 기울임, 플로팅 UI 칩, 호버 시 카드가 떠오르는 애니메이션)을
-   사용자가 명시적으로 "깔끔하고 미니멀하게"로 되돌리라고 요청해 전면 제거함:
-   - 히어로: 전체화면(100vh) 오버레이 구성 → 자동 높이의 담백한 타이틀 카드로 축소. 배경 글로우·
-     대각선 빔·기울어진 이미지·플로팅 토큰/역할 칩을 모두 제거. 히어로 전용 이미지(hero-visual.webp,
-     사용자가 44장 실제 캡처와 별도로 제공한 합성 목업)는 새로 만든 OVERVIEW 섹션으로 옮겨 평평하게
-     (기울임 없이) 보여주는 "대표 컷" 역할로 전환.
-   - BIZ/PRO 섹션: 레퍼런스의 "Main Page" 섹션처럼 라벨+제목+설명 블록 다음에 대표 화면 1장을
-     전체 폭 안에서 가운데 정렬된 큰 카드로 보여주고, 그 아래 보조 화면 3장을 작은 썸네일 행으로
-     배치 — 기존의 "1fr .85fr 좌우 분할" 구조를 버리고 레퍼런스처럼 수직으로 쌓는 구성으로 전환.
-     호버 시 카드가 위로 떠오르는 translateY 애니메이션 제거(테두리 색만 살짝 변하는 정도로 축소).
-   - OVERVIEW 섹션 신설: 레퍼런스의 상단 "MAINART" 배너(배지+대표 이미지+짧은 설명) 역할.
-     "이 프로젝트에서 내 역할과 설계 의도"를 담을 자리를 마련 — 아직 문구는 미정이라 사용자가 나중에
-     채울 자리로 `.az-caption--todo` placeholder를 둠(BIZ/PRO 섹션에도 동일하게 하나씩 추가).
-     FEATURES는 이미 사실 나열형 설명이 있어 placeholder를 추가하지 않음.
-   - FEATURES 카드: 호버 translateY 애니메이션 제거, 테두리 색 전환만 유지.
-   - 이미지 정렬 원칙 재조정: 7차의 "이미지도 텍스트 열과 같은 폭으로 펼친다"는 edge-to-edge 규칙은
-     케이스 스터디 "전시물(exhibit)" 느낌과 충돌해, 본 라운드부터 스크린샷만 예외로 header 텍스트의
-     캡션 폭(640px)보다 넓게 가운데 정렬된 카드로 둠 — 텍스트(라벨·제목·설명·placeholder)는 여전히
-     1열 좌측 정렬 원칙을 그대로 따름. */
+   2026-12-19 12차 수정 — "진짜 케이스 스터디"급 완성도로 재작업. 사용자가 Behance/포트폴리오
+   레퍼런스 5개(MOA, 내 손안에 궁, 초록여정, heare, smartHome)를 제시하며 11차 결과물을
+   "초등학생이 만든 것 같다"고 피드백 — 레퍼런스들의 공통점을 분석해 다음을 추가:
+   1) 실제 기기 프레임(노치·사이드 버튼이 있는 폰 베젤) — CSS로 직접 제작(.az-device), 새 이미지
+      자산 없이 기존 스크린샷을 그 안에 끼워 넣음. 레퍼런스를 다시 보니 "메인/히어로급 대표 화면"
+      에는 실제 프레임을 쓰고 보조 썸네일은 베젤 없이 플랫하게 두는 패턴이라, BIZ/PRO 섹션의
+      대표 화면 1장에만 적용(보조 화면 3장은 플랫 유지 — 과도한 장식 방지).
+   2) 배경 아토스피어 — 히어로에 동심원(.az-rings)+도트그리드(.az-dotgrid) 텍스처 추가(MOA의
+      원형 패턴 참고, ALLIZA 고유 마스코트/일러스트가 없어 추상 기하 패턴으로 대체). BIZ/PRO
+      섹션에는 대각선 역할색 워시(.az-flowsec__wash)를 섹션 전체에 깔아 레퍼런스의 "컬러 밴드"
+      느낌 재현 — 8차의 "역할색은 섞지 않는다" 원칙은 유지(BIZ=보라 단색, PRO=파랑 단색).
+   3) 공통 eyebrow 라벨 시스템(.az-eyebrow — 색 점+소문자 트래킹) — OVERVIEW/BIZ FLOW/PRO FLOW/
+      FEATURES/STRUCTURE 전부 통일된 형식으로, 레퍼런스의 "ONBOARDING" "DESIGN OUTPUT" 같은
+      반복되는 섹션 라벨 패턴을 차용.
+   4) 프로젝트 메타 정보 바(.az-meta) 신설 — "내 손안에 궁" 레퍼런스의 "작업분야/작업기간/기여도/
+      작업 프로그램" 구성을 그대로 가져옴. 사용자가 실제 사실 제공: 작업분야 UI/UX 디자인(본인
+      직접), 기여도 90%(팀 협의 10%), 툴 Figma·Photoshop·Illustrator·HTML/CSS. 작업기간은 아직
+      확인되지 않아 `.az-meta__value--todo`로 표시.
+   5) 히어로 구도를 다시 2분할로: 텍스트는 1열(grid-column:1/7)에서 시작하고 히어로 비주얼
+      (hero-visual.webp — 사용자가 44장 실제 캡처와 별도로 제공한 합성 목업이라 이미 자체
+      기기 프레임이 그려져 있어 .az-device로 다시 감싸지 않음)은 7~12열에 배치 — "커버에 타이틀과
+      비주얼이 함께 보인다"는 레퍼런스 공통점을 반영. OVERVIEW 섹션은 이제 비주얼 없이 메타
+      정보 바만 담당(레퍼런스의 "Project Overview"가 보통 커버 바로 아래 텍스트 전용 섹션인
+      것과 동일 패턴).
+   6) BIZ/PRO 보조 화면 3개는 가운데 항목만 살짝 위로 올리는 정적 스태거(.az-subitem--offset)를
+      줘서 레퍼런스처럼 기계적으로 똑 떨어지는 격자가 아니라 디자인된 리듬감을 주고, 각 캡션
+      앞에 역할색 점(.az-dot)을 찍어 BIZ/PRO 색 시스템과 일관되게 연결.
+   7) STRUCTURE(옛 STATS) 섹션에 좌우 노드를 역할색으로 칠하고 가운데 가로선을 그어 "토큰 — BIZ/
+      PRO" 구조를 암시하는 가벼운 다이어그램 느낌 추가 — MOA의 도넛차트/개념도처럼 실제 없는
+      수치를 꾸며내는 대신, 이 케이스 스터디 자체의 사실(02/08/44)을 다이어그램 톤으로만 포장. */
 :root{
   --font-wanted-sans:"Wanted Sans Variable","Pretendard JP",system-ui,sans-serif;
   --font-pretendard:"Pretendard JP",system-ui,sans-serif;
@@ -76,9 +63,8 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--font-pretendard)
   -webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 
-/* ---- 12칸 그리드. 콘텐츠는 전체 12열을 쓰되(오른쪽 여백 없음, 10차 결정 유지), 텍스트는 항상
-   1열에서 시작하는 좌측 정렬 원칙을 지킨다. 스크린샷 "전시물"만 11차부터 자체 폭으로 중앙 정렬되는
-   예외를 둔다(아래 .az-flowsec__main/.az-overview__visual 참고). ---- */
+/* ---- 12칸 그리드. 텍스트는 항상 1열에서 시작하는 좌측 정렬 원칙 유지. 스크린샷/비주얼
+   "전시물"은 자체 폭으로 다루는 예외를 둔다. ---- */
 .az-shell{max-width:1360px;margin:0 auto;padding:0 var(--gutter);position:relative;z-index:1;
   display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(12px,2vw,24px)}
 .az-col-main{grid-column:1 / 13}
@@ -92,78 +78,122 @@ img{max-width:100%;display:block}
 .az-back:hover{border-color:var(--line-strong);transform:translateX(-2px);color:#fff}
 .az-back__arrow{display:inline-block}
 
-/* ---- 블롭(원형 악센트). 11차부터는 미니멀 톤에 맞춰 아주 옅게만 남긴다 — 역할 구분용 보라(BIZ)·
-   파랑(PRO) 단색 포인트, 두 색을 섞지 않는다. 오버뷰 섹션은 역할 중립이라 --accent 단색만. ---- */
-.az-blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
-.az-blob--overview{top:-10%;right:4%;width:360px;height:360px;
-  background:radial-gradient(circle at 40% 40%,var(--accent) 0%,transparent 72%);opacity:.14;filter:blur(20px)}
-.az-blob--biz{top:-6%;left:50%;transform:translateX(-50%);width:460px;height:460px;
-  background:radial-gradient(circle at 40% 40%,var(--purple) 0%,transparent 72%);opacity:.18;filter:blur(24px)}
-.az-blob--pro{top:-6%;left:50%;transform:translateX(-50%);width:460px;height:460px;
-  background:radial-gradient(circle at 60% 40%,var(--blue) 0%,transparent 72%);opacity:.18;filter:blur(24px)}
-
-/* ---- hero (미니멀 타이틀 카드 — 100vh 오버레이 구성을 버리고 자동 높이의 담백한 블록으로) ---- */
-.az-hero{position:relative;padding:clamp(120px,16vw,164px) 0 clamp(56px,8vw,80px)}
-.az-hero__text{max-width:none}
-.az-hero__eyebrow{font-family:var(--font-wanted-sans);font-size:13px;font-weight:700;letter-spacing:.14em;
-  color:var(--muted);margin-bottom:20px}
-.az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(48px,7vw,96px);
-  letter-spacing:-.03em;margin:0 0 22px;line-height:.98}
-.az-hero__statement{font-family:var(--font-wanted-sans);font-weight:700;font-size:clamp(20px,2.4vw,27px);
-  line-height:1.35;letter-spacing:-.01em;margin:0 0 16px;max-width:620px}
-.az-hl--accent{color:var(--accent)}
-.az-hero__lead{font-size:15px;line-height:1.75;color:var(--muted);max-width:600px;margin:0 0 22px}
-.az-hero__tags{display:flex;gap:10px;margin-bottom:18px}
-.az-hero__note{font-size:12px;line-height:1.6;color:rgba(255,255,255,.4);max-width:480px}
+/* ---- eyebrow 라벨 공통 시스템 — 색 점 + 소문자 트래킹. 레퍼런스의 반복되는 섹션 라벨 패턴. ---- */
+.az-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-wanted-sans);
+  font-size:13px;font-weight:700;letter-spacing:.14em;margin-bottom:16px;color:var(--muted)}
+.az-eyebrow__dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.az-eyebrow--accent{color:var(--accent)}
+.az-eyebrow--biz{color:#c9bdf5}
+.az-eyebrow--pro{color:#aecbfb}
 
 .az-tag{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;
   font-family:var(--font-wanted-sans);font-weight:700;font-size:12px;letter-spacing:.04em;
   border:1px solid transparent}
 .az-tag--biz{background:var(--purple-soft);border-color:var(--purple-line);color:#c9bdf5}
 .az-tag--pro{background:var(--blue-soft);border-color:var(--blue-line);color:#aecbfb}
+.az-dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}
+.az-dot--biz{background:var(--purple)}
+.az-dot--pro{background:var(--blue)}
 
-/* ---- placeholder 설명 — 사용자가 추후 직접 채워 넣을 케이스 스터디 서술(설계 의도/내 역할) 자리.
-   점선 테두리 + 이탤릭으로 "초안/미정" 상태를 시각적으로 분명히 구분해둔다. ---- */
+/* ---- placeholder 설명 — 사용자가 추후 채워 넣을 설계 의도/역할 서술 자리 ---- */
 .az-caption--todo{font-size:13px;line-height:1.7;font-style:italic;color:rgba(255,255,255,.38);
   border:1px dashed var(--line-strong);border-radius:10px;padding:12px 16px;max-width:560px;margin:14px 0 0}
 
-/* ---- overview (레퍼런스의 상단 배너 역할 — 대표 합성 이미지를 평평하게, 배지 없이 담백하게) ---- */
+/* ---- hero 배경 아토스피어: 동심원 + 도트그리드(MOA류 레퍼런스의 추상 기하 패턴 차용) ---- */
+.az-rings{position:absolute;top:50%;right:-6%;transform:translateY(-50%);width:640px;height:640px;
+  max-width:60vw;max-height:60vw;z-index:0;pointer-events:none}
+.az-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.09)}
+.az-ring--2{inset:14%;border-color:rgba(255,255,255,.07)}
+.az-ring--3{inset:28%;border:none;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.16}
+.az-dotgrid{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 76% 42%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(ellipse 55% 65% at 76% 42%,#000 0%,transparent 72%)}
+
+/* ---- hero (커버 — 타이틀 1열 시작 + 비주얼 7~12열, 담백하되 레퍼런스처럼 타이틀+비주얼이
+   한 화면에 함께 보이는 구성) ---- */
+.az-hero{position:relative;padding:clamp(120px,15vw,160px) 0 clamp(64px,8vw,96px);overflow:hidden}
+.az-hero__text{position:relative;z-index:1;grid-column:1 / 7;align-self:center}
+.az-hero__visual{position:relative;z-index:1;grid-column:7 / 13;align-self:center;margin:0}
+.az-hero__visual img{width:100%;max-width:460px;margin:clamp(24px,4vw,0) 0 0 auto;
+  filter:drop-shadow(0 32px 60px rgba(0,0,0,.55))}
+.az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(48px,6vw,88px);
+  letter-spacing:-.03em;margin:0 0 22px;line-height:.98}
+.az-hero__statement{font-family:var(--font-wanted-sans);font-weight:700;font-size:clamp(19px,2.1vw,25px);
+  line-height:1.35;letter-spacing:-.01em;margin:0 0 16px;max-width:520px}
+.az-hl--accent{color:var(--accent)}
+.az-hero__lead{font-size:15px;line-height:1.75;color:var(--muted);max-width:480px;margin:0 0 22px}
+.az-hero__tags{display:flex;gap:10px;margin-bottom:18px}
+.az-hero__note{font-size:12px;line-height:1.6;color:rgba(255,255,255,.4);max-width:420px}
+
+/* ---- overview (메타 정보 바 — 이미지 없이 작업 사실만, "내 손안에 궁" Project Overview 참고) ---- */
 .az-overview{padding:var(--section-y) 0;background:var(--bg-card)}
-.az-overview__head{max-width:640px;margin-bottom:clamp(32px,5vw,48px)}
-.az-overview__visual{position:relative;margin:0 auto;max-width:460px;text-align:center}
-.az-overview__visual img{width:100%;border-radius:22px;border:1px solid var(--line-strong);
-  box-shadow:0 28px 56px -24px rgba(0,0,0,.6);position:relative;z-index:1}
-.az-overview__visual figcaption{margin-top:16px;font-family:var(--font-wanted-sans);font-size:13px;
-  font-weight:700;color:var(--muted)}
+.az-overview__head{max-width:640px;margin-bottom:clamp(28px,4vw,40px)}
+.az-meta{margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,32px);
+  padding-top:clamp(24px,3.5vw,32px);border-top:1px solid var(--line)}
+.az-meta__item{min-width:0}
+.az-meta__label{display:block;font-family:var(--font-wanted-sans);font-size:12px;font-weight:700;
+  letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.az-meta__value{margin:0;font-family:var(--font-wanted-sans);font-size:17px;font-weight:700;color:#fff}
+.az-meta__value--todo{font-size:13px;font-weight:400;font-style:italic;color:rgba(255,255,255,.38)}
+.az-meta__note{display:block;margin-top:4px;font-family:var(--font-pretendard);font-size:12px;
+  font-weight:400;color:rgba(255,255,255,.4)}
+.az-tools{display:flex;gap:8px;flex-wrap:wrap}
+.az-tool{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border-radius:50%;font-family:var(--font-wanted-sans);font-size:11px;font-weight:800;color:#fff}
+.az-tool--fig{background:#593DC3}
+.az-tool--ps{background:#1C65FF}
+.az-tool--ai{background:#FF7A1A}
+.az-tool--code{background:#2b3140;font-size:10px}
 
-.az-features__eyebrow{display:block;font-family:var(--font-wanted-sans);font-size:13px;font-weight:700;
-  letter-spacing:.14em;color:var(--muted);margin-bottom:16px}
-
-/* ---- BIZ/PRO 섹션 — 레퍼런스의 "라벨 + 제목 + 설명 → 대표 화면 1장(크게, 가운데) → 보조 화면
-   3장(작게, 행)" 수직 구성. 실제 화면 캡처는 임의로 기울이지 않고 항상 똑바로 둔다. ---- */
+/* ---- BIZ/PRO 섹션: 상단은 head(1~6열)/main 비주얼(6~13열) 2분할, 그 아래 보조 화면 3개 행.
+   섹션 전체에 역할색 대각선 워시를 깔아 레퍼런스의 "컬러 밴드" 느낌을 재현(단색만, 혼합 없음). ---- */
 .az-flowsec{position:relative;padding:var(--section-y) 0;overflow:hidden}
 .az-flowsec--pro{background:var(--bg-card)}
-.az-flowsec__head{position:relative;z-index:1;max-width:640px;margin-bottom:clamp(32px,5vw,44px)}
-.az-flowsec__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(24px,3vw,32px);
+.az-flowsec__wash{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(120deg,rgba(89,61,195,.17) 0%,transparent 48%)}
+.az-flowsec--pro .az-flowsec__wash{background:linear-gradient(120deg,transparent 52%,rgba(41,97,218,.17) 100%)}
+
+.az-flowsec__head{position:relative;z-index:1;grid-column:1 / 6;align-self:center}
+.az-flowsec__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(24px,2.6vw,30px);
   letter-spacing:-.01em;margin:14px 0 14px;line-height:1.25}
 .az-flowsec__desc{font-size:15px;line-height:1.7;color:var(--muted);margin:0}
 
-.az-flowsec__main{position:relative;z-index:1;margin:0 auto clamp(28px,4vw,36px);max-width:480px;text-align:center}
-.az-flowsec__main img{width:100%;border-radius:24px;border:1px solid var(--line-strong);
-  box-shadow:0 28px 56px -22px rgba(0,0,0,.6);position:relative;z-index:1}
+.az-flowsec__main{position:relative;z-index:1;grid-column:6 / 13;margin:0;display:flex;
+  flex-direction:column;align-items:center;justify-content:center}
 .az-flowsec__main figcaption{margin-top:16px;font-family:var(--font-wanted-sans);font-size:13px;
   font-weight:700;color:var(--muted)}
 
-.az-flowsec__support{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);
-  gap:14px;max-width:640px;margin:0 auto}
-.az-flowsec__support figure{margin:0;border-radius:14px;overflow:hidden;background:var(--bg-thumb);
-  border:1px solid var(--line);transition:border-color .25s ease}
-.az-flowsec__support figure:hover{border-color:var(--line-strong)}
-.az-flowsec__support img{width:100%;display:block}
-.az-flowsec__support figcaption{padding:9px 8px;font-family:var(--font-wanted-sans);font-size:11px;
-  font-weight:700;color:var(--muted);text-align:center}
+/* ---- 실제 기기 프레임(노치+사이드 버튼). 전부 %값이라 크기와 무관하게 비례 유지 ---- */
+.az-device{position:relative;width:min(300px,78%);aspect-ratio:412/915;border-radius:12%;
+  background:linear-gradient(155deg,#2c303c 0%,#14171f 55%,#05060a 100%);padding:3.4%;
+  box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 0 0 1px rgba(255,255,255,.07),
+    0 36px 64px -22px rgba(0,0,0,.65)}
+.az-device__screen{position:relative;width:100%;height:100%;border-radius:8%;overflow:hidden;
+  background:#000}
+.az-device__screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.az-device__screen::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.1) 0%,transparent 26%)}
+.az-device__notch{position:absolute;top:3.4%;left:50%;transform:translateX(-50%);width:32%;
+  height:2.6%;background:#05060a;border-radius:0 0 12px 12px;z-index:2}
+.az-device__btn{position:absolute;background:rgba(255,255,255,.14);border-radius:3px}
+.az-device__btn--power{right:-1.6%;top:24%;width:1.4%;height:9%;border-radius:3px 0 0 3px}
+.az-device__btn--vol1{left:-1.6%;top:17%;width:1.4%;height:5%;border-radius:0 3px 3px 0}
+.az-device__btn--vol2{left:-1.6%;top:25%;width:1.4%;height:5%;border-radius:0 3px 3px 0}
 
-/* ---- features (기능소개 — 벤토 그리드. 호버 시 떠오르는 애니메이션은 제거하고 테두리 변화만) ---- */
+/* ---- 보조 화면 3개 — 베젤 없는 플랫 썸네일, 가운데 항목만 살짝 띄운 정적 스태거로 리듬감 ---- */
+.az-flowsec__sub{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);
+  gap:clamp(20px,3vw,32px);margin-top:clamp(48px,6vw,64px)}
+.az-subitem--offset{transform:translateY(-22px)}
+.az-subitem__shot{margin:0 0 16px;border-radius:16px;overflow:hidden;background:var(--bg-thumb);
+  border:1px solid var(--line);transition:border-color .25s ease}
+.az-subitem__shot:hover{border-color:var(--line-strong)}
+.az-subitem__shot img{width:100%;display:block}
+.az-subitem h4{display:flex;align-items:center;margin:0 0 6px;font-family:var(--font-wanted-sans);
+  font-size:14px;font-weight:700;color:#fff}
+.az-subitem p{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+
+/* ---- features (기능소개 — 벤토 그리드) ---- */
 .az-features{padding:var(--section-y) 0}
 .az-features__head{max-width:640px;margin-bottom:clamp(36px,5vw,52px)}
 .az-features__title{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(26px,3.4vw,38px);
@@ -187,11 +217,20 @@ img{max-width:100%;display:block}
 .az-feature__list{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:var(--muted)}
 .az-feature__list li+li{margin-top:2px}
 
-/* ---- structure stats ---- */
+/* ---- structure diagram (옛 stats) — 좌우 노드를 역할색으로, 가운데 가로선으로 "토큰 — BIZ/PRO"
+   구조를 암시하는 가벼운 다이어그램. 수치는 전부 이 케이스 스터디 자체의 사실(가짜 통계 아님). ---- */
 .az-stats{padding:var(--section-y) 0;background:var(--bg-card);border-bottom:1px solid var(--line)}
-.az-stats__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,40px)}
+.az-stats__head{margin-bottom:clamp(28px,4vw,40px)}
+.az-stats__grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,40px)}
+.az-stats__grid::before{content:'';position:absolute;top:10px;left:16.6%;right:16.6%;height:1px;
+  background:var(--line-strong);z-index:0}
+.az-stat{position:relative}
+.az-stat__node{position:absolute;top:10px;left:0;transform:translate(-50%,-50%);width:9px;height:9px;
+  border-radius:50%;background:var(--muted);z-index:1}
+.az-stat__node--biz{background:var(--purple)}
+.az-stat__node--pro{background:var(--blue)}
 .az-stat__num{font-family:var(--font-wanted-sans);font-weight:800;font-size:clamp(44px,6vw,72px);
-  line-height:1;letter-spacing:-.02em;color:#fff;margin-bottom:14px}
+  line-height:1;letter-spacing:-.02em;color:#fff;margin:22px 0 14px}
 .az-stat__label{font-size:13px;line-height:1.6;color:var(--muted);font-weight:700;
   font-family:var(--font-wanted-sans)}
 .az-stat__label span{display:block;margin-top:6px;font-weight:400;font-family:var(--font-pretendard);
@@ -214,8 +253,7 @@ img{max-width:100%;display:block}
   .az-flow__track{animation:none !important}
 }
 
-/* ---- footer (CTA 밴드 + 초대형 워드마크 클로징). 정렬은 사용자 요청에 따라 footer만 스위스 그리드의
-   좌측 정렬 규칙에서 예외로 두고 텍스트·워드마크 모두 중앙 정렬 ---- */
+/* ---- footer (CTA 밴드 + 초대형 워드마크 클로징). footer만 중앙 정렬(사용자 요청, 9차) ---- */
 .az-footer{position:relative;padding:clamp(64px,9vw,104px) 0 clamp(28px,4vw,40px);
   background:linear-gradient(160deg,var(--bg-card) 0%,var(--bg) 100%);
   overflow:hidden;text-align:center}
@@ -234,15 +272,23 @@ img{max-width:100%;display:block}
 
 /* ---- responsive ---- */
 @media (max-width:960px){
+  .az-hero__text{grid-column:1 / 13}
+  .az-hero__visual{grid-column:1 / 13;margin-top:40px}
+  .az-hero__visual img{margin:0 auto;max-width:360px}
+  .az-rings{display:none}
+  .az-meta{grid-template-columns:repeat(2,1fr);row-gap:28px}
+  .az-flowsec__head{grid-column:1 / 13;margin-bottom:32px}
+  .az-flowsec__main{grid-column:1 / 13}
+  .az-flowsec__sub{grid-template-columns:1fr;max-width:300px;margin-left:auto;margin-right:auto}
+  .az-subitem--offset{transform:none}
   .az-features__grid{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:760px){
-  .az-flowsec__support{gap:8px}
 }
 @media (max-width:640px){
   .az-back{top:14px;left:14px;padding:8px 14px;font-size:12px}
   .az-flow__track img{width:76px}
   .az-features__grid, .az-features__grid--ai, .az-features__grid--half{grid-template-columns:1fr}
   .az-stats__grid{grid-template-columns:1fr;gap:28px}
-  .az-flowsec__main{max-width:300px}
+  .az-stats__grid::before{display:none}
+  .az-stat__node{display:none}
+  .az-meta{grid-template-columns:1fr}
 }
