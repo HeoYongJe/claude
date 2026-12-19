@@ -61,16 +61,34 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
   border:1px solid var(--line);box-shadow:0 20px 48px -28px rgba(21,19,28,.35)}
 .az-shot img{width:100%;display:block}
 
-/* ---- hero: heare 레퍼런스처럼 큰 타이틀 + 역할 태그 + 폰 2대를 나란히 ---- */
-.az-hero{padding:clamp(72px,10vw,120px) 0 clamp(48px,6vw,72px)}
-.az-hero__inner{text-align:left}
+/* ---- hero (19차): ChronoTek 레퍼런스 구조 — 오른쪽 화면 밖으로 빠지는 기울어진 라운드 패널,
+   왼쪽 툴 아이콘→제목→설명→버튼, 오른쪽 폰 2대가 패널 아래로 튀어나옴.
+   --u는 1440 기준 14.4px. 패널 왼쪽 변은 아래 섹션 콘텐츠의 왼쪽 선과 맞춘다. ---- */
+.az-hero{--u:min(1vw,16px);background:#fff;overflow:hidden}
+.az-hero__inner{position:relative;height:calc(var(--u)*63)}
+.az-hero__panel{position:absolute;left:var(--gutter);width:130vw;top:calc(var(--u)*11);
+  height:calc(var(--u)*47);background:#ECEFF6;border-radius:calc(var(--u)*6);
+  transform:skewY(-16.5deg);transform-origin:0 0}
+.az-hero__text{position:absolute;left:calc(var(--gutter) + var(--u)*7);top:calc(var(--u)*34);
+  width:calc(var(--u)*30);transform:translateY(-50%)}
+.az-hero__tools{display:flex;gap:10px;margin:0 0 20px;padding:0;list-style:none}
+.az-hero__tools li{display:grid;place-items:center;width:44px;height:44px;border:1px solid #8A94A8;
+  border-radius:10px;color:#667085;font-family:var(--font-wanted-sans);font-size:19px;font-weight:700}
 .az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;
-  font-size:clamp(40px,7vw,80px);letter-spacing:-.02em;line-height:1;margin:16px 0 20px}
-.az-hero__desc{font-size:16px;line-height:1.7;color:var(--muted);max-width:620px;margin:0 0 24px}
-.az-hero__tags{display:flex;gap:10px;margin-bottom:clamp(36px,5vw,56px)}
-.az-hero__phones{display:flex;gap:clamp(16px,3vw,28px);align-items:flex-end}
-.az-hero__phones .az-shot{width:min(240px,42%)}
-.az-caption{margin-top:20px;font-size:13px;color:var(--muted)}
+  font-size:clamp(32px,calc(var(--u)*3.4),54px);letter-spacing:-.02em;line-height:1.22;margin:0 0 18px}
+.az-hero__title em{font-style:normal;color:var(--purple)}
+.az-hero__desc{font-size:clamp(15px,calc(var(--u)*1.2),18px);line-height:1.8;color:#5D6678;
+  word-break:keep-all;margin:0 0 24px}
+.az-hero__links{display:flex;gap:10px}
+.az-hero__btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:8px;
+  color:#fff;font-family:var(--font-wanted-sans);font-size:15px;font-weight:700;text-decoration:none;
+  transition:transform .2s ease}
+.az-hero__btn:hover{transform:translateY(-2px)}
+.az-hero__btn--biz{background:var(--purple)}
+.az-hero__btn--pro{background:var(--blue)}
+.az-hero__phones{position:absolute;right:var(--gutter);top:calc(var(--u)*5);
+  width:calc(var(--u)*47);height:auto;filter:drop-shadow(8px 20px 24px rgba(30,40,80,.18))}
+.az-caption{margin-top:18px;font-size:13px;color:#5D6678;word-break:keep-all}
 
 /* ---- project meta bar ---- */
 .az-metabar{padding:clamp(28px,4vw,40px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -135,6 +153,12 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 
 /* ---- responsive ---- */
 @media (max-width:900px){
+  .az-hero__inner{height:auto;padding-top:132px;padding-bottom:40px}
+  .az-hero__panel{top:104px;left:calc(var(--gutter)*.5);height:calc(100% - 190px);border-radius:40px;
+    transform:skewY(-9deg)}
+  .az-hero__text{position:relative;left:auto;top:auto;width:auto;max-width:560px;transform:none;
+    padding:0 12px}
+  .az-hero__phones{position:relative;right:auto;top:auto;width:min(100%,520px);margin:32px auto 0}
   .az-flowsec__grid{flex-direction:column}
   .az-flowsec--pro .az-flowsec__grid{flex-direction:column}
   .az-flowsec__main{width:100%}
@@ -143,8 +167,6 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 }
 @media (max-width:640px){
   .az-back{top:14px;left:14px;padding:8px 14px;font-size:12px}
-  .az-hero__phones{flex-wrap:wrap}
-  .az-hero__phones .az-shot{width:44%}
   .az-keyshots{grid-template-columns:1fr;max-width:260px;margin-left:auto;margin-right:auto}
   .az-meta{grid-template-columns:1fr}
   .az-flow__track img{width:76px}

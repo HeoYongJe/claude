@@ -1,24 +1,26 @@
 // alliza 프로젝트(ALLIZA 케이스 스터디 페이지)의 정적 파일을 닷홈 FTP의
 // remoteRoot + /alliza/ 경로에 업로드한다.
+// 18차(2026-12-19): 이미지 세트를 assets/img/biz, assets/img/pro로 교체하면서 파일 목록을
+// 하드코딩 대신 두 폴더를 실제로 읽어 동적으로 구성하도록 바꿈 — 이미지가 추가/교체돼도
+// 이 스크립트를 매번 고칠 필요가 없게.
 const ftp = require("basic-ftp");
 const path = require("path");
+const fs = require("fs");
 const cfg = require("../deploy.config.js");
 
 const LOCAL_ROOT = path.join(__dirname, "..", "alliza");
 const REMOTE_DIR = cfg.remoteRoot.replace(/\/$/, "") + "/alliza";
 
+function listImgDir(sub) {
+  const dir = path.join(LOCAL_ROOT, "assets", "img", sub);
+  return fs.readdirSync(dir).map((f) => `assets/img/${sub}/${f}`);
+}
+
 const FILES = [
   "index.html", "css/style.css", "js/main.js",
-  "assets/img/hero/hero-visual.webp",
-  "assets/img/hero/biz-home.webp",
-  "assets/img/hero/biz-pro-select.webp",
-  "assets/img/hero/biz-booking.webp",
-  "assets/img/hero/biz-purchase.webp",
-  "assets/img/hero/pro-login.webp",
-  "assets/img/hero/pro-recommend.webp",
-  "assets/img/hero/pro-home.webp",
-  "assets/img/hero/pro-points.webp",
-  ...Array.from({ length: 36 }, (_, i) => `assets/img/flow/${String(i + 1).padStart(2, "0")}.webp`),
+  ...listImgDir("hero"),
+  ...listImgDir("biz"),
+  ...listImgDir("pro"),
 ];
 
 (async () => {
@@ -31,7 +33,8 @@ const FILES = [
     await client.ensureDir(REMOTE_DIR + "/css");
     await client.ensureDir(REMOTE_DIR + "/js");
     await client.ensureDir(REMOTE_DIR + "/assets/img/hero");
-    await client.ensureDir(REMOTE_DIR + "/assets/img/flow");
+    await client.ensureDir(REMOTE_DIR + "/assets/img/biz");
+    await client.ensureDir(REMOTE_DIR + "/assets/img/pro");
     console.log(`원격 폴더 준비: ${REMOTE_DIR}`);
 
     for (const rel of FILES) {
