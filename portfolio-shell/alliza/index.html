@@ -7,7 +7,7 @@
 <meta name="description" content="빅데이터·AI 기반 뷰티 CRM 플랫폼 ALLIZA 케이스 스터디. BIZ(고객)·PRO(샵 운영자) 두 역할의 핵심 플로우를 정리했습니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-jp.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261219g">
+<link rel="stylesheet" href="css/style.css?v=20261219h">
 </head>
 <body>
 
@@ -15,15 +15,16 @@
   <span class="az-back__arrow">←</span> Portfolio
 </a>
 
-<!-- ============ HERO (cover — 타이틀 + 대표 비주얼 + 배경 링/도트그리드) ============ -->
-<header class="az-hero">
+<!-- ============ COVER (15차 재구성 — MOA 레퍼런스처럼 타이틀+비주얼+메타 정보가 하나의
+     캔버스 위에 이어지는 단일 커버. 이전엔 히어로/오버뷰가 별개 섹션이라 경계가 보였음) ============ -->
+<header class="az-cover">
   <div class="az-rings" aria-hidden="true">
     <span class="az-ring az-ring--1"></span>
     <span class="az-ring az-ring--2"></span>
     <span class="az-ring az-ring--3"></span>
   </div>
   <div class="az-dotgrid" aria-hidden="true"></div>
-  <div class="az-shell">
+  <div class="az-shell az-cover__top">
     <div class="az-hero__text">
       <span class="az-eyebrow az-eyebrow--accent"><span class="az-eyebrow__dot"></span>CASE STUDY · 03</span>
       <h1 class="az-hero__title">ALLIZA</h1>
@@ -44,44 +45,45 @@
       <img src="assets/img/hero/hero-visual.webp" alt="ALLIZA BIZ·PRO 앱 화면이 담긴 스마트폰 두 대" loading="eager">
     </figure>
   </div>
+
+  <div class="az-shell az-cover__meta-row">
+    <div class="az-overview__head az-col-main">
+      <span class="az-eyebrow az-eyebrow--accent"><span class="az-eyebrow__dot"></span>OVERVIEW</span>
+      <p class="az-caption az-caption--todo">［이 프로젝트에서 맡은 역할과 설계 의도 — 추후 작성］</p>
+    </div>
+    <dl class="az-meta az-col-main">
+      <div class="az-meta__item">
+        <span class="az-meta__badge" aria-hidden="true"></span>
+        <dt class="az-meta__label">작업분야</dt>
+        <dd class="az-meta__value">UI/UX 디자인</dd>
+      </div>
+      <div class="az-meta__item">
+        <span class="az-meta__badge" aria-hidden="true"></span>
+        <dt class="az-meta__label">작업기간</dt>
+        <dd class="az-meta__value az-meta__value--todo">추후 확인</dd>
+      </div>
+      <div class="az-meta__item">
+        <span class="az-meta__badge az-meta__badge--accent" aria-hidden="true"></span>
+        <dt class="az-meta__label">기여도</dt>
+        <dd class="az-meta__value">90%<span class="az-meta__note">디자인 전담 · 팀 협의 10%</span></dd>
+      </div>
+      <div class="az-meta__item az-meta__item--tools">
+        <span class="az-meta__badge" aria-hidden="true"></span>
+        <dt class="az-meta__label">사용 툴</dt>
+        <dd class="az-meta__value">
+          <div class="az-tools">
+            <span class="az-tool az-tool--fig">Fig</span>
+            <span class="az-tool az-tool--ps">Ps</span>
+            <span class="az-tool az-tool--ai">Ai</span>
+            <span class="az-tool az-tool--code">&lt;/&gt;</span>
+          </div>
+        </dd>
+      </div>
+    </dl>
+  </div>
 </header>
 
 <main>
-
-  <!-- ============ OVERVIEW (메타 정보 바 — 이미지 없이 작업 사실만) ============ -->
-  <section class="az-overview">
-    <div class="az-shell">
-      <div class="az-overview__head az-col-main">
-        <span class="az-eyebrow az-eyebrow--accent"><span class="az-eyebrow__dot"></span>OVERVIEW</span>
-        <p class="az-caption az-caption--todo">［이 프로젝트에서 맡은 역할과 설계 의도 — 추후 작성］</p>
-      </div>
-      <dl class="az-meta az-col-main">
-        <div class="az-meta__item">
-          <dt class="az-meta__label">작업분야</dt>
-          <dd class="az-meta__value">UI/UX 디자인</dd>
-        </div>
-        <div class="az-meta__item">
-          <dt class="az-meta__label">작업기간</dt>
-          <dd class="az-meta__value az-meta__value--todo">추후 확인</dd>
-        </div>
-        <div class="az-meta__item">
-          <dt class="az-meta__label">기여도</dt>
-          <dd class="az-meta__value">90%<span class="az-meta__note">디자인 전담 · 팀 협의 10%</span></dd>
-        </div>
-        <div class="az-meta__item az-meta__item--tools">
-          <dt class="az-meta__label">사용 툴</dt>
-          <dd class="az-meta__value">
-            <div class="az-tools">
-              <span class="az-tool az-tool--fig">Fig</span>
-              <span class="az-tool az-tool--ps">Ps</span>
-              <span class="az-tool az-tool--ai">Ai</span>
-              <span class="az-tool az-tool--code">&lt;/&gt;</span>
-            </div>
-          </dd>
-        </div>
-      </dl>
-    </div>
-  </section>
 
   <!-- ============ STYLE GUIDE ============ -->
   <section class="az-styleguide">
@@ -135,30 +137,28 @@
 
       <div>
       <h3 class="az-styleguide__sub">컬러 가이드</h3>
-      <div class="az-colorguide">
-        <div class="az-colorgroup">
-          <h4>BIZ · 바이올렛</h4>
-          <div class="az-swatch"><span class="az-swatch__chip" style="background:#593DC3"></span>메인컬러 (violet/origin)<code>#593DC3</code></div>
-          <div class="az-swatch"><span class="az-swatch__chip" style="background:#BD9AF5"></span>서브컬러 (violet/40)<code>#BD9AF5</code></div>
-          <div class="az-swatch"><span class="az-swatch__chip" style="background:#9747FF"></span>강조<code>#9747FF</code></div>
-        </div>
-        <div class="az-colorgroup">
-          <h4>PRO · 블루</h4>
-          <div class="az-swatch"><span class="az-swatch__chip" style="background:#2961DA"></span>메인컬러<code>#2961DA</code></div>
-          <p class="az-colorgroup__note">서브컬러·강조(오렌지)는 정확한 hex 확인 후 추가</p>
-        </div>
-        <div class="az-colorgroup">
-          <h4>백그라운드</h4>
-          <div class="az-swatch"><span class="az-swatch__chip az-swatch__chip--line" style="background:#FFFFFF"></span>백그라운드<code>#FFFFFF</code></div>
-          <div class="az-swatch"><span class="az-swatch__chip az-swatch__chip--line" style="background:#F7F7F7"></span>대안<code>#F7F7F7</code></div>
-        </div>
-        <div class="az-colorgroup">
-          <h4>상호작용 컬러</h4>
-          <div class="az-swatch"><span class="az-swatch__chip" style="background:#3CB812"></span>성공<code>#3CB812</code></div>
-          <div class="az-swatch"><span class="az-swatch__chip" style="background:#D41B1B"></span>에러<code>#D41B1B</code></div>
-          <div class="az-swatch"><span class="az-swatch__chip" style="background:#D4D4D4"></span>취소<code>#D4D4D4</code></div>
-          <div class="az-swatch"><span class="az-swatch__chip" style="background:#000000"></span>삭제<code>#000000</code></div>
-        </div>
+
+      <p class="az-colorstrip__label">BIZ · PRO 브랜드</p>
+      <div class="az-colorstrip">
+        <div class="az-tile" style="background:#593DC3"><span>메인(BIZ)<code>#593DC3</code></span></div>
+        <div class="az-tile" style="background:#BD9AF5"><span>서브(BIZ)<code>#BD9AF5</code></span></div>
+        <div class="az-tile" style="background:#9747FF"><span>강조(BIZ)<code>#9747FF</code></span></div>
+        <div class="az-tile" style="background:#2961DA"><span>메인(PRO)<code>#2961DA</code></span></div>
+      </div>
+      <p class="az-colorgroup__note">PRO 서브컬러·강조(오렌지)는 정확한 hex 확인 후 추가</p>
+
+      <p class="az-colorstrip__label">백그라운드</p>
+      <div class="az-colorstrip">
+        <div class="az-tile az-tile--line" style="background:#FFFFFF;color:#111"><span>백그라운드<code>#FFFFFF</code></span></div>
+        <div class="az-tile az-tile--line" style="background:#F7F7F7;color:#111"><span>대안<code>#F7F7F7</code></span></div>
+      </div>
+
+      <p class="az-colorstrip__label">상호작용 컬러</p>
+      <div class="az-colorstrip">
+        <div class="az-tile" style="background:#3CB812"><span>성공<code>#3CB812</code></span></div>
+        <div class="az-tile" style="background:#D41B1B"><span>에러<code>#D41B1B</code></span></div>
+        <div class="az-tile" style="background:#D4D4D4;color:#111"><span>취소<code>#D4D4D4</code></span></div>
+        <div class="az-tile" style="background:#000000"><span>삭제<code>#000000</code></span></div>
       </div>
       </div><!-- /color col -->
       </div><!-- /.az-styleguide__grid -->
@@ -181,14 +181,8 @@
         <p class="az-caption az-caption--todo">［설계 의도 — 추후 작성］</p>
       </div>
       <figure class="az-flowsec__main">
-        <div class="az-device">
-          <div class="az-device__notch" aria-hidden="true"></div>
-          <span class="az-device__btn az-device__btn--power" aria-hidden="true"></span>
-          <span class="az-device__btn az-device__btn--vol1" aria-hidden="true"></span>
-          <span class="az-device__btn az-device__btn--vol2" aria-hidden="true"></span>
-          <div class="az-device__screen">
-            <img src="assets/img/hero/biz-home.webp" alt="고객 홈 화면 — 알리자 토큰 잔액과 ALLIZA MALL 배너" loading="lazy">
-          </div>
+        <div class="az-shot az-shot--main">
+          <img src="assets/img/hero/biz-home.webp" alt="고객 홈 화면 — 알리자 토큰 잔액과 ALLIZA MALL 배너" loading="lazy">
         </div>
         <figcaption>메인</figcaption>
       </figure>
@@ -230,14 +224,8 @@
         <p class="az-caption az-caption--todo">［설계 의도 — 추후 작성］</p>
       </div>
       <figure class="az-flowsec__main">
-        <div class="az-device">
-          <div class="az-device__notch" aria-hidden="true"></div>
-          <span class="az-device__btn az-device__btn--power" aria-hidden="true"></span>
-          <span class="az-device__btn az-device__btn--vol1" aria-hidden="true"></span>
-          <span class="az-device__btn az-device__btn--vol2" aria-hidden="true"></span>
-          <div class="az-device__screen">
-            <img src="assets/img/hero/pro-home.webp" alt="프로 홈 화면 — 블루 톤 ALLIZA MALL 배너와 BC정산 카드" loading="lazy">
-          </div>
+        <div class="az-shot az-shot--main">
+          <img src="assets/img/hero/pro-home.webp" alt="프로 홈 화면 — 블루 톤 ALLIZA MALL 배너와 BC정산 카드" loading="lazy">
         </div>
         <figcaption>메인</figcaption>
       </figure>

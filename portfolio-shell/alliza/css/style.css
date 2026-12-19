@@ -119,20 +119,26 @@ img{max-width:100%;display:block}
 .az-caption--todo{font-size:13px;line-height:1.7;font-style:italic;color:rgba(255,255,255,.38);
   border:1px dashed var(--line-strong);border-radius:10px;padding:12px 16px;max-width:560px;margin:14px 0 0}
 
-/* ---- hero 배경 아토스피어: 동심원 + 도트그리드(MOA류 레퍼런스의 추상 기하 패턴 차용) ---- */
-.az-rings{position:absolute;top:50%;right:-6%;transform:translateY(-50%);width:640px;height:640px;
+/* ---- cover 배경 아토스피어: 동심원 + 도트그리드(MOA 레퍼런스의 추상 기하 패턴 차용).
+   15차: 커버 전체(히어로+메타 정보)에 걸쳐 하나로 이어지게 .az-cover의 자식으로 이동. ---- */
+.az-rings{position:absolute;top:38%;right:-6%;transform:translateY(-50%);width:640px;height:640px;
   max-width:60vw;max-height:60vw;z-index:0;pointer-events:none}
 .az-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.09)}
 .az-ring--2{inset:14%;border-color:rgba(255,255,255,.07)}
 .az-ring--3{inset:28%;border:none;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.16}
 .az-dotgrid{position:absolute;inset:0;z-index:0;pointer-events:none;
   background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:22px 22px;
-  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 76% 42%,#000 0%,transparent 72%);
-  mask-image:radial-gradient(ellipse 55% 65% at 76% 42%,#000 0%,transparent 72%)}
+  -webkit-mask-image:radial-gradient(ellipse 60% 75% at 76% 34%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(ellipse 60% 75% at 76% 34%,#000 0%,transparent 72%)}
 
-/* ---- hero (커버 — 타이틀 1열 시작 + 비주얼 7~12열, 담백하되 레퍼런스처럼 타이틀+비주얼이
-   한 화면에 함께 보이는 구성) ---- */
-.az-hero{position:relative;padding:clamp(120px,15vw,160px) 0 clamp(64px,8vw,96px);overflow:hidden}
+/* ---- 15차 재구성: COVER = 옛 hero + overview를 하나로 합침. MOA 레퍼런스는 타이틀·비주얼·
+   메타(80% 도넛 등)가 한 캔버스 위에서 이어지는데, 기존엔 히어로/오버뷰가 별 섹션이라 중간에
+   배경이 끊겨 보였다. .az-cover가 링/도트그리드 배경을 한 번만 깔고 top(타이틀+비주얼)과
+   meta-row(작업 정보)가 그 위에서 패딩 없이 바로 이어지게 함. ---- */
+.az-cover{position:relative;padding:clamp(120px,15vw,160px) 0 clamp(56px,7vw,80px);overflow:hidden}
+.az-cover__top{margin-bottom:clamp(64px,9vw,104px)}
+.az-cover__meta-row{position:relative;z-index:1}
+
 .az-hero__text{position:relative;z-index:1;grid-column:1 / 7;align-self:center}
 .az-hero__visual{position:relative;z-index:1;grid-column:7 / 13;align-self:center;margin:0}
 .az-hero__visual img{width:100%;max-width:460px;margin:clamp(24px,4vw,0) 0 0 auto;
@@ -146,12 +152,15 @@ img{max-width:100%;display:block}
 .az-hero__tags{display:flex;gap:10px;margin-bottom:18px}
 .az-hero__note{font-size:12px;line-height:1.6;color:rgba(255,255,255,.4);max-width:420px}
 
-/* ---- overview (메타 정보 바 — 이미지 없이 작업 사실만, "내 손안에 궁" Project Overview 참고) ---- */
-.az-overview{padding:var(--section-y) 0}
+/* ---- overview 메타 정보 (COVER 하단부) — 작업분야/기간/기여도/툴. 15차: MOA의 "어플리케이션
+   컨셉" 행(색 원형 배지 + 설명)을 참고해 각 항목 앞에 작은 역할색 원형 배지를 추가 ---- */
 .az-overview__head{max-width:640px;margin-bottom:clamp(28px,4vw,40px)}
 .az-meta{margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,32px);
   padding-top:clamp(24px,3.5vw,32px);border-top:1px solid var(--line)}
-.az-meta__item{min-width:0}
+.az-meta__item{min-width:0;position:relative;padding-left:20px}
+.az-meta__badge{position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;
+  background:var(--muted)}
+.az-meta__badge--accent{background:var(--accent)}
 .az-meta__label{display:block;font-family:var(--font-wanted-sans);font-size:12px;font-weight:700;
   letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
 .az-meta__value{margin:0;font-family:var(--font-wanted-sans);font-size:17px;font-weight:700;color:#fff}
@@ -190,19 +199,18 @@ img{max-width:100%;display:block}
 .az-type__name{font-family:var(--font-wanted-sans);font-weight:700;color:#fff !important;font-size:14px !important}
 .az-type__preview{color:#fff !important;font-family:var(--font-wanted-sans)}
 
-/* ---- 컬러 가이드 — 실제 hex 스와치(14차: 사용자가 보내준 Figma 셀렉션 컬러 캡처 기반) ---- */
-.az-colorguide{display:grid;gap:clamp(24px,3vw,32px)}
-.az-colorgroup h4{font-family:var(--font-wanted-sans);font-weight:700;font-size:13px;
-  letter-spacing:.04em;color:var(--muted);margin:0 0 12px}
-.az-swatch{display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,.8);
-  padding:7px 0}
-.az-swatch__chip{width:20px;height:20px;border-radius:7px;flex:none;
-  box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-.az-swatch__chip--line{box-shadow:0 0 0 1px rgba(255,255,255,.26)}
-.az-swatch code{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:12px;color:rgba(255,255,255,.4)}
+/* ---- 컬러 가이드 — 15차: 리스트 나열 대신 Cygre Style Guide 레퍼런스처럼 색 타일을 가로
+   띠로 붙여 직접 "면적"으로 보여줌(실제 hex는 14차에 받은 Figma 셀렉션 컬러 캡처 그대로). ---- */
+.az-colorstrip__label{font-family:var(--font-wanted-sans);font-weight:700;font-size:12px;
+  letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.az-colorstrip{display:flex;gap:4px;margin-bottom:8px;border-radius:12px;overflow:hidden}
+.az-tile{flex:1;min-width:0;height:84px;display:flex;align-items:flex-end;padding:10px;color:#fff}
+.az-tile--line{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.az-tile span{font-family:var(--font-wanted-sans);font-size:11px;font-weight:700;line-height:1.4}
+.az-tile code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-weight:400;font-size:10px;opacity:.75;margin-top:2px}
 .az-colorgroup__note{font-size:12px;line-height:1.6;font-style:italic;
-  color:rgba(255,255,255,.38);margin:4px 0 0}
+  color:rgba(255,255,255,.38);margin:4px 0 clamp(28px,4vw,36px)}
 
 /* 14차: BIZ+PRO를 하나의 "플로우그룹"으로 묶고, 두 섹션 경계를 넘어 이어지는 대각선 리본을
    깔아 "배경이 플로우처럼 이어진다"는 레퍼런스 피드백에 실제 연결 그래픽으로 응답. 중립(흰색)
@@ -235,22 +243,14 @@ img{max-width:100%;display:block}
 .az-flowsec--pro .az-flowsec__main{grid-column:1 / 8}
 .az-flowsec--pro .az-caption--todo{margin-left:auto}
 
-/* ---- 실제 기기 프레임(노치+사이드 버튼). 전부 %값이라 크기와 무관하게 비례 유지 ---- */
-.az-device{position:relative;width:min(300px,78%);aspect-ratio:412/915;border-radius:12%;
-  background:linear-gradient(155deg,#2c303c 0%,#14171f 55%,#05060a 100%);padding:3.4%;
-  box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 0 0 1px rgba(255,255,255,.07),
-    0 36px 64px -22px rgba(0,0,0,.65)}
-.az-device__screen{position:relative;width:100%;height:100%;border-radius:8%;overflow:hidden;
-  background:#000}
-.az-device__screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.az-device__screen::after{content:'';position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,255,255,.1) 0%,transparent 26%)}
-.az-device__notch{position:absolute;top:3.4%;left:50%;transform:translateX(-50%);width:32%;
-  height:2.6%;background:#05060a;border-radius:0 0 12px 12px;z-index:2}
-.az-device__btn{position:absolute;background:rgba(255,255,255,.14);border-radius:3px}
-.az-device__btn--power{right:-1.6%;top:24%;width:1.4%;height:9%;border-radius:3px 0 0 3px}
-.az-device__btn--vol1{left:-1.6%;top:17%;width:1.4%;height:5%;border-radius:0 3px 3px 0}
-.az-device__btn--vol2{left:-1.6%;top:25%;width:1.4%;height:5%;border-radius:0 3px 3px 0}
+/* ---- 15차: 무거운 다크 베젤+노치 목업(.az-device, 12~14차)을 전부 제거. 사용자가 "볼품없다"고
+   지적했고 본인 목업을 따로 줄 예정이라, 그 사이는 MOA/MakeShop 레퍼런스의 화면 처리처럼
+   베젤 없이 납작한 카드(둥근 모서리+옅은 테두리+부드러운 그림자)로 대체. 보조 썸네일
+   (.az-subitem__shot)과 톤을 맞춰 대표 화면만 커지는 것 외엔 처리가 똑같다. ---- */
+.az-shot{width:min(320px,82%);border-radius:20px;overflow:hidden;background:var(--bg-thumb);
+  border:1px solid var(--line);box-shadow:0 28px 56px -24px rgba(0,0,0,.6)}
+.az-shot img{width:100%;display:block}
+.az-shot--main{width:min(300px,78%)}
 
 /* ---- BIZ 보조 화면 3개 — 베젤 없는 플랫 썸네일, 가운데 항목만 살짝 띄운 정적 스태거로 리듬감.
    14차: PRO는 완전히 다른 레이아웃(아래 .az-flowsec--pro 블록)을 쓰므로 이 그리드는 BIZ 전용. ---- */
@@ -361,4 +361,6 @@ img{max-width:100%;display:block}
   .az-type__row--head{display:none}
   .az-type__row{grid-template-columns:1fr;gap:4px;padding:14px 0}
   .az-type__row span:not(.az-type__preview){display:inline-block;margin-right:10px;font-size:12px}
+  .az-colorstrip{flex-wrap:wrap}
+  .az-tile{flex:1 1 calc(50% - 4px);height:72px}
 }
