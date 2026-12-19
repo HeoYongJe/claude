@@ -42,33 +42,34 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-back:hover{transform:translateX(-2px)}
 
 /* ---- hero (19차): ChronoTek 레퍼런스 구조 — 오른쪽 화면 밖으로 빠지는 기울어진 라운드 패널,
-   왼쪽 툴 아이콘→제목→설명→버튼, 오른쪽 폰 2대가 패널 아래로 튀어나옴.
+   21차: 패널을 BIZ 보라/PRO 파랑으로 나눠 각 폰 뒤에 배치. 왼쪽 툴 아이콘→제목→설명→버튼, 오른쪽 폰 2대가 패널 아래로 튀어나옴.
    --u는 1440 기준 14.4px. 패널 왼쪽 변은 아래 섹션 콘텐츠의 왼쪽 선과 맞춘다. ---- */
 .az-hero{--u:min(1vw,16px);background:#fff;overflow:hidden}
 .az-hero__inner{position:relative;height:calc(var(--u)*63)}
 .az-hero__panel{position:absolute;left:var(--gutter);width:130vw;top:calc(var(--u)*11);
-  height:calc(var(--u)*47);background:#ECEFF6;border-radius:calc(var(--u)*6);
+  height:calc(var(--u)*47);
+  background:linear-gradient(100deg,var(--purple) calc(var(--u)*64),var(--blue) calc(var(--u)*64 + 1px));border-radius:calc(var(--u)*6);
   transform:skewY(-16.5deg);transform-origin:0 0}
-.az-hero__text{position:absolute;left:calc(var(--gutter) + var(--u)*7);top:calc(var(--u)*34);
+.az-hero__text{position:absolute;left:calc(var(--gutter) + var(--u)*7);top:calc(var(--u)*31);
   width:calc(var(--u)*30);transform:translateY(-50%)}
 .az-hero__tools{display:flex;gap:10px;margin:0 0 20px;padding:0;list-style:none}
-.az-hero__tools li{display:grid;place-items:center;width:44px;height:44px;border:1px solid #8A94A8;
-  border-radius:10px;color:#667085;font-family:var(--font-wanted-sans);font-size:19px;font-weight:700}
+.az-hero__tools li{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.55);
+  border-radius:10px;color:#fff;font-family:var(--font-wanted-sans);font-size:19px;font-weight:700}
 .az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;
-  font-size:clamp(32px,calc(var(--u)*3.4),54px);letter-spacing:-.02em;line-height:1.22;margin:0 0 18px}
-.az-hero__title em{font-style:normal;color:var(--purple)}
-.az-hero__desc{font-size:clamp(15px,calc(var(--u)*1.2),18px);line-height:1.8;color:#5D6678;
+  font-size:clamp(32px,calc(var(--u)*3.4),54px);letter-spacing:-.02em;line-height:1.22;margin:0 0 18px;color:#fff}
+.az-hero__title em{font-style:normal}
+.az-hero__desc{font-size:clamp(15px,calc(var(--u)*1.2),18px);line-height:1.8;color:rgba(255,255,255,.9);
   word-break:keep-all;margin:0 0 24px}
 .az-hero__links{display:flex;gap:10px}
 .az-hero__btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:8px;
-  color:#fff;font-family:var(--font-wanted-sans);font-size:15px;font-weight:700;text-decoration:none;
+  background:#fff;font-family:var(--font-wanted-sans);font-size:15px;font-weight:700;text-decoration:none;
   transition:transform .2s ease}
 .az-hero__btn:hover{transform:translateY(-2px)}
-.az-hero__btn--biz{background:var(--purple)}
-.az-hero__btn--pro{background:var(--blue)}
+.az-hero__btn--biz{color:var(--purple)}
+.az-hero__btn--pro{color:var(--blue)}
 .az-hero__phones{position:absolute;right:var(--gutter);top:calc(var(--u)*5);
-  width:calc(var(--u)*47);height:auto;filter:drop-shadow(8px 20px 24px rgba(30,40,80,.18))}
-.az-caption{margin-top:18px;font-size:13px;color:#5D6678;word-break:keep-all}
+  width:calc(var(--u)*47);height:auto;filter:drop-shadow(8px 20px 24px rgba(15,16,60,.35))}
+.az-caption{margin-top:18px;font-size:13px;color:rgba(255,255,255,.85);word-break:keep-all}
 
 /* ---- project meta bar ---- */
 .az-metabar{padding:clamp(28px,4vw,40px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -76,7 +77,7 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-meta__item dt{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px;
   font-family:var(--font-wanted-sans)}
 .az-meta__item dd{font-family:var(--font-wanted-sans);font-weight:700;font-size:18px}
-.az-meta__sub{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:4px}
+.az-meta__sub{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:4px;word-break:keep-all}
 .az-meta__tools{display:flex;flex-wrap:wrap;gap:6px}
 .az-tool{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;
   background:var(--bg);border:1px solid var(--line);color:var(--ink)}
@@ -145,13 +146,15 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-rec{background:#fff}
 .az-rec__head{text-align:center}
 .az-rec__head .az-lead{margin-inline:auto}
-.az-rec__stage{display:grid;grid-template-columns:1fr minmax(0,290px) 72px minmax(0,290px) 1fr;
+.az-rec__stage{display:grid;grid-template-columns:1fr minmax(0,290px) 32px minmax(0,290px) 1fr;
   gap:clamp(16px,2.4vw,36px);align-items:center;margin-top:clamp(40px,5vw,72px)}
+/* 양쪽 제목 윗선과 화살표를 같은 높이에 맞춘다 */
+.az-rec__note{align-self:start;margin-top:285px}
 .az-rec__note p{margin-top:8px;font-size:16px;line-height:1.75;color:#5D6678}
 .az-rec__note--pro{text-align:right}
 .az-rec__note--pro h3{color:var(--blue)}
 .az-rec__note--biz h3{color:var(--purple)}
-.az-rec__arrow{width:100%;color:var(--purple)}
+.az-rec__arrow{align-self:start;margin-top:290px;width:32px;color:var(--purple)}
 .az-screen--md::after{content:"";position:absolute;left:-2.5%;right:-2.5%;top:8.6%;height:35%;
   border:3px solid var(--purple);border-radius:16px}
 
@@ -159,10 +162,10 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-dash{display:grid;grid-template-columns:minmax(0,330px) minmax(0,600px);justify-content:center;
   gap:clamp(48px,8vw,120px);align-items:center}
 .az-dash__screen img{border:6px solid #fff;border-radius:30px}
-.az-dash__screen i{position:absolute;left:-16px;transform:translateY(-50%);background:var(--ink);color:#fff;font-style:normal}
-.az-dash__list{margin-top:36px !important}
-.az-dash__list>li{display:flex;gap:18px;padding:22px 0;border-top:1px solid rgba(255,255,255,.35)}
-.az-dash__list>li>span{background:var(--ink)}
+.az-dash__screen i{position:absolute;left:-44px;transform:translateY(-50%);background:#fff;color:var(--blue);font-style:normal}
+.az-dash__list{display:grid;gap:24px;margin-top:28px !important;padding-top:24px !important;border-top:1px solid rgba(255,255,255,.4)}
+.az-dash__list>li{display:flex;gap:18px}
+.az-dash__list>li>span{background:#fff;color:var(--blue)}
 .az-dash__list p{margin-top:4px;font-size:16px;line-height:1.7;color:rgba(255,255,255,.92)}
 
 /* 06 design system */
@@ -173,9 +176,9 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-sys__homes img{width:100%;border-radius:20px;border:1px solid #DDE1EA}
 .az-sys__homes figcaption{margin-top:14px;font-family:var(--font-wanted-sans);font-size:15px;font-weight:700;color:var(--purple)}
 .az-sys__homes figure + figure figcaption{color:var(--blue)}
-.az-swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 16px;margin-top:36px !important}
-.az-swatches li{font-size:13px;color:#5D6678}
-.az-swatches i{display:block;height:64px;border-radius:12px;margin-bottom:10px}
+.az-swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 16px;margin-top:32px !important}
+.az-swatches li{display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:center;line-height:1.4;font-size:13px;color:#5D6678}
+.az-swatches i{grid-row:1/3;width:28px;height:28px;border-radius:50%}
 .az-swatches b{display:block;color:var(--ink);font-size:14px}
 .az-type{margin-top:clamp(48px,6vw,80px)}
 .az-type>div{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:24px;padding:20px 0;border-top:1px solid #DDE1EA}
@@ -207,9 +210,19 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-footer__btn:hover{transform:translateY(-2px)}
 
 /* ---- responsive ---- */
+@media (max-width:1240px){
+  .az-hero__inner{height:auto;padding-top:132px;padding-bottom:40px}
+  .az-hero__panel{top:104px;left:calc(var(--gutter)*.5);height:calc(100% - 190px);border-radius:40px;
+    transform:skewY(-9deg);background:linear-gradient(150deg,var(--purple) 62%,var(--blue) calc(62% + 1px))}
+  .az-hero__text{position:relative;left:auto;top:auto;width:auto;max-width:560px;transform:none;
+    padding:0 12px}
+  .az-hero__phones{position:relative;right:auto;top:auto;width:min(100%,520px);margin:32px auto 0}
+}
 @media (max-width:1100px){
-  .az-rec__stage{grid-template-columns:minmax(0,290px) 56px minmax(0,290px);justify-content:center}
-  .az-rec__note{order:2;text-align:center !important}
+  .az-dash{padding-left:calc(var(--gutter) + 32px)}
+  .az-rec__stage{grid-template-columns:minmax(0,290px) 32px minmax(0,290px);justify-content:center}
+  .az-rec__note{order:2;margin-top:0;text-align:center !important}
+  .az-rec__arrow{align-self:center;margin-top:0}
   .az-rec__note--pro{grid-column:1}
   .az-rec__note--biz{grid-column:3}
 }
@@ -219,14 +232,9 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
   .az-step h3::after{display:none}
   .az-loop__back{height:auto;margin:20px 0 0;border:0;padding:0;justify-content:start}
   .az-loop__back::before{display:none}
-  .az-dash{grid-template-columns:minmax(0,300px);}
+  .az-dash{grid-template-columns:minmax(0,480px);padding-left:var(--gutter)}
+  .az-dash__screen{width:min(300px,100% - 88px);justify-self:center}
   .az-dash__text{order:-1}
-  .az-hero__inner{height:auto;padding-top:132px;padding-bottom:40px}
-  .az-hero__panel{top:104px;left:calc(var(--gutter)*.5);height:calc(100% - 190px);border-radius:40px;
-    transform:skewY(-9deg)}
-  .az-hero__text{position:relative;left:auto;top:auto;width:auto;max-width:560px;transform:none;
-    padding:0 12px}
-  .az-hero__phones{position:relative;right:auto;top:auto;width:min(100%,520px);margin:32px auto 0}
   .az-meta{grid-template-columns:repeat(2,1fr);row-gap:24px}
 }
 @media (max-width:640px){
@@ -240,7 +248,7 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
   .az-rec__stage>*{grid-column:1 !important}
   .az-rec__note{order:0}
   .az-rec__note--biz{order:1}.az-screen--md{order:2}
-  .az-rec__arrow{width:64px;margin:20px auto;transform:rotate(90deg)}
+  .az-rec__arrow{margin:20px auto;transform:rotate(90deg)}
   .az-type>div{grid-template-columns:1fr;gap:8px}
   .az-sys__homes{gap:14px}
   .az-meta{grid-template-columns:1fr}
