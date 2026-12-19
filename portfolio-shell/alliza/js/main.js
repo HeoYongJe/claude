@@ -1,32 +1,35 @@
-// 2026-12-18: 떠다니는 배경 플로우(.az-flow) — 실제 캡처 44장 중 핵심 8장(BIZ/PRO 플로우 4+4)만
-// 위 쇼케이스에 쓰고, 나머지 36장은 여기서 두 줄로 나눠 반대 방향으로 흐르게 한다. 시퀀스를 그대로
-// 한 번 더 이어붙여(A+A, B+B) translateX(-50%) 루프가 이음매 없이 반복되게 함 — CSS는 style.css의
-// .az-flow__row 참고. lazy loading을 쓰면 뷰포트 진입 시점에 따라 B줄이 처음엔 비어 보였다가 뒤늦게
-// 채워지는 문제가 있어, 이 작은 썸네일들은 즉시 로드한다.
+// 18차 전면 재작업: 핵심 쇼케이스(히어로 2장 + BIZ/PRO 각 4장)에 쓰지 않은 나머지 화면들을
+// 두 줄로 나눠 반대 방향으로 흐르게 한다. 시퀀스를 그대로 한 번 더 이어붙여(A+A, B+B)
+// translateX(-50%) 루프가 이음매 없이 반복되게 함 — CSS는 style.css의 .az-flow 참고.
 (function () {
-  const FLOW_COUNT = 36;
-  const FLOW_DIR = "assets/img/flow/";
+  const bizAmbient = [
+    "01-signup.png", "02-login.png", "05-product-select.png", "06-schedule.png",
+    "08-booking-history.png", "09-mall.png", "10-product-detail.png", "12-purchase2.png",
+    "13-invite.png", "14-points.png", "15-shop-setup.png", "16-mall-category.png",
+    "17-mall-points.png", "18-mall-payment.png"
+  ].map((f) => "assets/img/biz/" + f);
 
-  function buildTrack(nums) {
+  const proAmbient = [
+    "03-service-main.png", "04-service-sales.png", "05-service-worklog.jpg",
+    "06-service-bc-invite.png", "08-mall-main.png", "09-mall-products.png",
+    "10-mall-orders.png", "11-mall-sales.png", "12-mall-shipping.jpg", "13-mall-shop-info.png"
+  ].map((f) => "assets/img/pro/" + f);
+
+  function buildTrack(paths) {
     const track = document.createElement("div");
     track.className = "az-flow__track";
-    // 이음매 없는 루프를 위해 동일 시퀀스를 두 번 반복
-    [...nums, ...nums].forEach((n) => {
+    [...paths, ...paths].forEach((src) => {
       const img = document.createElement("img");
-      img.src = `${FLOW_DIR}${String(n).padStart(2, "0")}.webp`;
+      img.src = src;
       img.alt = "";
+      img.loading = "eager";
       track.appendChild(img);
     });
     return track;
   }
 
-  const all = Array.from({ length: FLOW_COUNT }, (_, i) => i + 1);
-  const half = Math.ceil(all.length / 2);
-  const rowANums = all.slice(0, half);
-  const rowBNums = all.slice(half);
-
   const rowA = document.querySelector(".az-flow__row--a");
   const rowB = document.querySelector(".az-flow__row--b");
-  if (rowA) rowA.appendChild(buildTrack(rowANums));
-  if (rowB) rowB.appendChild(buildTrack(rowBNums));
+  if (rowA) rowA.appendChild(buildTrack(bizAmbient));
+  if (rowB) rowB.appendChild(buildTrack(proAmbient));
 })();

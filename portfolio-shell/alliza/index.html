@@ -1,311 +1,142 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ALLIZA — Case Study</title>
 <meta name="description" content="빅데이터·AI 기반 뷰티 CRM 플랫폼 ALLIZA 케이스 스터디. BIZ(고객)·PRO(샵 운영자) 두 역할의 핵심 플로우를 정리했습니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-jp.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261219j">
+<link rel="stylesheet" href="css/style.css?v=1">
 </head>
 <body>
 
-<a href="/" class="az-back">
-  <span class="az-back__arrow">←</span> Portfolio
-</a>
+<a href="/" class="az-back"><span class="az-back__arrow">←</span> Portfolio</a>
 
-<!-- ============ COVER (15차 재구성 — MOA 레퍼런스처럼 타이틀+비주얼+메타 정보가 하나의
-     캔버스 위에 이어지는 단일 커버. 이전엔 히어로/오버뷰가 별개 섹션이라 경계가 보였음) ============ -->
-<header class="az-cover">
-  <div class="az-rings" aria-hidden="true">
-    <span class="az-ring az-ring--1"></span>
-    <span class="az-ring az-ring--2"></span>
-    <span class="az-ring az-ring--3"></span>
-  </div>
-  <div class="az-dotgrid" aria-hidden="true"></div>
-  <div class="az-shell az-cover__top">
-    <div class="az-hero__text">
-      <span class="az-eyebrow az-eyebrow--accent"><span class="az-eyebrow__dot"></span>CASE STUDY · 03</span>
-      <h1 class="az-hero__title">ALLIZA</h1>
-      <p class="az-hero__statement">
-        예약하는 사람과 운영하는 사람, <span class="az-hl az-hl--accent">하나</span>의 토큰으로 만난다.
-      </p>
-      <p class="az-hero__lead">
-        빅데이터·AI 딥러닝으로 니즈를 파악해 최적의 상품을 추천하고, 흩어진 고객·매출·예약 관리를
-        하나로 통합하는 지능형 CRM 플랫폼.
-      </p>
-      <div class="az-hero__tags">
-        <span class="az-tag az-tag--biz">BIZ · 고객</span>
-        <span class="az-tag az-tag--pro">PRO · 운영자</span>
-      </div>
-      <p class="az-hero__note">실제 서비스는 비공개 앱이라, 제작 당시 화면 캡처로 대신합니다.</p>
+<header class="az-hero">
+  <div class="az-shell az-hero__inner">
+    <span class="az-eyebrow">CASE STUDY · 03</span>
+    <h1 class="az-hero__title">ALLIZA</h1>
+    <p class="az-hero__desc">빅데이터·AI 딥러닝으로 고객의 니즈를 파악해 최적의 상품을 추천하고,
+      흩어진 고객·매출·예약 관리를 하나로 통합하는 지능형 CRM 마케팅 플랫폼입니다.</p>
+    <div class="az-hero__tags">
+      <span class="az-tag az-tag--biz"><span class="az-dot az-dot--biz"></span>BIZ · 고객</span>
+      <span class="az-tag az-tag--pro"><span class="az-dot az-dot--pro"></span>PRO · 운영자</span>
     </div>
-    <figure class="az-hero__visual">
-      <img src="assets/img/hero/hero-visual.webp" alt="ALLIZA BIZ·PRO 앱 화면이 담긴 스마트폰 두 대" loading="eager">
-    </figure>
-  </div>
-
-  <div class="az-shell az-cover__meta-row">
-    <div class="az-overview__head az-col-main">
-      <span class="az-eyebrow az-eyebrow--accent"><span class="az-eyebrow__dot"></span>OVERVIEW</span>
-      <p class="az-caption az-caption--todo">［이 프로젝트에서 맡은 역할과 설계 의도 — 추후 작성］</p>
+    <div class="az-hero__phones">
+      <figure class="az-shot az-shot--biz"><img src="assets/img/biz/03-home.png" alt="BIZ 메인 화면 — 알리자 토큰 잔액과 ALLIZA MALL 배너" loading="eager"></figure>
+      <figure class="az-shot az-shot--pro"><img src="assets/img/pro/02-home.png" alt="PRO 메인 화면 — 블루 톤 ALLIZA MALL 배너" loading="eager"></figure>
     </div>
-    <dl class="az-meta az-col-main">
-      <div class="az-meta__item">
-        <span class="az-meta__badge" aria-hidden="true"></span>
-        <dt class="az-meta__label">작업분야</dt>
-        <dd class="az-meta__value">UI/UX 디자인</dd>
-      </div>
-      <div class="az-meta__item">
-        <span class="az-meta__badge" aria-hidden="true"></span>
-        <dt class="az-meta__label">작업기간</dt>
-        <dd class="az-meta__value az-meta__value--todo">추후 확인</dd>
-      </div>
-      <div class="az-meta__item">
-        <span class="az-meta__badge az-meta__badge--accent" aria-hidden="true"></span>
-        <dt class="az-meta__label">기여도</dt>
-        <dd class="az-meta__value">90%<span class="az-meta__note">디자인 전담 · 팀 협의 10%</span></dd>
-      </div>
-      <div class="az-meta__item az-meta__item--tools">
-        <span class="az-meta__badge" aria-hidden="true"></span>
-        <dt class="az-meta__label">사용 툴</dt>
-        <dd class="az-meta__value">
-          <div class="az-tools">
-            <span class="az-tool az-tool--fig">Fig</span>
-            <span class="az-tool az-tool--ps">Ps</span>
-            <span class="az-tool az-tool--ai">Ai</span>
-            <span class="az-tool az-tool--code">&lt;/&gt;</span>
-          </div>
-        </dd>
-      </div>
-    </dl>
+    <p class="az-caption">실제 서비스는 비공개 앱이라, 제작 당시 화면 캡처로 대신합니다.</p>
   </div>
 </header>
 
+<div class="az-metabar">
+  <div class="az-shell az-meta">
+    <div class="az-meta__item">
+      <dt>작업분야</dt>
+      <dd>UI/UX 디자인</dd>
+    </div>
+    <div class="az-meta__item">
+      <dt>작업기간</dt>
+      <dd class="az-meta__value--todo">추후 확인</dd>
+    </div>
+    <div class="az-meta__item">
+      <dt>기여도</dt>
+      <dd>90%<span class="az-meta__sub">디자인 전담 · 팀 협의 10%</span></dd>
+    </div>
+    <div class="az-meta__item">
+      <dt>사용 툴</dt>
+      <dd class="az-meta__tools">
+        <span class="az-tool">Figma</span>
+        <span class="az-tool">Photoshop</span>
+        <span class="az-tool">Illustrator</span>
+        <span class="az-tool">HTML/CSS</span>
+      </dd>
+    </div>
+  </div>
+</div>
+
 <main>
 
-  <!-- ============ STYLE GUIDE ============ -->
-  <section class="az-styleguide">
-    <div class="az-shell">
-      <div class="az-styleguide__head az-col-main">
-        <span class="az-eyebrow az-eyebrow--accent"><span class="az-eyebrow__dot"></span>STYLE GUIDE</span>
-      </div>
-      <p class="az-styleguide__desc az-col-main">실제 작업 당시 정리했던 타이포그래피·컬러 시스템입니다.</p>
-
-      <div class="az-styleguide__grid az-col-main">
-      <div>
-      <h3 class="az-styleguide__sub">텍스트 가이드</h3>
-      <div class="az-type">
-        <div class="az-type__row az-type__row--head">
-          <span>명칭</span><span>크기</span><span>행간</span><span>굵기</span><span>미리보기</span>
+<section class="az-flowsec az-flowsec--biz" id="biz">
+  <div class="az-shell az-flowsec__grid">
+    <div class="az-flowsec__head">
+      <span class="az-eyebrow az-eyebrow--biz"><span class="az-eyebrow__dot"></span>BIZ FLOW</span>
+      <h2 class="az-flowsec__title">둘러보고, 고르고,<br>예약하고, 구매까지.</h2>
+      <p class="az-flowsec__desc">고객은 토큰 잔액을 확인한 뒤 원하는 프로를 선택해 예약을 진행하고,
+        필요한 제품을 바로 구매합니다.</p>
+      <div class="az-keyshots">
+        <div class="az-keyshot">
+          <div class="az-keyshot__thumb"><img src="assets/img/biz/04-pro-select.png" alt="프로 선택 화면 — 샵 소속 디자이너 목록" loading="lazy"></div>
+          <h4><span class="az-dot az-dot--biz"></span>프로 선택</h4>
+          <p>원하는 디자이너를 고릅니다.</p>
         </div>
-        <div class="az-type__row">
-          <span class="az-type__name">Title1</span><span>36px</span><span>48px</span><span>Bold</span>
-          <span class="az-type__preview" style="font-size:36px;line-height:48px;font-weight:800">안녕하세요 알리자 입니다.</span>
+        <div class="az-keyshot">
+          <div class="az-keyshot__thumb"><img src="assets/img/biz/07-booking.png" alt="예약 진행 화면 — 일정과 가격 확인" loading="lazy"></div>
+          <h4><span class="az-dot az-dot--biz"></span>예약</h4>
+          <p>일정과 가격을 확인합니다.</p>
         </div>
-        <div class="az-type__row">
-          <span class="az-type__name">Title2</span><span>28px</span><span>38px</span><span>Bold</span>
-          <span class="az-type__preview" style="font-size:28px;line-height:38px;font-weight:800">안녕하세요 알리자 입니다.</span>
-        </div>
-        <div class="az-type__row">
-          <span class="az-type__name">Title3</span><span>24px</span><span>32px</span><span>Bold</span>
-          <span class="az-type__preview" style="font-size:24px;line-height:32px;font-weight:800">안녕하세요 알리자 입니다.</span>
-        </div>
-        <div class="az-type__row">
-          <span class="az-type__name">Title4</span><span>20px</span><span>26px</span><span>Bold</span>
-          <span class="az-type__preview" style="font-size:20px;line-height:26px;font-weight:800">안녕하세요 알리자 입니다.</span>
-        </div>
-        <div class="az-type__row">
-          <span class="az-type__name">heading</span><span>18px</span><span>24px</span><span>Semibold</span>
-          <span class="az-type__preview" style="font-size:18px;line-height:24px;font-weight:600">안녕하세요 알리자 입니다.</span>
-        </div>
-        <div class="az-type__row">
-          <span class="az-type__name">Body</span><span>16px</span><span>24px</span><span>Regular</span>
-          <span class="az-type__preview" style="font-size:16px;line-height:24px;font-weight:400;font-family:var(--font-pretendard)">안녕하세요 알리자 입니다.</span>
-        </div>
-        <div class="az-type__row">
-          <span class="az-type__name">Body</span><span>15px</span><span>22px</span><span>Regular</span>
-          <span class="az-type__preview" style="font-size:15px;line-height:22px;font-weight:400;font-family:var(--font-pretendard)">안녕하세요 알리자 입니다.</span>
-        </div>
-        <div class="az-type__row">
-          <span class="az-type__name">label</span><span>13px</span><span>18px</span><span>Regular</span>
-          <span class="az-type__preview" style="font-size:13px;line-height:18px;font-weight:400;font-family:var(--font-pretendard)">안녕하세요 알리자 입니다.</span>
-        </div>
-      </div>
-      </div><!-- /texttype col -->
-
-      <div>
-      <h3 class="az-styleguide__sub">컬러 가이드</h3>
-
-      <p class="az-colorstrip__label">BIZ · PRO 브랜드</p>
-      <div class="az-colorstrip">
-        <div class="az-tile" style="background:#593DC3"><span>메인(BIZ)<code>#593DC3</code></span></div>
-        <div class="az-tile" style="background:#BD9AF5"><span>서브(BIZ)<code>#BD9AF5</code></span></div>
-        <div class="az-tile" style="background:#9747FF"><span>강조(BIZ)<code>#9747FF</code></span></div>
-        <div class="az-tile" style="background:#2961DA"><span>메인(PRO)<code>#2961DA</code></span></div>
-      </div>
-      <p class="az-colorgroup__note">PRO 서브컬러·강조(오렌지)는 정확한 hex 확인 후 추가</p>
-
-      <p class="az-colorstrip__label">백그라운드</p>
-      <div class="az-colorstrip">
-        <div class="az-tile az-tile--line" style="background:#FFFFFF;color:#111"><span>백그라운드<code>#FFFFFF</code></span></div>
-        <div class="az-tile az-tile--line" style="background:#F7F7F7;color:#111"><span>대안<code>#F7F7F7</code></span></div>
-      </div>
-
-      <p class="az-colorstrip__label">상호작용 컬러</p>
-      <div class="az-colorstrip">
-        <div class="az-tile" style="background:#3CB812"><span>성공<code>#3CB812</code></span></div>
-        <div class="az-tile" style="background:#D41B1B"><span>에러<code>#D41B1B</code></span></div>
-        <div class="az-tile" style="background:#D4D4D4;color:#111"><span>취소<code>#D4D4D4</code></span></div>
-        <div class="az-tile" style="background:#000000"><span>삭제<code>#000000</code></span></div>
-      </div>
-      </div><!-- /color col -->
-      </div><!-- /.az-styleguide__grid -->
-    </div>
-  </section>
-
-  <!-- ============ BIZ / PRO (하나의 플로우그룹 — 두 섹션을 잇는 리본이 경계를 넘어 이어짐) ============ -->
-  <div class="az-flowgroup">
-    <div class="az-flowgroup__ribbon" aria-hidden="true"></div>
-
-  <!-- ============ BIZ ============ -->
-  <section class="az-flowsec">
-    <div class="az-flowsec__wash" aria-hidden="true"></div>
-    <div class="az-shell">
-      <div class="az-flowsec__head">
-        <span class="az-eyebrow az-eyebrow--biz"><span class="az-eyebrow__dot"></span>BIZ FLOW</span>
-        <h2 class="az-flowsec__title">둘러보고, 고르고,<br>예약하고, 구매까지.</h2>
-        <p class="az-flowsec__desc">고객은 토큰 잔액을 확인한 뒤 원하는 프로를 선택해 예약을 진행하고,
-          필요한 제품을 바로 구매합니다.</p>
-        <p class="az-caption az-caption--todo">［설계 의도 — 추후 작성］</p>
-        <div class="az-keyshots">
-          <div class="az-keyshot">
-            <div class="az-keyshot__thumb">
-              <img src="assets/img/hero/biz-pro-select.webp" alt="프로 선택 화면 — 샵 소속 디자이너 목록" loading="lazy">
-            </div>
-            <h4><span class="az-dot az-dot--biz" aria-hidden="true"></span>프로 선택</h4>
-            <p>원하는 디자이너를 고릅니다.</p>
-          </div>
-          <div class="az-keyshot">
-            <div class="az-keyshot__thumb">
-              <img src="assets/img/hero/biz-booking.webp" alt="예약 확정 화면 — 일정, 가격, 결제 금액 요약" loading="lazy">
-            </div>
-            <h4><span class="az-dot az-dot--biz" aria-hidden="true"></span>예약</h4>
-            <p>일정과 가격을 확인합니다.</p>
-          </div>
-          <div class="az-keyshot">
-            <div class="az-keyshot__thumb">
-              <img src="assets/img/hero/biz-purchase.webp" alt="상품 구매 화면 — 옵션 선택과 구매하기 버튼" loading="lazy">
-            </div>
-            <h4><span class="az-dot az-dot--biz" aria-hidden="true"></span>상품 구매</h4>
-            <p>필요한 제품을 구매합니다.</p>
-          </div>
-        </div>
-      </div>
-      <figure class="az-flowsec__main">
-        <div class="az-shot az-shot--main">
-          <img src="assets/img/hero/biz-home.webp" alt="고객 홈 화면 — 알리자 토큰 잔액과 ALLIZA MALL 배너" loading="lazy">
-        </div>
-        <figcaption>메인</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ PRO ============ -->
-  <section class="az-flowsec az-flowsec--pro">
-    <div class="az-flowsec__wash" aria-hidden="true"></div>
-    <div class="az-shell">
-      <div class="az-flowsec__head">
-        <span class="az-eyebrow az-eyebrow--pro"><span class="az-eyebrow__dot"></span>PRO FLOW</span>
-        <h2 class="az-flowsec__title">로그인하고, 추천하고,<br>포인트 기준까지 직접 설정.</h2>
-        <p class="az-flowsec__desc">샵을 운영하는 프로는 블루 톤으로 역할이 구분되고, 고객에게 제품을
-          추천하며 구매·추천 포인트 지급 기준을 매장에서 직접 관리합니다.</p>
-        <p class="az-caption az-caption--todo">［설계 의도 — 추후 작성］</p>
-        <div class="az-keyshots">
-          <div class="az-keyshot">
-            <div class="az-keyshot__thumb">
-              <img src="assets/img/hero/pro-login.webp" alt="프로 로그인 화면 — 블루 브랜드 스플래시" loading="lazy">
-            </div>
-            <h4><span class="az-dot az-dot--pro" aria-hidden="true"></span>로그인</h4>
-            <p>블루 톤 스플래시로 시작합니다.</p>
-          </div>
-          <div class="az-keyshot">
-            <div class="az-keyshot__thumb">
-              <img src="assets/img/hero/pro-recommend.webp" alt="제품 추천 화면 — 추천인 선택과 추천 메시지" loading="lazy">
-            </div>
-            <h4><span class="az-dot az-dot--pro" aria-hidden="true"></span>제품 추천</h4>
-            <p>추천 메시지를 전달합니다.</p>
-          </div>
-          <div class="az-keyshot">
-            <div class="az-keyshot__thumb">
-              <img src="assets/img/hero/pro-points.webp" alt="매장 포인트 관리 화면 — 구매·추천 포인트 지급 기준 설정" loading="lazy">
-            </div>
-            <h4><span class="az-dot az-dot--pro" aria-hidden="true"></span>매장 포인트 관리</h4>
-            <p>지급 기준을 직접 설정합니다.</p>
-          </div>
-        </div>
-      </div>
-      <figure class="az-flowsec__main">
-        <div class="az-shot az-shot--main">
-          <img src="assets/img/hero/pro-home.webp" alt="프로 홈 화면 — 블루 톤 ALLIZA MALL 배너와 BC정산 카드" loading="lazy">
-        </div>
-        <figcaption>메인</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  </div><!-- /.az-flowgroup -->
-
-  <!-- ============ STRUCTURE DIAGRAM ============ -->
-  <section class="az-stats">
-    <div class="az-shell">
-      <div class="az-stats__head az-col-main">
-        <span class="az-eyebrow az-eyebrow--accent"><span class="az-eyebrow__dot"></span>STRUCTURE</span>
-      </div>
-      <div class="az-stats__grid az-col-main">
-        <div class="az-stat">
-          <div class="az-stat__node az-stat__node--biz" aria-hidden="true"></div>
-          <div class="az-stat__num">02</div>
-          <div class="az-stat__label">ROLES<br><span>BIZ · PRO — 같은 레이아웃, 다른 역할 색</span></div>
-        </div>
-        <div class="az-stat">
-          <div class="az-stat__node" aria-hidden="true"></div>
-          <div class="az-stat__num">08</div>
-          <div class="az-stat__label">KEY SCREENS<br><span>두 역할의 핵심 플로우로 큐레이션</span></div>
-        </div>
-        <div class="az-stat">
-          <div class="az-stat__node az-stat__node--pro" aria-hidden="true"></div>
-          <div class="az-stat__num">44</div>
-          <div class="az-stat__label">CAPTURES<br><span>직접 캡처해 정리한 전체 화면 수</span></div>
+        <div class="az-keyshot">
+          <div class="az-keyshot__thumb"><img src="assets/img/biz/11-purchase.png" alt="상품 구매 화면 — 옵션 선택과 구매하기 버튼" loading="lazy"></div>
+          <h4><span class="az-dot az-dot--biz"></span>상품 구매</h4>
+          <p>필요한 제품을 구매합니다.</p>
         </div>
       </div>
     </div>
-  </section>
+    <figure class="az-flowsec__main">
+      <div class="az-shot az-shot--main"><img src="assets/img/biz/03-home.png" alt="고객 홈 화면 — 알리자 토큰 잔액과 ALLIZA MALL 배너" loading="lazy"></div>
+      <figcaption>메인</figcaption>
+    </figure>
+  </div>
+</section>
 
-  <!-- ============ AMBIENT FLOW ============ -->
-  <section class="az-flow" aria-hidden="true">
-    <div class="az-flow__row az-flow__row--a"></div>
-    <div class="az-flow__row az-flow__row--b"></div>
-  </section>
+<section class="az-flowsec az-flowsec--pro" id="pro">
+  <div class="az-shell az-flowsec__grid">
+    <div class="az-flowsec__head">
+      <span class="az-eyebrow az-eyebrow--pro"><span class="az-eyebrow__dot"></span>PRO FLOW</span>
+      <h2 class="az-flowsec__title">로그인하고, 추천하고,<br>포인트 기준까지 직접 설정.</h2>
+      <p class="az-flowsec__desc">샵을 운영하는 프로는 블루 톤으로 역할이 구분되고, 고객에게 제품을
+        추천하며 구매·추천 포인트 지급 기준을 매장에서 직접 관리합니다.</p>
+      <div class="az-keyshots">
+        <div class="az-keyshot">
+          <div class="az-keyshot__thumb"><img src="assets/img/pro/01-login.png" alt="프로 로그인 화면 — 블루 브랜드 스플래시" loading="lazy"></div>
+          <h4><span class="az-dot az-dot--pro"></span>로그인</h4>
+          <p>블루 톤 스플래시로 시작합니다.</p>
+        </div>
+        <div class="az-keyshot">
+          <div class="az-keyshot__thumb"><img src="assets/img/pro/07-service-recommend.png" alt="제품 추천 화면 — 추천인 선택과 추천 메시지" loading="lazy"></div>
+          <h4><span class="az-dot az-dot--pro"></span>제품 추천</h4>
+          <p>추천 메시지를 전달합니다.</p>
+        </div>
+        <div class="az-keyshot">
+          <div class="az-keyshot__thumb"><img src="assets/img/pro/14-mall-points.png" alt="매장 포인트 관리 화면 — 구매·추천 포인트 지급 기준 설정" loading="lazy"></div>
+          <h4><span class="az-dot az-dot--pro"></span>매장 포인트 관리</h4>
+          <p>지급 기준을 직접 설정합니다.</p>
+        </div>
+      </div>
+    </div>
+    <figure class="az-flowsec__main">
+      <div class="az-shot az-shot--main"><img src="assets/img/pro/02-home.png" alt="프로 홈 화면 — 블루 톤 ALLIZA MALL 배너와 매장 정산 카드" loading="lazy"></div>
+      <figcaption>메인</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="az-flow" aria-label="그 외 화면 흐름">
+  <div class="az-flow__row az-flow__row--a"></div>
+  <div class="az-flow__row az-flow__row--b"></div>
+</section>
 
 </main>
 
 <footer class="az-footer">
   <div class="az-shell">
-    <div class="az-footer__cta az-col-full">
-      <h2 class="az-footer__heading">다른 작업물도<br>궁금하다면.</h2>
-      <a href="/" class="az-footer__btn">← Portfolio로 돌아가기</a>
-    </div>
-  </div>
-  <div class="az-footer__wordmark" aria-hidden="true">ALLIZA</div>
-  <div class="az-shell">
-    <div class="az-footer__meta az-col-full">
-      <span>ALLIZA — 비공개 서비스 캡처 기반 케이스 스터디</span>
-    </div>
+    <h2 class="az-footer__heading">ALLIZA</h2>
+    <a href="/" class="az-footer__btn">← Portfolio로 돌아가기</a>
   </div>
 </footer>
 
-<script src="js/main.js?v=20261218c"></script>
+<script src="js/main.js?v=1"></script>
 </body>
 </html>
