@@ -1,5 +1,5 @@
 // 18차 전면 재작업: 본문에 쓰지 않은 나머지 화면들을
-// 두 줄로 나눠 반대 방향으로 흐르게 한다. 시퀀스를 그대로 한 번 더 이어붙여(A 4회, B 4회 — 한 세트가 화면보다 좁아 생기던 빈틈 방지)
+// 두 줄로 나눠 반대 방향으로 흐르게 한다. 시퀀스를 그대로 한 번 더 이어붙여(A 6회, B 6회 — 4K 화면에서도 빈틈이 없도록)
 // translateX(-50%) 루프가 이음매 없이 반복되게 함 — CSS는 style.css의 .az-flow 참고.
 (function () {
   const bizAmbient = [
@@ -18,7 +18,7 @@
   function buildTrack(paths) {
     const track = document.createElement("div");
     track.className = "az-flow__track";
-    [...paths, ...paths, ...paths, ...paths].forEach((src) => {
+    Array(6).fill(paths).flat().forEach((src) => {
       const img = document.createElement("img");
       img.src = src;
       img.alt = "";
