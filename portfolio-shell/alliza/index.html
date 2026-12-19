@@ -7,7 +7,7 @@
 <meta name="description" content="빅데이터·AI 기반 뷰티 CRM 플랫폼 ALLIZA 케이스 스터디. BIZ(고객)·PRO(샵 운영자) 두 역할의 핵심 플로우를 정리했습니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-jp.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261219f">
+<link rel="stylesheet" href="css/style.css?v=20261219g">
 </head>
 <body>
 
@@ -91,8 +91,10 @@
       </div>
       <p class="az-styleguide__desc az-col-main">실제 작업 당시 정리했던 타이포그래피·컬러 시스템입니다.</p>
 
-      <h3 class="az-styleguide__sub az-col-main">텍스트 가이드</h3>
-      <div class="az-type az-col-main">
+      <div class="az-styleguide__grid az-col-main">
+      <div>
+      <h3 class="az-styleguide__sub">텍스트 가이드</h3>
+      <div class="az-type">
         <div class="az-type__row az-type__row--head">
           <span>명칭</span><span>크기</span><span>행간</span><span>굵기</span><span>미리보기</span>
         </div>
@@ -129,11 +131,43 @@
           <span class="az-type__preview" style="font-size:13px;line-height:18px;font-weight:400;font-family:var(--font-pretendard)">안녕하세요 알리자 입니다.</span>
         </div>
       </div>
+      </div><!-- /texttype col -->
 
-      <h3 class="az-styleguide__sub az-col-main">컬러 가이드</h3>
-      <p class="az-caption az-caption--todo az-col-main">［BIZ·PRO 서브컬러/강조/배경/상호작용(성공·에러·취소·삭제) 정확한 hex 코드 확인 후 추가］</p>
+      <div>
+      <h3 class="az-styleguide__sub">컬러 가이드</h3>
+      <div class="az-colorguide">
+        <div class="az-colorgroup">
+          <h4>BIZ · 바이올렛</h4>
+          <div class="az-swatch"><span class="az-swatch__chip" style="background:#593DC3"></span>메인컬러 (violet/origin)<code>#593DC3</code></div>
+          <div class="az-swatch"><span class="az-swatch__chip" style="background:#BD9AF5"></span>서브컬러 (violet/40)<code>#BD9AF5</code></div>
+          <div class="az-swatch"><span class="az-swatch__chip" style="background:#9747FF"></span>강조<code>#9747FF</code></div>
+        </div>
+        <div class="az-colorgroup">
+          <h4>PRO · 블루</h4>
+          <div class="az-swatch"><span class="az-swatch__chip" style="background:#2961DA"></span>메인컬러<code>#2961DA</code></div>
+          <p class="az-colorgroup__note">서브컬러·강조(오렌지)는 정확한 hex 확인 후 추가</p>
+        </div>
+        <div class="az-colorgroup">
+          <h4>백그라운드</h4>
+          <div class="az-swatch"><span class="az-swatch__chip az-swatch__chip--line" style="background:#FFFFFF"></span>백그라운드<code>#FFFFFF</code></div>
+          <div class="az-swatch"><span class="az-swatch__chip az-swatch__chip--line" style="background:#F7F7F7"></span>대안<code>#F7F7F7</code></div>
+        </div>
+        <div class="az-colorgroup">
+          <h4>상호작용 컬러</h4>
+          <div class="az-swatch"><span class="az-swatch__chip" style="background:#3CB812"></span>성공<code>#3CB812</code></div>
+          <div class="az-swatch"><span class="az-swatch__chip" style="background:#D41B1B"></span>에러<code>#D41B1B</code></div>
+          <div class="az-swatch"><span class="az-swatch__chip" style="background:#D4D4D4"></span>취소<code>#D4D4D4</code></div>
+          <div class="az-swatch"><span class="az-swatch__chip" style="background:#000000"></span>삭제<code>#000000</code></div>
+        </div>
+      </div>
+      </div><!-- /color col -->
+      </div><!-- /.az-styleguide__grid -->
     </div>
   </section>
+
+  <!-- ============ BIZ / PRO (하나의 플로우그룹 — 두 섹션을 잇는 리본이 경계를 넘어 이어짐) ============ -->
+  <div class="az-flowgroup">
+    <div class="az-flowgroup__ribbon" aria-hidden="true"></div>
 
   <!-- ============ BIZ ============ -->
   <section class="az-flowsec">
@@ -233,105 +267,7 @@
     </div>
   </section>
 
-  <!-- ============ FEATURES ============ -->
-  <section class="az-features">
-    <div class="az-shell">
-      <div class="az-features__head az-col-main">
-        <span class="az-eyebrow az-eyebrow--accent"><span class="az-eyebrow__dot"></span>FEATURES</span>
-        <h2 class="az-features__title">하나의 플랫폼에 필요한<br>모든 기능을 담다</h2>
-      </div>
-
-      <div class="az-features__grid az-col-main">
-        <div class="az-feature">
-          <span class="az-feature__num">01</span>
-          <h3 class="az-feature__title">예약관리</h3>
-          <ul class="az-feature__list">
-            <li>담당 직원 고객 예약 관리</li>
-            <li>이벤트, 쿠폰, 포인트 연동</li>
-            <li>노쇼 고객 및 고객 관리 연동</li>
-          </ul>
-        </div>
-        <div class="az-feature">
-          <span class="az-feature__num">02</span>
-          <h3 class="az-feature__title">매출관리</h3>
-          <ul class="az-feature__list">
-            <li>직원별, 기간별, 고객별 매출 관리</li>
-            <li>매출 현황 분석 및 현황 관리</li>
-            <li>쿠폰 판매 관리</li>
-            <li>거래 명세서, 세금계산서 연동(쇼핑몰)</li>
-          </ul>
-        </div>
-        <div class="az-feature">
-          <span class="az-feature__num">03</span>
-          <h3 class="az-feature__title">직원관리</h3>
-          <ul class="az-feature__list">
-            <li>근무 일정, 휴가, 작업 이력 관리</li>
-            <li>직원 퇴사 시 기존 고객 관리 기능</li>
-            <li>인센티브 관리</li>
-          </ul>
-        </div>
-        <div class="az-feature">
-          <span class="az-feature__num">04</span>
-          <h3 class="az-feature__title">마케팅관리</h3>
-          <ul class="az-feature__list">
-            <li>고객 알림 발송</li>
-            <li>AI를 활용한 고객 맞춤 서비스</li>
-            <li>타임세일, 이벤트, 1:1 고객 관리 기능</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="az-features__grid az-features__grid--ai az-col-main">
-        <div class="az-feature az-feature--ai">
-          <span class="az-feature__badge">AI</span>
-          <span class="az-feature__num">05</span>
-          <h3 class="az-feature__title">인공지능(고객)</h3>
-          <ul class="az-feature__list">
-            <li>고객 분류 및 특성에 따른 제품 추천 서비스</li>
-            <li>서비스 사후 관리 알림 발송</li>
-            <li>미용 서비스 이용 주기 예측 서비스</li>
-            <li>인공지능 윤리 적용</li>
-          </ul>
-        </div>
-        <div class="az-feature az-feature--ai">
-          <span class="az-feature__badge">AI</span>
-          <span class="az-feature__num">06</span>
-          <h3 class="az-feature__title">인공지능(사업주,제조사)</h3>
-          <ul class="az-feature__list">
-            <li>고객/제품 매출 예측 서비스</li>
-            <li>판매 제품 선호도 분석 서비스</li>
-            <li>방문 고객 리뷰 분류 감성 분석 서비스</li>
-            <li>인공지능 윤리 적용</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="az-features__grid az-features__grid--half az-col-main">
-        <div class="az-feature">
-          <span class="az-feature__num">07</span>
-          <h3 class="az-feature__title">예약 상품 관리</h3>
-          <ul class="az-feature__list">
-            <li>카테고리 및 상품 옵션 관리</li>
-            <li>직원 연동으로 직원별 상품 관리 기능</li>
-            <li>예약 상품 템플릿 제공</li>
-            <li>타 서비스 이용 시 상품 이관 대행 서비스</li>
-            <li>포인트 관리</li>
-          </ul>
-        </div>
-        <div class="az-feature">
-          <span class="az-feature__num">08</span>
-          <h3 class="az-feature__title">쇼핑몰 관리</h3>
-          <ul class="az-feature__list">
-            <li>알리자에서 운영하는 직원 전용 쇼핑몰 제공</li>
-            <li>매장에서 직접 운영 가능한 샵몰 기능 제공</li>
-            <li>제품 추천 기능</li>
-            <li>주문, 배송, 취소, 반품 기능</li>
-            <li>포인트 관리</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div><!-- /.az-flowgroup -->
 
   <!-- ============ STRUCTURE DIAGRAM ============ -->
   <section class="az-stats">
