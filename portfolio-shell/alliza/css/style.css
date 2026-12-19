@@ -47,9 +47,9 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
   background:linear-gradient(105deg,var(--purple) 30%,var(--blue) 85%)}
 .az-hero__inner{position:relative;height:calc(var(--u)*58 + 60px)}
 .az-hero__wave{position:absolute;left:0;bottom:-1px;width:100%;height:calc(var(--u)*18);fill:var(--bg)}
-.az-hero__halo{position:absolute;right:calc(var(--gutter) + var(--u)*1);top:calc(var(--u)*6);
-  width:calc(var(--u)*44);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12);
-  box-shadow:0 0 0 calc(var(--u)*5) rgba(255,255,255,.06)}
+.az-hero__halo{position:absolute;right:calc(var(--gutter) + var(--u)*4);top:calc(var(--u)*9);
+  width:calc(var(--u)*38);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12);
+  box-shadow:0 0 0 calc(var(--u)*4) rgba(255,255,255,.06)}
 .az-hero__text{position:absolute;left:var(--gutter);top:calc(var(--u)*27);
   width:calc(var(--u)*36);transform:translateY(-50%)}
 .az-hero__tools{display:flex;gap:10px;margin:0 0 20px;padding:0;list-style:none}
@@ -224,7 +224,7 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
   .az-hero__wave{height:200px}
   .az-hero__text{position:relative;left:auto;top:auto;width:auto;max-width:560px;transform:none}
   .az-hero__phones{position:relative;right:auto;top:auto;width:min(100%,520px);margin:36px auto 0}
-  .az-hero__halo{right:auto;left:50%;top:auto;bottom:120px;width:min(84%,440px);transform:translateX(-50%)}
+  .az-hero__halo{right:auto;left:50%;top:auto;bottom:140px;width:min(74%,390px);transform:translateX(-50%)}
   .az-over__top,.az-book,.az-sys__role{grid-template-columns:1fr}
   .az-loop__steps{grid-template-columns:1fr 1fr}
   .az-step h3::after{display:none}
