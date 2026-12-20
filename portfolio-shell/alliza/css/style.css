@@ -112,7 +112,7 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-step h3{display:flex;align-items:center;gap:8px;margin-bottom:16px}
 .az-step h3::after{content:"";flex:1;height:2px;background:#C3CADA;margin-right:-20px}
 .az-step:last-child h3::after{margin-right:0}
-.az-step h3 span,.az-book__screens h3 span,.az-dash__list>li>span,.az-dash__screen i{
+.az-step h3 span,.az-book__screens h3 span,.az-dash__list>li>span{
   display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;
   font:700 13px/1 var(--font-wanted-sans)}
 .az-step h3 span{background:var(--ink);color:#fff}
@@ -164,7 +164,6 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-dash{display:grid;grid-template-columns:minmax(0,330px) minmax(0,600px);justify-content:center;
   gap:clamp(48px,8vw,120px);align-items:center}
 .az-dash__screen img{border:6px solid #fff;border-radius:30px}
-.az-dash__screen i{position:absolute;left:-34px;transform:translateY(-50%);background:#fff;color:var(--blue);font-style:normal}
 .az-dash__list{display:grid;gap:24px;margin-top:28px !important;padding-top:24px !important;border-top:1px solid rgba(255,255,255,.4)}
 .az-dash__list>li{display:flex;gap:12px}
 .az-dash__list>li>span{margin-top:2px;background:#fff;color:var(--blue)}
@@ -216,7 +215,7 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 @media (min-width:3800px) and (min-height:1700px){ body{zoom:1.5} }
 @media (max-width:1180px){ .az-meta{display:grid;grid-template-columns:repeat(2,1fr);row-gap:24px} }
 @media (max-width:1100px){
-  .az-dash{padding-left:calc(var(--gutter) + 32px)}
+
   .az-rec__stage{grid-template-columns:minmax(0,290px) 32px minmax(0,290px);justify-content:center}
   .az-rec__note{order:2;margin-top:0;text-align:center !important}
   .az-rec__arrow{align-self:center;margin-top:0}
@@ -238,8 +237,8 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
   .az-step h3::after{display:none}
   .az-loop__back{height:auto;margin:20px 0 0;border:0;padding:0;justify-content:start}
   .az-loop__back::before{display:none}
-  .az-dash{grid-template-columns:minmax(0,1fr);padding-left:var(--gutter)}
-  .az-dash__screen{width:min(300px,100% - 68px);justify-self:center}
+  .az-dash{grid-template-columns:minmax(0,1fr)}
+  .az-dash__screen{width:min(300px,100%);justify-self:center}
   .az-dash__text{order:-1}
 }
 @media (max-width:640px){
