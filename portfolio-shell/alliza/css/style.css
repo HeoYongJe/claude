@@ -51,9 +51,9 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
   box-shadow:0 0 0 calc(var(--u)*4) rgba(255,255,255,.06)}
 .az-hero__text{position:absolute;left:var(--gutter);top:calc(var(--u)*27);
   width:calc(var(--u)*36);transform:translateY(-50%)}
-.az-hero__tools{display:flex;gap:10px;margin:0 0 20px;padding:0;list-style:none}
-.az-hero__tools li{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.55);
-  border-radius:10px;color:#fff;font-family:var(--font-wanted-sans);font-size:18px;font-weight:700}
+.az-hero__tools{display:flex;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.az-hero__tools li{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.3);
+  border-radius:8px;color:rgba(255,255,255,.8);font-family:var(--font-wanted-sans);font-size:13px;font-weight:400}
 .az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;
   font-size:clamp(32px,calc(var(--u)*3.4),54px);letter-spacing:-.02em;line-height:1.22;margin:0 0 18px;color:#fff}
 .az-hero__title em{font-style:normal}
