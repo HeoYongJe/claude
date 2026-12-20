@@ -103,10 +103,8 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(40px,5vw,72px)}
 .az-card{padding:32px;border:1px solid var(--line);border-radius:20px}
 .az-card h3{display:flex;align-items:center;gap:10px}
-.az-card__icon{flex:none;width:24px;height:24px}
-.az-card__icon--pro{color:var(--blue)}
-.az-card__icon--biz{color:var(--purple)}
-.az-card p{margin-top:8px;font-size:16px;line-height:1.7;color:var(--muted)}
+.az-card__icon{flex:none;width:24px;height:24px;color:var(--muted)}
+.az-card p{margin-top:8px;padding-left:34px;font-size:16px;line-height:1.7;color:var(--muted)}
 
 /* 02 service flow */
 .az-loop{background:#ECEFF6}
@@ -234,6 +232,7 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
   .az-hero__halo{right:auto;left:50%;top:auto;bottom:140px;width:min(74%,390px);transform:translateX(-50%)}
   .az-over__top,.az-book,.az-sys__role{grid-template-columns:minmax(0,1fr)}
   .az-over__top{gap:16px}
+  .az-cards{grid-template-columns:1fr;gap:16px}
   .az-over__top .az-label{padding-top:0}
   .az-loop__steps{grid-template-columns:1fr 1fr;row-gap:36px}
   .az-step h3::after{display:none}
