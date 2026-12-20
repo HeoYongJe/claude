@@ -46,11 +46,11 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
   background:linear-gradient(105deg,var(--purple) 30%,var(--blue) 85%)}
 .az-hero__inner{position:relative;height:calc(var(--u)*58 + 60px)}
 .az-hero__wave{position:absolute;left:0;bottom:-1px;width:100%;height:calc(var(--u)*18);fill:var(--bg)}
-.az-hero__halo{position:absolute;right:calc(var(--gutter) + var(--u)*4);top:calc(var(--u)*9);
-  width:calc(var(--u)*38);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12);
+.az-hero__halo{position:absolute;right:calc(var(--gutter) + var(--u)*4);top:calc(var(--u)*11.5);
+  width:calc(var(--u)*35);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12);
   box-shadow:0 0 0 calc(var(--u)*4) rgba(255,255,255,.06)}
-.az-hero__text{position:absolute;left:var(--gutter);top:calc(var(--u)*27);
-  width:calc(var(--u)*36);transform:translateY(-50%)}
+.az-hero__text{position:absolute;left:var(--gutter);top:calc(var(--u)*29);
+  width:calc(var(--u)*33);transform:translateY(-50%)}
 .az-hero__tools{display:flex;gap:6px;margin:32px 0 0;padding:0;list-style:none}
 .az-hero__tools li{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.3);
   border-radius:8px;color:rgba(255,255,255,.8);font-family:var(--font-wanted-sans);font-size:13px;font-weight:400}
@@ -59,6 +59,7 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-hero__title em{font-style:normal}
 .az-hero__desc{font-size:clamp(16px,calc(var(--u)*1.2),17px);line-height:1.8;color:rgba(255,255,255,.9);
   word-break:keep-all;margin:0 0 24px}
+.az-hero__desc span{display:inline-block}
 .az-hero__links{display:flex;gap:8px}
 .az-hero__btn{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:8px;
   background:#fff;font-family:var(--font-wanted-sans);font-size:14px;font-weight:700;text-decoration:none;
@@ -66,8 +67,8 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-hero__btn:hover{transform:translateY(-2px)}
 .az-hero__btn--biz{color:var(--purple)}
 .az-hero__btn--pro{color:var(--blue)}
-.az-hero__phones{position:absolute;right:var(--gutter);top:calc(var(--u)*5);
-  width:calc(var(--u)*47);height:auto;filter:drop-shadow(8px 20px 24px rgba(15,16,60,.35))}
+.az-hero__phones{position:absolute;right:var(--gutter);top:calc(var(--u)*8);
+  width:calc(var(--u)*43);height:auto;filter:drop-shadow(8px 20px 24px rgba(15,16,60,.35))}
 .az-caption{margin-top:12px;font-size:13px;color:rgba(255,255,255,.85);word-break:keep-all}
 
 /* ---- project meta bar ---- */
@@ -260,3 +261,4 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
   .az-flow__track img{width:76px}
 }
 @media (max-width:480px){ .az-h2{font-size:24px} }
+@media (max-width:360px){ .az-hero__desc span{display:inline} }
