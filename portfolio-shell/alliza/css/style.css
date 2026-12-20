@@ -130,7 +130,7 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 /* 03·05 컬러 밴드 — Blossomz: 단색 배경 + 텍스트 옆으로 화면을 나란히 */
 .az-band{color:#fff}
 .az-band--biz{background:var(--purple)}
-.az-band--pro{background:var(--blue)}
+.az-band--pro{background:#1C459F} /* 화면 안 PRO Main과 같은 색이면 폰이 뚫려 보여 한 톤 진하게 */
 .az-band .az-label{color:rgba(255,255,255,.85)}
 .az-book{display:grid;grid-template-columns:minmax(260px,1fr) 2.3fr;gap:clamp(32px,5vw,72px);align-items:center}
 .az-ba{margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.4);font-size:16px;line-height:1.7}
