@@ -51,7 +51,7 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
   box-shadow:0 0 0 calc(var(--u)*4) rgba(255,255,255,.06)}
 .az-hero__text{position:absolute;left:var(--gutter);top:calc(var(--u)*27);
   width:calc(var(--u)*36);transform:translateY(-50%)}
-.az-hero__tools{display:flex;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.az-hero__tools{display:flex;gap:6px;margin:32px 0 0;padding:0;list-style:none}
 .az-hero__tools li{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.3);
   border-radius:8px;color:rgba(255,255,255,.8);font-family:var(--font-wanted-sans);font-size:13px;font-weight:400}
 .az-hero__title{font-family:var(--font-wanted-sans);font-weight:800;
@@ -59,16 +59,16 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-hero__title em{font-style:normal}
 .az-hero__desc{font-size:clamp(16px,calc(var(--u)*1.2),17px);line-height:1.8;color:rgba(255,255,255,.9);
   word-break:keep-all;margin:0 0 24px}
-.az-hero__links{display:flex;gap:10px}
-.az-hero__btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:8px;
-  background:#fff;font-family:var(--font-wanted-sans);font-size:15px;font-weight:700;text-decoration:none;
+.az-hero__links{display:flex;gap:8px}
+.az-hero__btn{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:8px;
+  background:#fff;font-family:var(--font-wanted-sans);font-size:14px;font-weight:700;text-decoration:none;
   transition:transform .2s ease}
 .az-hero__btn:hover{transform:translateY(-2px)}
 .az-hero__btn--biz{color:var(--purple)}
 .az-hero__btn--pro{color:var(--blue)}
 .az-hero__phones{position:absolute;right:var(--gutter);top:calc(var(--u)*5);
   width:calc(var(--u)*47);height:auto;filter:drop-shadow(8px 20px 24px rgba(15,16,60,.35))}
-.az-caption{margin-top:18px;font-size:13px;color:rgba(255,255,255,.85);word-break:keep-all}
+.az-caption{margin-top:12px;font-size:13px;color:rgba(255,255,255,.85);word-break:keep-all}
 
 /* ---- project meta bar ---- */
 .az-metabar{padding:clamp(28px,4vw,40px) 0;border-bottom:1px solid var(--line)}
