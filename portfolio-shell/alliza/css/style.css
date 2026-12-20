@@ -144,6 +144,7 @@ h1,h2,h3,h4,p,dl,dt,dd{margin:0}
 .az-rec{background:#fff}
 .az-rec__head{text-align:center}
 .az-rec__head .az-lead{margin-inline:auto;text-wrap:balance}
+.az-rec__head .az-lead span{display:inline-block}
 .az-rec__stage{display:grid;grid-template-columns:1fr minmax(0,290px) 32px minmax(0,290px) 1fr;
   gap:clamp(16px,2.4vw,36px);align-items:center;margin-top:clamp(40px,5vw,72px)}
 /* 양쪽 제목 윗선과 화살표를 같은 높이에 맞춘다 */
