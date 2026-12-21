@@ -80,3 +80,6 @@ Design Principles의 세로 라인 + 각 섹션 상단 가로 라인이 합쳐�
 - **작업물**: LawPilot / 그리다랩 / CoreSoft 링크가 전부 `#works`. 실제 프로젝트
   (`/travel/` 등)로 연결 예정
 - **이름**: "YUJIN"
+
+## 작업물 교체 (2026-12-21)
+- Selected Work 02번: NIKE 리뉴얼(/nike/) → KCCE 리뉴얼(/kcce/), 태그 Web Design. 서버의 /nike/ 폴더는 지우지 않고 그대로 둠(링크만 뺌).
