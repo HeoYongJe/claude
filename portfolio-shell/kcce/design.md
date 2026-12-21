@@ -25,3 +25,5 @@
 ## 파일
 - 원본 캡처: 대화 첨부 이미지 18~21.webp → assets/img로 잘라 저장(pc-main-top/full/grid, pc-sub-top, m-main-full, m-sub-top).
 - 배포: `node deploy-tools/deploy-kcce.js` → 닷홈 /kcce/
+- 작업기간(사용자 일정표 기준): 국문·영문 디자인 시안 2025-01-02 ~ 2025-01-20, 표기는 "약 3주"(달력 19일, 평일 13일). HTML/CSS 기간은 모름 → 넣지 않음.
+  정보 바의 "프로젝트" 칸은 작업기간으로 바꾸고, "기존 사이트 리뉴얼"은 작업분야 보조 줄로 옮김.
