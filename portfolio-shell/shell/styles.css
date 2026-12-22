@@ -308,6 +308,9 @@ p{margin:0}
 .yj-thumb::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(180deg,rgba(7,10,17,.05) 0%,rgba(7,10,17,.42) 100%),
             linear-gradient(120deg,rgba(51,102,255,.18),rgba(51,102,255,0) 60%)}
+/* 작업물 썸네일은 이미지 자체가 어두운 바탕이라 필터·스크림을 약하게만 건다 */
+.yj-work__thumb img{filter:saturate(.95) brightness(.95)}
+.yj-work__thumb::after{background:linear-gradient(180deg,rgba(7,10,17,0) 55%,rgba(7,10,17,.28) 100%)}
 .yj-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   color:rgba(255,255,255,.28);font-size:13px;font-weight:600;text-align:center;padding:12px}
 /* 2026-11-12: 키캡 3D 장면은 사진이 아니라 "위쪽에 은은한 푸른 배경 처리가 거슬린다"는 피드백 —

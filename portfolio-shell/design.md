@@ -73,7 +73,7 @@ Design Principles의 세로 라인 + 각 섹션 상단 가로 라인이 합쳐�
   (기존 `nike/`·`travel/`·`alliza/`는 건드리지 않음, 원격 삭제 API 사용 금지)
 
 ## 9. 교체 대상 (플레이스홀더)
-- **이미지**: 작업물 3개·작업 공간 사진이 `.yj-ph` 자리표시자 상태.
+- **이미지**: 작업 공간 사진이 `.yj-ph` 자리표시자 상태.
   `<div class="yj-ph">…</div>`를 `<img src="assets/…" alt="…">`로 교체하면
   `.yj-thumb img`의 톤 필터·스크림이 자동 적용된다.
 - **연락처**: `yujin.dev@gmail.com`, `github.com/yujin-dev`, Resume PDF 링크 — 실제 값으로
@@ -83,3 +83,7 @@ Design Principles의 세로 라인 + 각 섹션 상단 가로 라인이 합쳐�
 
 ## 작업물 교체 (2026-12-21)
 - Selected Work 02번: NIKE 리뉴얼(/nike/) → KCCE 리뉴얼(/kcce/), 태그 Web Design. 서버의 /nike/ 폴더는 지우지 않고 그대로 둠(링크만 뺌).
+
+## 작업물 썸네일 (2026-12-23)
+- 세 카드의 자리표시자를 실제 화면 썸네일로 교체: `shell/assets/works/{travel,kcce,alliza}.webp` (1200×750).
+- 공통 구도: `--bg-thumb` 바탕 + 오른쪽 아래 primary blue 빛 + 아래에서 올라오는 어두운 틀의 기기. 화면은 기울이지 않음. 왼쪽 위는 번호 자리로 비움.
