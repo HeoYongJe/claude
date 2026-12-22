@@ -7,7 +7,7 @@
 <meta name="description" content="한국전문대학교육협의회(KCCE) 웹사이트 리뉴얼 케이스 스터디. 섞여 있던 정보를 성격별로 나누고 심플하고 직관적인 구조로 다시 디자인했습니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-jp.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 <script>
 /* 모션을 쓸 때만 클래스를 붙인다. 스크립트가 실패하면 3초 뒤 떼어 내용이 그대로 보이게 한다 */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
@@ -37,8 +37,8 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
       <p class="kc-caption">디자인 시안과 실제 사이트 캡처로 구성했습니다.</p>
     </div>
     <div class="kc-hero__visual" aria-hidden="true">
-      <div class="kc-browser kc-hero__pc"><i></i><img src="assets/img/pc-main-top.webp" width="1896" height="1009" alt="" fetchpriority="high"></div>
-      <div class="kc-phone kc-hero__m"><img src="assets/img/m-main-full.webp" width="508" height="2000" alt=""></div>
+      <div class="kc-browser kc-hero__pc"><i></i><img src="assets/img/pc-main-top.webp?v=2" width="1896" height="1009" alt="" fetchpriority="high"></div>
+      <div class="kc-phone kc-hero__m"><img src="assets/img/m-main-full.webp?v=2" width="508" height="2000" alt=""></div>
     </div>
   </div>
 </header>
@@ -78,7 +78,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     <h2 class="kc-h2">성격별로 나눈 네 개의 구역</h2>
     <p class="kc-lead">메인은 두 칸씩 두 줄로 나눴습니다. 구역마다 제목, 탭, 더보기 버튼을 같은 자리에 두어 어느 구역에서든 같은 방식으로 읽힙니다.</p>
     <figure class="kc-frame kc-main__shot">
-      <img src="assets/img/pc-main-grid.webp" width="1240" height="1125" loading="lazy"
+      <img src="assets/img/pc-main-grid.webp?v=2" width="1240" height="1125" loading="lazy"
         alt="메인 화면 본문 — KCCE 소식, POPUP ZONE, 채용정보, 전문대학 소식 네 구역과 하단 관련 기관 바로가기">
     </figure>
     <ol class="kc-points kc-points--4">
@@ -97,9 +97,9 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     <p class="kc-lead">하위 페이지는 상단 비주얼, 경로 내비게이션, 페이지 제목, 탭 순서를 공통으로 씁니다. 처음 들어간 페이지에서도 위치와 이동 방법을 바로 알 수 있습니다.</p>
     <div class="kc-sub__stage">
       <figure class="kc-browser kc-sub__pc"><i></i>
-        <img src="assets/img/pc-sub-top.webp" width="1876" height="599" loading="lazy" alt="하위 페이지 상단 — 조직도 및 인사말 비주얼, 경로 드롭다운, 회장 인사말 제목과 탭"></figure>
-      <figure class="kc-frame kc-sub__m">
-        <img src="assets/img/m-sub-top.webp" width="667" height="470" loading="lazy" alt="같은 하위 페이지의 모바일 상단"></figure>
+        <img src="assets/img/pc-sub-top.webp?v=2" width="1876" height="599" loading="lazy" alt="하위 페이지 상단 — 조직도 및 인사말 비주얼, 경로 드롭다운, 회장 인사말 제목과 탭"></figure>
+      <figure class="kc-phone kc-sub__m">
+        <img src="assets/img/m-sub-full.webp?v=2" width="667" height="2000" loading="lazy" alt="같은 하위 페이지의 모바일 화면"></figure>
     </div>
     <ol class="kc-points kc-points--3">
       <li><span>1</span><div><h3>상단 비주얼과 제목</h3><p>메뉴 대분류 이름을 가운데에 크게 두어, 지금 어느 영역에 있는지 바로 보입니다.</p></div></li>
@@ -107,7 +107,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
       <li><span>3</span><div><h3>탭과 리본</h3><p>한 페이지 안의 하위 내용은 탭으로 나누고, '전문대학 소개' 리본은 모든 페이지에서 같은 자리에 둡니다.</p></div></li>
     </ol>
     <div class="kc-board">
-      <figure class="kc-frame"><img src="assets/img/pc-board.webp" width="960" height="632" loading="lazy" alt="공지사항 게시판 목록 — 총 건수, 검색, 번호·제목·파일·등록일·조회수 표"></figure>
+      <figure class="kc-frame"><img src="assets/img/pc-board.webp?v=2" width="1221" height="804" loading="lazy" alt="공지사항 게시판 목록 — 총 건수, 검색, 번호·제목·파일·등록일·조회수 표"></figure>
       <div>
         <h3>게시판</h3>
         <p>목록 왼쪽에는 전체 건수와 보기 개수를, 오른쪽에는 검색을 모았습니다. 새 글은 N 배지로, 첨부파일은 아이콘으로 표시해 제목을 읽는 흐름을 끊지 않습니다.</p>
@@ -128,13 +128,13 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
           <li><h3>블루와 레드</h3><p>로고에서 따온 두 색으로 핵심을 짚고, 옅은 블루와 옅은 레드로 보조 항목을 받칩니다.</p></li>
           <li><h3>같은 읽기 순서</h3><p>작은 레드 제목과 큰 문장을 짝지어 두고, 화살표와 세로선으로 다음 단계를 연결합니다.</p></li>
         </ul>
-        <figure class="kc-info__fig"><img src="assets/img/info-org.webp" width="810" height="685" loading="lazy" alt="조직도 인포그래픽 — 회장을 중심으로 이사회, 위원회, 사무총장과 네 개 부서가 선으로 이어진 구조"><figcaption>조직도</figcaption></figure>
-        <figure class="kc-info__fig"><img src="assets/img/info-research.webp" width="880" height="787" loading="lazy" alt="고등직업교육 연구 인포그래픽 — 레드 원 세 개와 블루 원 주요기능, 세 갈래 항목"><figcaption>고등직업교육 연구</figcaption></figure>
-        <figure class="kc-info__fig"><img src="assets/img/info-cert.webp" width="941" height="368" loading="lazy" alt="기관평가인증 유효기간 표 — 인증 유형별 기간을 블루와 레드 막대로 표시"><figcaption>기관평가인증 유효기간</figcaption></figure>
+        <figure class="kc-info__fig"><img src="assets/img/info-org.webp?v=2" width="1029" height="870" loading="lazy" alt="조직도 인포그래픽 — 회장을 중심으로 이사회, 위원회, 사무총장과 네 개 부서가 선으로 이어진 구조"><figcaption>조직도</figcaption></figure>
+        <figure class="kc-info__fig"><img src="assets/img/info-research.webp?v=2" width="1114" height="996" loading="lazy" alt="고등직업교육 연구 인포그래픽 — 레드 원 세 개와 블루 원 주요기능, 세 갈래 항목"><figcaption>고등직업교육 연구</figcaption></figure>
+        <figure class="kc-info__fig"><img src="assets/img/info-cert.webp?v=2" width="1191" height="467" loading="lazy" alt="기관평가인증 유효기간 표 — 인증 유형별 기간을 블루와 레드 막대로 표시"><figcaption>기관평가인증 유효기간</figcaption></figure>
       </div>
       <div class="kc-info__col">
-        <figure class="kc-info__fig"><img src="assets/img/info-training.webp" width="700" height="1285" loading="lazy" alt="교직원 연수 인포그래픽 — 추진방향, 연수분야, 연수방식을 원과 선으로 연결"><figcaption>전문대학 교직원 연수</figcaption></figure>
-        <figure class="kc-info__fig"><img src="assets/img/info-vision.webp" width="940" height="871" loading="lazy" alt="비전 인포그래픽 — VISION 원에서 목표, 다섯 가지 추진과제로 이어지는 구조"><figcaption>비전</figcaption></figure>
+        <figure class="kc-info__fig"><img src="assets/img/info-training.webp?v=2" width="1047" height="1922" loading="lazy" alt="교직원 연수 인포그래픽 — 추진방향, 연수분야, 연수방식을 원과 선으로 연결"><figcaption>전문대학 교직원 연수</figcaption></figure>
+        <figure class="kc-info__fig"><img src="assets/img/info-vision.webp?v=2" width="1196" height="1108" loading="lazy" alt="비전 인포그래픽 — VISION 원에서 목표, 다섯 가지 추진과제로 이어지는 구조"><figcaption>비전</figcaption></figure>
       </div>
     </div>
   </div>
@@ -154,10 +154,16 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     </div>
     <div class="kc-resp__stage">
       <figure class="kc-browser kc-resp__pc"><i></i>
-        <img src="assets/img/pc-main-full.webp" width="1898" height="2000" loading="lazy" alt="PC 메인 전체 화면"></figure>
+        <img src="assets/img/pc-main-full.webp?v=2" width="1898" height="2000" loading="lazy" alt="PC 메인 전체 화면"></figure>
       <div class="kc-phone kc-resp__m" tabindex="0" aria-label="모바일 메인 전체 화면, 스크롤 가능">
-        <img src="assets/img/m-main-full.webp" width="508" height="2000" loading="lazy" alt="모바일 메인 전체 화면"></div>
+        <img src="assets/img/m-main-full.webp?v=2" width="508" height="2000" loading="lazy" alt="모바일 메인 전체 화면"></div>
     </div>
+  </div>
+  <div class="kc-shell kc-tabs-row">
+    <figure><div class="kc-tablet"><img src="assets/img/tab-land.webp?v=2" width="1376" height="890" loading="lazy" alt="태블릿 가로 메인 화면 — 상단 메뉴가 그대로 보이는 두 칸 구성"></div>
+      <figcaption><b>태블릿 가로</b>상단 메뉴를 PC와 같이 펼쳐 둡니다.</figcaption></figure>
+    <figure><div class="kc-tablet"><img src="assets/img/tab-port.webp?v=2" width="857" height="978" loading="lazy" alt="태블릿 세로 메인 화면 — 전체 메뉴 버튼으로 줄어든 두 칸 구성"></div>
+      <figcaption><b>태블릿 세로</b>메뉴는 버튼으로 줄이고, 두 칸 구성은 유지합니다.</figcaption></figure>
   </div>
 </section>
 
@@ -168,7 +174,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     <p class="kc-lead">협의회 로고의 블루와 레드를 포인트 컬러로 잡았습니다. 레드는 넓은 면에 써도 튀지 않게 한 톤 낮추고, 각각 옅은 블루와 옅은 레드를 서브 컬러로 두었습니다.</p>
     <div class="kc-sys__grid">
       <div class="kc-colors">
-        <p class="kc-colors__logo"><img src="assets/img/logo.webp" width="226" height="40" loading="lazy" alt="한국전문대학교육협의회 로고"></p>
+        <p class="kc-colors__logo"><img src="assets/img/logo.webp?v=2" width="288" height="51" loading="lazy" alt="한국전문대학교육협의회 로고"></p>
         <ul class="kc-swatches">
           <li><i class="kc-sw--blue"></i><b>Blue</b><span>#005A91 · 포인트</span></li>
           <li><i class="kc-sw--red"></i><b>Red</b><span>#B23F56 · 포인트</span></li>
@@ -204,6 +210,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
   </div>
 </footer>
 
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
