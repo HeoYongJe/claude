@@ -7,7 +7,7 @@
 <meta name="description" content="한국전문대학교육협의회(KCCE) 웹사이트 리뉴얼 케이스 스터디. 섞여 있던 정보를 성격별로 나누고 심플하고 직관적인 구조로 다시 디자인했습니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-jp.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 <script>
 /* 모션을 쓸 때만 클래스를 붙인다. 스크립트가 실패하면 3초 뒤 떼어 내용이 그대로 보이게 한다 */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
@@ -159,11 +159,45 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
         <img src="assets/img/m-main-full.webp?v=2" width="508" height="2000" loading="lazy" alt="모바일 메인 전체 화면"></div>
     </div>
   </div>
-  <div class="kc-shell kc-tabs-row">
-    <figure><div class="kc-tablet"><img src="assets/img/tab-land.webp?v=2" width="1376" height="890" loading="lazy" alt="태블릿 가로 메인 화면 — 상단 메뉴가 그대로 보이는 두 칸 구성"></div>
-      <figcaption><b>태블릿 가로</b>네 개의 상단 메뉴를 PC처럼 펼쳐 둡니다.</figcaption></figure>
-    <figure><div class="kc-tablet"><img src="assets/img/tab-port.webp?v=3" width="857" height="1057" loading="lazy" alt="태블릿 세로 메인 화면 — 전체 메뉴 버튼으로 줄어든 두 칸 구성"></div>
-      <figcaption><b>태블릿 세로</b>상단 메뉴를 버튼 하나로 줄이고, 아래 구역까지 한 화면에 보입니다.</figcaption></figure>
+  <div class="kc-shell">
+    <div class="kc-wires">
+      <h3>화면 폭에 따라 바뀌는 구조</h3>
+      <ul class="kc-wires__key"><li><b>1</b>KCCE 소식</li><li><b>2</b>팝업존</li><li><b>3</b>채용정보</li><li><b>4</b>전문대학 소식</li></ul>
+      <div class="kc-wires__row">
+        <figure class="kc-wire kc-wire--pc">
+          <div class="kc-wire__screen" role="img" aria-label="PC 구조 — 메뉴 펼침, 구역 두 칸 배치">
+            <div class="kc-wire__head"><span class="kc-wire__logo"></span><span class="kc-wire__nav"><i></i><i></i><i></i><i></i></span><span class="kc-wire__btn"></span></div>
+            <div class="kc-wire__hero"></div>
+            <div class="kc-wire__zones"><b>1</b><b>2</b><b>3</b><b>4</b></div>
+          </div>
+          <figcaption><b>PC</b>메뉴 펼침<br>두 칸 배치</figcaption>
+        </figure>
+        <figure class="kc-wire kc-wire--land">
+          <div class="kc-wire__screen" role="img" aria-label="태블릿 가로 구조 — 메뉴 펼침, 구역 두 칸 배치">
+            <div class="kc-wire__head"><span class="kc-wire__logo"></span><span class="kc-wire__nav"><i></i><i></i><i></i><i></i></span><span class="kc-wire__btn"></span></div>
+            <div class="kc-wire__hero"></div>
+            <div class="kc-wire__zones"><b>1</b><b>2</b><b>3</b><b>4</b></div>
+          </div>
+          <figcaption><b>태블릿 가로</b>메뉴 펼침<br>두 칸 배치</figcaption>
+        </figure>
+        <figure class="kc-wire kc-wire--port">
+          <div class="kc-wire__screen" role="img" aria-label="태블릿 세로 구조 — 메뉴 버튼, 구역 두 칸 배치">
+            <div class="kc-wire__head"><span class="kc-wire__logo"></span><span class="kc-wire__btn"></span></div>
+            <div class="kc-wire__hero"></div>
+            <div class="kc-wire__zones"><b>1</b><b>2</b><b>3</b><b>4</b></div>
+          </div>
+          <figcaption><b>태블릿 세로</b>메뉴 버튼<br>두 칸 배치</figcaption>
+        </figure>
+        <figure class="kc-wire kc-wire--mo">
+          <div class="kc-wire__screen" role="img" aria-label="모바일 구조 — 메뉴 버튼, 구역 한 줄로 쌓임">
+            <div class="kc-wire__head"><span class="kc-wire__logo"></span><span class="kc-wire__btn"></span></div>
+            <div class="kc-wire__hero"></div>
+            <div class="kc-wire__zones"><b>1</b><b>2</b><b>3</b><b>4</b></div>
+          </div>
+          <figcaption><b>모바일</b>메뉴 버튼<br>한 줄로 쌓임</figcaption>
+        </figure>
+      </div>
+    </div>
   </div>
 </section>
 

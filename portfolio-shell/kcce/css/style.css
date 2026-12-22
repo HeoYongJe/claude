@@ -146,13 +146,32 @@ ul,ol{padding:0;list-style:none}
 .kc-resp__m::-webkit-scrollbar{display:none}
 .kc-resp__m:focus-visible{outline:2px solid var(--mark);outline-offset:4px}
 
-/* 05 태블릿: 같은 기기를 돌린 비율(세로 폭 = 가로 높이). 아랫선을 맞춰 세로가 더 높게 선다 */
-.kc-tabs-row{display:grid;grid-template-columns:1.5fr 1fr;column-gap:clamp(32px,6vw,96px);margin-top:clamp(72px,8vw,112px)}
-.kc-tabs-row figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
-.kc-tablet{align-self:end;padding:12px;border-radius:24px;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
-.kc-tablet img{width:100%;height:auto;border-radius:12px}
-.kc-tabs-row figcaption{margin-top:20px;font-size:16px;line-height:1.7;color:rgba(255,255,255,.8)}
-.kc-tabs-row b{display:block;font-family:var(--font-wanted-sans);font-size:18px;color:#fff}
+/* 05 구조도: 구역 번호와 색을 고정하고 배치만 바꾼다 */
+.kc-wires{margin-top:clamp(72px,8vw,112px);padding-top:40px;border-top:1px solid rgba(255,255,255,.2)}
+.kc-wires h3{font-family:var(--font-wanted-sans);font-size:20px;font-weight:700;color:#fff}
+.kc-wires__key{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:16px;font-size:15px;color:rgba(255,255,255,.85)}
+.kc-wires__key li{display:flex;align-items:center;gap:8px}
+.kc-wires__key b{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;box-shadow:0 0 0 1.5px rgba(255,255,255,.7);font-size:13px}
+.kc-wires__row{display:grid;grid-template-columns:400fr 300fr 225fr 140fr;gap:0 clamp(24px,3.4vw,48px);margin-top:48px}
+.kc-wire{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+.kc-wire__screen{align-self:end;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:#fff;aspect-ratio:var(--r)}
+.kc-wire--pc{--r:16/10} .kc-wire--land{--r:4/3} .kc-wire--port{--r:3/4} .kc-wire--mo{--r:1/2}
+.kc-wire__head{display:flex;align-items:center;gap:8px;height:10px;flex:none}
+.kc-wire__logo{width:22%;height:6px;border-radius:3px;background:#8A94A8}
+.kc-wire__nav{display:flex;flex:1;justify-content:center;gap:6%}
+.kc-wire__nav i{width:12%;height:4px;border-radius:2px;background:#B4BCCB}
+.kc-wire__btn{flex:none;width:12px;height:10px;margin-left:auto;background:linear-gradient(var(--navy) 2px,transparent 2px 4px,var(--navy) 4px 6px,transparent 6px 8px,var(--navy) 8px)}
+.kc-wire__hero{flex:0 0 24%;border-radius:6px;background:#E3E7EF}
+.kc-wire--mo .kc-wire__hero{flex-basis:15%}
+.kc-wire__zones{flex:1;display:grid;grid-template-columns:1.9fr 1fr;gap:8px}
+.kc-wire--mo .kc-wire__zones{grid-template-columns:1fr}
+.kc-wire__zones b{display:grid;place-items:center;border-radius:6px;font-family:var(--font-wanted-sans);font-size:15px}
+.kc-wire__zones b:nth-child(1),.kc-wires__key li:nth-child(1) b{background:var(--blue);color:#fff}
+.kc-wire__zones b:nth-child(2),.kc-wires__key li:nth-child(2) b{background:var(--red);color:#fff}
+.kc-wire__zones b:nth-child(3),.kc-wires__key li:nth-child(3) b{background:#BCD8E8;color:#0A2C5C}
+.kc-wire__zones b:nth-child(4),.kc-wires__key li:nth-child(4) b{background:#EDCBD3;color:#6E1A2C}
+.kc-wire figcaption{margin-top:20px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.8)}
+.kc-wire figcaption b{display:block;margin-bottom:2px;font-family:var(--font-wanted-sans);font-size:17px;color:#fff}
 /* 06 */
 .kc-sys__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,5vw,80px);margin-top:clamp(40px,5vw,64px)}
 .kc-swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 20px;align-content:start}
@@ -221,8 +240,12 @@ ul,ol{padding:0;list-style:none}
   .kc-resp__pc{display:none}
   .kc-resp__m{position:relative;bottom:auto;width:min(300px,100%);margin:0 auto}
   .kc-part{grid-template-columns:1fr;gap:12px}
-  .kc-info__grid,.kc-tabs-row{grid-template-columns:1fr}
-  .kc-tabs-row figure+figure{width:72%;margin:40px auto 0}
+  .kc-info__grid{grid-template-columns:1fr}
+  .kc-wires__row{grid-template-columns:1fr 1fr}
+  .kc-wire{margin-bottom:40px}
+  .kc-wire--land .kc-wire__screen{width:86%} .kc-wire--port .kc-wire__screen{width:72%} .kc-wire--mo .kc-wire__screen{width:54%}
+  .kc-wire__screen{gap:5px;padding:8px;border-radius:10px}
+  .kc-wire__zones{gap:5px}
 }
 @media (max-width:480px){ .kc-h2{font-size:24px} }
 @media (max-width:360px){ .kc-hero__desc span{display:inline} }
