@@ -146,9 +146,10 @@ ul,ol{padding:0;list-style:none}
 .kc-resp__m::-webkit-scrollbar{display:none}
 .kc-resp__m:focus-visible{outline:2px solid var(--mark);outline-offset:4px}
 
-/* 05 태블릿: 가로·세로 높이를 맞춘다 */
-.kc-tabs-row{display:grid;grid-template-columns:1.723fr 1fr;gap:32px;align-items:start;margin-top:clamp(72px,8vw,112px)}
-.kc-tablet{padding:12px;border-radius:24px;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+/* 05 태블릿: 같은 기기를 돌린 비율(세로 폭 = 가로 높이). 아랫선을 맞춰 세로가 더 높게 선다 */
+.kc-tabs-row{display:grid;grid-template-columns:1.5fr 1fr;column-gap:clamp(32px,6vw,96px);margin-top:clamp(72px,8vw,112px)}
+.kc-tabs-row figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+.kc-tablet{align-self:end;padding:12px;border-radius:24px;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
 .kc-tablet img{width:100%;height:auto;border-radius:12px}
 .kc-tabs-row figcaption{margin-top:20px;font-size:16px;line-height:1.7;color:rgba(255,255,255,.8)}
 .kc-tabs-row b{display:block;font-family:var(--font-wanted-sans);font-size:18px;color:#fff}
@@ -221,6 +222,7 @@ ul,ol{padding:0;list-style:none}
   .kc-resp__m{position:relative;bottom:auto;width:min(300px,100%);margin:0 auto}
   .kc-part{grid-template-columns:1fr;gap:12px}
   .kc-info__grid,.kc-tabs-row{grid-template-columns:1fr}
+  .kc-tabs-row figure+figure{width:72%;margin:40px auto 0}
 }
 @media (max-width:480px){ .kc-h2{font-size:24px} }
 @media (max-width:360px){ .kc-hero__desc span{display:inline} }
