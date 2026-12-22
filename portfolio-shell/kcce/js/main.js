@@ -11,8 +11,8 @@
     io.unobserve(e.target);
     e.target.classList.add("in");
   }), { rootMargin: "0px 0px -10% 0px" });
-  $$(".kc-meta, .kc-sec > .kc-shell > *, .kc-resp > *").forEach((el) => {
-    if (el.matches(".kc-resp")) return;
+  $$(".kc-meta, .kc-sec > .kc-shell > *, .kc-resp > *, .kc-info__col > *").forEach((el) => {
+    if (el.matches(".kc-resp, .kc-info__grid")) return;
     el.dataset.r = "";
     io.observe(el);
   });
