@@ -162,7 +162,7 @@
     document.body.classList.add("yj-noscroll");
     window.scrollTo(0, 0);
 
-    const DURATION = 1300;
+    const DURATION = 800; // 2026-12-24: 1300 → 800
     const start = performance.now();
     const easeOutCubic = (p) => 1 - Math.pow(1 - p, 3);
     let raf = 0;

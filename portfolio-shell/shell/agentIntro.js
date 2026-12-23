@@ -35,12 +35,12 @@
   if (!document.documentElement.classList.contains("yj-intro-pending")) return; // 방어적 가드(이 클래스는 항상 붙어있어야 정상)
 
   // ---- 타이밍(2026-11-11: "너무 빠르다" 재지적으로 조금 늘림) ----
-  const MOVE_MS = 230;
-  const GROW_MS = 230;
-  const HOLD_MS = 280;
-  const CLEAR_MS = 140;
-  const TYPE_MS = 13;
-  const SCROLL_MS = 900; // 2026-11-11: 이징을 ease-in-out으로 바꾸면서 살짝 늘려 더 여유롭게
+  const MOVE_MS = 140; // 2026-12-24: "조금만 더 빠릿하게" 요청으로 전체 약 40% 단축
+  const GROW_MS = 140;
+  const HOLD_MS = 160;
+  const CLEAR_MS = 90;
+  const TYPE_MS = 7;
+  const SCROLL_MS = 620; // 2026-11-11: 이징을 ease-in-out으로 바꾸면서 살짝 늘려 더 여유롭게
   const AGENTS_WIDE = 5; // 한 묶음(웨이브)당 동시 작업 커서 수
 
   // ⚠️ 2026-11-11 "강약조절" 요청 — 내비 링크·스킬 칩처럼 작고 수가 많은 조각들을 제목/아이콘과
@@ -49,10 +49,10 @@
   // 작은 쪽만 훨씬 빠른 속도로 진행한다(순서는 그대로 하나씩 — 속도만 다름). 특정 클래스 이름을
   // 하드코딩하지 않고 크기로만 판정해서, 나중에 비슷한 작은 UI가 추가돼도 자동으로 똑같이 빨라짐.
   const PACE_NORMAL = { move: MOVE_MS, grow: GROW_MS, hold: HOLD_MS, clear: CLEAR_MS, type: TYPE_MS };
-  const PACE_FAST = { move: 90, grow: 90, hold: 90, clear: 60, type: 5 };
+  const PACE_FAST = { move: 60, grow: 60, hold: 55, clear: 40, type: 3 };
   // ⚠️ 2026-11-11 "NAV 만들 때 좀 더 빠르게" 요청 — 내비 링크 5개처럼 "동급 조각이 여러 개"인
   // 묶음은 하나씩 순서대로 지어도(앞서 요청한 순서 보장은 그대로 유지) 더 빠르게 훑고 지나가게.
-  const PACE_RAPID = { move: 45, grow: 45, hold: 45, clear: 30, type: 3 };
+  const PACE_RAPID = { move: 30, grow: 30, hold: 25, clear: 20, type: 2 };
   function paceFor(el) {
     const r = el.getBoundingClientRect();
     return r.width <= 150 && r.height <= 42 ? PACE_FAST : PACE_NORMAL;
