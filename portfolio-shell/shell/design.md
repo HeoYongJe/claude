@@ -712,3 +712,4 @@ work 03(ALLIZA) 카드가 그동안 `href="#works"`(제자리 플레이스홀더
 ## Resume 버튼 (2026-12-24)
 - 새 창에서 PDF 보기(`assets/resume/heo-yongje-resume.pdf`). 휴대폰 번호·주소·출생연도·연봉을 지운 공개용 사본만 사용.
 - PDF는 공개 저장소에 커밋하지 않는다(`.git/info/exclude`). 로컬 폴더에 두고 deploy-shell.js로 서버에만 올림.
+- 2차 단축(같은 날): 그리기·머무름·섹션 스크롤 약 25% 추가 단축, 타이핑은 한 번에 두 글자씩.
