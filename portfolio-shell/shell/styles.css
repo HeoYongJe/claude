@@ -43,9 +43,9 @@ p{margin:0}
 ::selection{background:var(--blue);color:#fff}
 
 /* ---- keyframes ---- */
-@keyframes yjFloatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
-@keyframes yjFloatB{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
-@keyframes yjFloatC{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes yjFloatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes yjFloatB{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes yjFloatC{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes yjBounce{0%,100%{transform:translate(-50%,0);opacity:.35}50%{transform:translate(-50%,8px);opacity:1}}
 @keyframes yjDash{to{stroke-dashoffset:-222}}
 @keyframes yjDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
@@ -142,7 +142,7 @@ p{margin:0}
 .yj-hero{position:relative;overflow:hidden;min-height:100vh;color:#fff;
   display:flex;align-items:center;
   padding:120px var(--gutter) 90px;
-  background:radial-gradient(120% 90% at 78% 18%,rgba(30,52,120,.42),rgba(7,10,17,0) 60%),var(--bg)}
+  background:radial-gradient(120% 90% at 78% 18%,rgba(30,52,120,.24),rgba(7,10,17,0) 60%),var(--bg)}
 .yj-hero-grid{position:relative;z-index:2;max-width:var(--shell);width:100%;margin:0 auto;
   display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
 
@@ -172,10 +172,10 @@ p{margin:0}
   -webkit-mask-image:radial-gradient(92% 92% at 50% 48%,#000,transparent);
   mask-image:radial-gradient(92% 92% at 50% 48%,#000,transparent)}
 .yj-hero__glow{position:absolute;inset:-7%;pointer-events:none;filter:blur(16px);
-  background:radial-gradient(48% 46% at 44% 44%, rgb(36 78 205 / 30%), rgba(51, 102, 255, 0) 62%), radial-gradient(42% 42% at 70% 62%, rgba(94, 138, 255, .20), rgba(94, 138, 255, 0) 64%), radial-gradient(78% 72% at 56% 50%, rgba(46, 74, 168, .16), rgba(46, 74, 168, 0) 60%)}
+  background:radial-gradient(48% 46% at 44% 44%, rgb(36 78 205 / 13%), rgba(51, 102, 255, 0) 62%), radial-gradient(42% 42% at 70% 62%, rgba(94, 138, 255, .08), rgba(94, 138, 255, 0) 64%), radial-gradient(78% 72% at 56% 50%, rgba(46, 74, 168, .08), rgba(46, 74, 168, 0) 60%)}
 .yj-stage{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(11deg) rotateY(-18deg)}
 .yj-connectors{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1;left:-2px;top:1px}
-.yj-nodes circle{fill:#eaf1ff;filter:drop-shadow(0 0 5px rgba(120,160,255,.95)) drop-shadow(0 0 12px rgba(94,138,255,.6))}
+.yj-nodes circle{fill:#eaf1ff;filter:drop-shadow(0 0 3px rgba(120,160,255,.45))}
 .yj-flow{stroke-dasharray:12 210;animation:yjDash 3.2s linear infinite}
 
 /* 글래스 카드 공통 */
@@ -185,7 +185,7 @@ p{margin:0}
   box-shadow:0 22px 55px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -12px 26px rgba(20,36,90,.24);
   backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
 .yj-glass::before{content:"";position:absolute;top:0;left:-45%;width:55%;height:100%;pointer-events:none;
-  background:linear-gradient(105deg,rgba(255,255,255,0),rgba(255,255,255,.16),rgba(255,255,255,0));
+  background:linear-gradient(105deg,rgba(255,255,255,0),rgba(255,255,255,.07),rgba(255,255,255,0));
   transform:skewX(-18deg)}
 
 /* 카드별 위치·크기·플로팅 속도 */
@@ -212,7 +212,7 @@ p{margin:0}
 .yj-glass--avatar > .yj-skel{width:100%;background:rgba(255,255,255,.08)}
 
 .yj-glass__btn{height:18px;width:77px;border-radius:8px;margin:10px 0;
-  background:linear-gradient(135deg,var(--blue),var(--blue-light));box-shadow:0 8px 18px rgba(51,102,255,.4)}
+  background:linear-gradient(135deg,var(--blue),var(--blue-light))}
 .yj-glass--button > .yj-skel{width:84%;background:rgba(255,255,255,.1)}
 
 .yj-glass__row--tight{display:flex;align-items:center;gap:9px;margin-bottom:0}
@@ -343,8 +343,8 @@ p{margin:0}
 
 .yj-skills{display:flex;flex-direction:column;gap:38px}
 .yj-skillgroup__head{display:flex;align-items:center;gap:9px;margin-bottom:16px}
-.yj-skillgroup__dot{width:7px;height:7px;border-radius:50%;background:var(--blue-mid);box-shadow:0 0 8px 1px rgba(74,124,255,.7)}
-.yj-skillgroup__dot--learning{background:none;border:1.5px solid rgba(255,255,255,.4);box-shadow:none}
+.yj-skillgroup__dot{width:7px;height:7px;border-radius:50%;background:var(--blue-mid)}
+.yj-skillgroup__dot--learning{background:none;border:1.5px solid rgba(255,255,255,.4)}
 .yj-skillgroup__label{font-family:var(--font-wanted-sans);font-weight:700;font-size:15px}
 .yj-skillgroup__label--muted{color:rgba(255,255,255,.8)}
 .yj-skillgroup__en{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.4)}
@@ -369,7 +369,7 @@ p{margin:0}
 .yj-contact__lead{font-size:16px;color:rgba(255,255,255,.6)}
 
 .yj-contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.6vw,22px)}
-.yj-contact-card{flex-direction:row;align-items:center;gap:18px;border-radius:16px;padding:24px 26px;
+.yj-contact-card{flex-direction:row;align-items:center;gap:14px;border-radius:16px;padding:24px 20px;
   border-color:rgba(255,255,255,.08)}
 .yj-contact-card__icon{flex:none;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;
   border-radius:12px;background:rgba(51,102,255,.14);color:var(--blue-soft)}
@@ -401,6 +401,16 @@ html.yj-intro-pending [data-build]{opacity:0}
 /* ==========================================================================
    responsive
    ========================================================================== */
+/* 카드 세 장이 좁아져 연락처가 두 줄로 끊기는 폭: 제목을 위로 올리고 카드에 전체 폭을 준다 */
+@media (max-width:1439px){
+  .yj-contact-outer{grid-template-columns:1fr;gap:36px}
+}
+
+/* 2열 히어로가 좁아지는 폭에서 "만드는 웹디자이너"가 두 줄로 꺾이지 않게 */
+@media (min-width:961px) and (max-width:1199px){
+  .yj-hero__title{font-size:5.4vw}
+}
+
 @media (max-width:960px){
   .yj-hero-grid{grid-template-columns:1fr}
   .yj-hero-visual{display:none}

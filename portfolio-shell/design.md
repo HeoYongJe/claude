@@ -8,7 +8,7 @@
 > 이전 이력: 3카드 랜딩 → `_archive_old_shell/` / Next.js 스크롤 포트폴리오 → `portfolio-app/`
 
 ## 1. Overview
-- 한 문장: 웹 퍼블리셔 개인 포트폴리오 — 다크 + 블루 무드의 스크롤 인터랙티브 싱글 페이지
+- 한 문장: 웹디자이너(퍼블리싱 겸) 개인 포트폴리오 — 다크 + 블루 무드의 스크롤 인터랙티브 싱글 페이지
 - 무드: 딥네이비 다크 배경, 타이포 중심, primary blue 포인트. "회로/연결선" 모티프로
   구조적인 인상을 주되 모션은 절제(패럴랙스·리빌·플로팅 수준)
 - 구성: 히어로 → THINK(프로세스 4단계) → Selected Work → Design Principles → About → Contact
